@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.pyc
+# Unity build outputs and caches (the Unity project has its own .gitignore too)
+Builds/
+Library/
+Temp/
+Logs/
+UserSettings/
+*.zip

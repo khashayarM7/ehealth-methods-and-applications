@@ -1,0 +1,2044 @@
+{
+  "_comment": "Exploration layer for V1 'Last Stop'. stories.json is never changed: every story node is played as an ENCOUNTER that the world unlocks (talk to someone, someone approaches you, the clock, the phone). A node reached from a choice plays at once, unless it is a 'root': then it waits for its own trigger. Positions are metres in the hub world (exterior around 0,0; shop interior around x=100). Conditions use the stories.json syntax: [var, op, value] | ['flag'|'noflag', NAME] | ['clock', op, minutes] | ['stage', op, n] | ['met', NPC] | ['notmet', NPC] | ['here', NPC]. Persona behaviour lives in personas.json.",
+  "version": "1.0",
+  "scenario": "V1",
+  "player": {
+    "model": "character-male-b",
+    "spawn": "player_spawn",
+    "speed": 3.1
+  },
+  "clock": {
+    "start": "23:48",
+    "secondsPerMinute": 7,
+    "autoplaySecondsPerMinute": 4.0,
+    "stages": [
+      {
+        "at": 0,
+        "name": "Pounding headache",
+        "text": "Your head throbs with every heartbeat.",
+        "blur": 0.1,
+        "timer": 1.0
+      },
+      {
+        "at": 8,
+        "name": "Light hurts",
+        "text": "The lights start to sting. The headache gets worse.",
+        "blur": 0.25,
+        "timer": 0.9,
+        "effects": {
+          "HP": -1
+        }
+      },
+      {
+        "at": 16,
+        "name": "Blurred vision",
+        "text": "The edges of things swim. Reading is hard now.",
+        "blur": 0.45,
+        "timer": 0.8,
+        "effects": {
+          "HP": -1
+        }
+      },
+      {
+        "at": 24,
+        "name": "Chest tightness",
+        "text": "Your chest feels tight. Something is very wrong.",
+        "blur": 0.65,
+        "timer": 0.7,
+        "effects": {
+          "HP": -1
+        }
+      }
+    ],
+    "gatherAt": 26,
+    "crisisAt": 30,
+    "ambulanceMinutes": 8,
+    "call118": {
+      "effects": {
+        "HP": 1
+      },
+      "earlyBefore": 16,
+      "text": "Calling early buys time: the crew will be here before things get worse."
+    }
+  },
+  "spots": {
+    "player_spawn": [
+      -7.8,
+      0,
+      2.4,
+      160
+    ],
+    "car_door": [
+      -4.8,
+      0,
+      0.4,
+      270
+    ],
+    "pump_2": [
+      -3.2,
+      0,
+      1.9,
+      270
+    ],
+    "road_edge": [
+      -3.0,
+      0,
+      19.4,
+      0
+    ],
+    "pylon": [
+      -15.5,
+      0,
+      -5.2,
+      230
+    ],
+    "map_board": [
+      -4.5,
+      0,
+      -9.5,
+      180
+    ],
+    "shop_door_out": [
+      1.7,
+      0,
+      -9.6,
+      180
+    ],
+    "fc_mid": [
+      0.0,
+      0,
+      -6.4,
+      0
+    ],
+    "fc_canopy": [
+      0.0,
+      0,
+      3.0,
+      0
+    ],
+    "alex_car": [
+      3.0,
+      0,
+      -7.4,
+      90
+    ],
+    "sofia_car": [
+      6.5,
+      0,
+      2.7,
+      200
+    ],
+    "sofia_film": [
+      1.6,
+      0,
+      4.2,
+      300
+    ],
+    "sofia_scroll": [
+      7.6,
+      0,
+      2.2,
+      250
+    ],
+    "daniel_van": [
+      10.0,
+      0,
+      -7.2,
+      270
+    ],
+    "daniel_map": [
+      -4.0,
+      0,
+      -9.3,
+      180
+    ],
+    "rosa_car": [
+      -5.3,
+      0,
+      -7.0,
+      90
+    ],
+    "ambulance_stop": [
+      -7.5,
+      0,
+      8.6,
+      270
+    ],
+    "gather": [
+      -6.0,
+      0,
+      3.4,
+      0
+    ],
+    "shop_door_in": [
+      101.7,
+      0,
+      4.5,
+      180
+    ],
+    "in_mid": [
+      100.8,
+      0,
+      2.0,
+      180
+    ],
+    "coffee_front": [
+      100.3,
+      0,
+      -3.5,
+      180
+    ],
+    "poster_front": [
+      102.4,
+      0,
+      -3.8,
+      180
+    ],
+    "fridges_front": [
+      95.0,
+      0,
+      -3.3,
+      180
+    ],
+    "aisle": [
+      95.0,
+      0,
+      0.8,
+      180
+    ],
+    "energy_front": [
+      98.7,
+      0,
+      2.1,
+      270
+    ],
+    "snacks_front": [
+      105.6,
+      0,
+      0.6,
+      90
+    ],
+    "counter_front": [
+      104.6,
+      0,
+      -0.5,
+      180
+    ],
+    "cashier": [
+      104.8,
+      0,
+      -2.6,
+      0
+    ],
+    "table_seat": [
+      103.2,
+      0,
+      2.2,
+      0
+    ],
+    "alex_table": [
+      103.2,
+      0,
+      3.8,
+      180
+    ],
+    "rosa_coffee": [
+      100.9,
+      0,
+      -3.6,
+      180
+    ],
+    "rosa_shelf": [
+      95.1,
+      0,
+      1.6,
+      270
+    ],
+    "daniel_counter": [
+      103.6,
+      0,
+      -0.4,
+      180
+    ]
+  },
+  "locations": [
+    {
+      "id": "forecourt",
+      "label": "Forecourt",
+      "spot": "fc_canopy"
+    },
+    {
+      "id": "car",
+      "label": "Your car",
+      "spot": "car_door"
+    },
+    {
+      "id": "road_edge",
+      "label": "Road edge",
+      "spot": "road_edge"
+    },
+    {
+      "id": "shop",
+      "label": "Shop",
+      "spot": "in_mid",
+      "interior": true
+    },
+    {
+      "id": "counter",
+      "label": "Counter",
+      "spot": "counter_front",
+      "interior": true
+    }
+  ],
+  "doors": [
+    {
+      "id": "shop_in",
+      "at": [
+        1.7,
+        0,
+        -10.6
+      ],
+      "radius": 1.1,
+      "to": "shop_door_in",
+      "label": "Enter the shop"
+    },
+    {
+      "id": "shop_out",
+      "at": [
+        101.7,
+        0,
+        5.3
+      ],
+      "radius": 1.1,
+      "to": "shop_door_out",
+      "label": "Go outside"
+    }
+  ],
+  "roots": [
+    "v1_station",
+    "v1_sofia",
+    "v1_daniel",
+    "v1_rosa",
+    "v1_conflict"
+  ],
+  "onNode": {
+    "v1_bp": {
+      "flags": [
+        "HUB_BP_READ"
+      ]
+    },
+    "v1_app": {
+      "flags": [
+        "HUB_HEALTHPAL_SEEN"
+      ]
+    },
+    "v1_label": {
+      "flags": [
+        "HUB_SAW_GUMMIES"
+      ]
+    }
+  },
+  "encounters": [
+    {
+      "node": "v1_station",
+      "npc": "ALEX",
+      "trigger": "talk",
+      "window": [
+        0,
+        24
+      ],
+      "cost": 4,
+      "prompt": "Talk to the man by the coffee machine",
+      "call": "You look pale, friend.",
+      "missed": "Alex has packed his laptop and driven off. Some conversations don't wait."
+    },
+    {
+      "node": "v1_sofia",
+      "npc": "SOFIA",
+      "trigger": "talk",
+      "window": [
+        4,
+        26
+      ],
+      "cost": 5,
+      "approachIf": [
+        [
+          "clock",
+          ">=",
+          7
+        ],
+        [
+          "near",
+          14
+        ]
+      ],
+      "prompt": "Talk to the woman filming by the pumps",
+      "call": "Oh no, you look awful!",
+      "missed": "Sofia's tyre is fixed. She drove off mid-story, phone still up."
+    },
+    {
+      "node": "v1_daniel",
+      "npc": "DANIEL",
+      "trigger": "talk",
+      "window": [
+        10,
+        28
+      ],
+      "cost": 5,
+      "approachIf": [
+        [
+          "stage",
+          ">=",
+          2
+        ],
+        [
+          "near",
+          18
+        ]
+      ],
+      "approachIfAny": [
+        [
+          "HP",
+          "<=",
+          6
+        ]
+      ],
+      "prompt": "Talk to the man by the minibus",
+      "call": "Excuse me, are you all right?",
+      "missed": "The minibus has gone. Daniel had a monitor in the glovebox; you never asked."
+    },
+    {
+      "node": "v1_rosa",
+      "npc": "ROSA",
+      "trigger": "talk",
+      "window": [
+        6,
+        30
+      ],
+      "cost": 3,
+      "approachIf": [
+        [
+          "sitting"
+        ]
+      ],
+      "approachIfAny": [
+        [
+          "stage",
+          ">=",
+          2
+        ],
+        [
+          "inside"
+        ]
+      ],
+      "prompt": "Talk to Signora Rosa",
+      "call": "Madonna, sit down, sit down.",
+      "missed": "Signora Rosa went home at the end of her shift."
+    },
+    {
+      "node": "v1_conflict",
+      "npc": null,
+      "trigger": "gather",
+      "cost": 2,
+      "requiresAny": [
+        [
+          "here",
+          "ALEX"
+        ],
+        [
+          "here",
+          "SOFIA"
+        ]
+      ],
+      "skipTo": "v1_timed",
+      "prompt": "Everyone gathers round you"
+    }
+  ],
+  "npcs": {
+    "ALEX": {
+      "model": "character-male-g",
+      "arriveAt": 0,
+      "start": "alex_table",
+      "leaveAt": 24,
+      "leaveIf": [
+        [
+          "flag",
+          "ALEX_HOSTILE"
+        ],
+        [
+          "clock",
+          ">=",
+          20
+        ]
+      ],
+      "car": {
+        "model": "hatchback-sports",
+        "at": [
+          4.6,
+          0,
+          -7.8,
+          170
+        ]
+      },
+      "routine": [
+        {
+          "from": 0,
+          "spot": "alex_table",
+          "activity": "laptop"
+        },
+        {
+          "from": 9,
+          "spot": "coffee_front",
+          "activity": "idle"
+        },
+        {
+          "from": 15,
+          "spot": "alex_table",
+          "activity": "laptop"
+        },
+        {
+          "from": 21,
+          "spot": "alex_car",
+          "activity": "phone"
+        }
+      ]
+    },
+    "SOFIA": {
+      "model": "character-female-b",
+      "arriveAt": 4,
+      "start": "sofia_car",
+      "leaveAt": 26,
+      "car": {
+        "model": "sedan-sports",
+        "at": [
+          6.6,
+          0,
+          -0.2,
+          180
+        ],
+        "flat": true,
+        "arrive": [
+          [
+            30,
+            0,
+            24
+          ],
+          [
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      "routine": [
+        {
+          "from": 4,
+          "spot": "sofia_car",
+          "activity": "film"
+        },
+        {
+          "from": 9,
+          "spot": "sofia_film",
+          "activity": "film"
+        },
+        {
+          "from": 14,
+          "spot": "sofia_scroll",
+          "activity": "phone"
+        },
+        {
+          "from": 18,
+          "spot": "aisle",
+          "activity": "idle"
+        },
+        {
+          "from": 22,
+          "spot": "sofia_car",
+          "activity": "phone"
+        }
+      ]
+    },
+    "DANIEL": {
+      "model": "character-male-e",
+      "glasses": true,
+      "arriveAt": 10,
+      "start": "daniel_van",
+      "leaveAt": 28,
+      "car": {
+        "model": "van",
+        "at": [
+          8.4,
+          0,
+          -7.6,
+          180
+        ],
+        "arrive": [
+          [
+            30,
+            0,
+            24
+          ],
+          [
+            14,
+            0,
+            4
+          ]
+        ]
+      },
+      "routine": [
+        {
+          "from": 10,
+          "spot": "daniel_van",
+          "activity": "monitor"
+        },
+        {
+          "from": 15,
+          "spot": "daniel_map",
+          "activity": "map"
+        },
+        {
+          "from": 19,
+          "spot": "daniel_counter",
+          "activity": "idle"
+        },
+        {
+          "from": 23,
+          "spot": "daniel_van",
+          "activity": "phone"
+        }
+      ]
+    },
+    "ROSA": {
+      "model": "character-female-f",
+      "arriveAt": 0,
+      "start": "rosa_coffee",
+      "leaveAt": 30,
+      "routine": [
+        {
+          "from": 0,
+          "spot": "rosa_coffee",
+          "activity": "refill"
+        },
+        {
+          "from": 7,
+          "spot": "rosa_shelf",
+          "activity": "refill"
+        },
+        {
+          "from": 13,
+          "spot": "rosa_coffee",
+          "activity": "refill"
+        },
+        {
+          "from": 19,
+          "spot": "rosa_car",
+          "activity": "sit"
+        },
+        {
+          "from": 24,
+          "spot": "rosa_coffee",
+          "activity": "idle"
+        }
+      ]
+    },
+    "CASHIER": {
+      "model": "character-male-d",
+      "name": "Marco (cashier)",
+      "arriveAt": 0,
+      "start": "cashier",
+      "routine": [
+        {
+          "from": 0,
+          "spot": "cashier",
+          "activity": "idle"
+        }
+      ]
+    }
+  },
+  "hotspots": [
+    {
+      "id": "car",
+      "spot": "car_door",
+      "radius": 2.8,
+      "label": "Your car",
+      "verb": "Use",
+      "options": [
+        {
+          "label": "Check the glovebox",
+          "text": "An empty blister pack: AMLODIPINE 5 mg, one a day, prescribed by Dr Bianchi. You stopped four weeks ago, after a video.",
+          "flags": [
+            "HUB_KNOWS_MED"
+          ],
+          "effects": {
+            "CLARITY": 4
+          },
+          "minutes": 1,
+          "once": true
+        },
+        {
+          "label": "Sit in the car and rest",
+          "text": "You close your eyes. Resting dulls the pain for a moment. It does not bring the pressure down.",
+          "action": "rest",
+          "minutes": 3
+        },
+        {
+          "label": "Drive away",
+          "action": "drive",
+          "minutes": 0
+        }
+      ]
+    },
+    {
+      "id": "pump",
+      "spot": "pump_2",
+      "label": "Pump 2",
+      "verb": "Use",
+      "options": [
+        {
+          "label": "Fill up",
+          "requires": [
+            [
+              "flag",
+              "HUB_FUEL_PAID"
+            ]
+          ],
+          "lockHint": "Pump 2 is prepaid: pay at the counter first",
+          "text": "The pump clicks off. The warning light on the dashboard goes out.",
+          "flags": [
+            "HUB_FUELLED"
+          ],
+          "minutes": 2,
+          "once": true
+        },
+        {
+          "label": "Read the pump",
+          "text": "PREPAGATO: pay at the counter, then fill. Self-service after 22:00.",
+          "minutes": 0
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "spot": "road_edge",
+      "label": "Road edge",
+      "verb": "Look",
+      "options": [
+        {
+          "label": "Look at the motorway",
+          "text": "Trucks hiss past in the rain. The green sign reads: A1 MILANO, exit 24. Now you know exactly where you are.",
+          "flags": [
+            "HUB_KNOWS_LOCATION"
+          ],
+          "effects": {
+            "CLARITY": 3
+          },
+          "minutes": 1,
+          "once": true
+        },
+        {
+          "label": "Wave down a car",
+          "text": "Headlights, spray, gone. Nobody stops for a stranger on a motorway at midnight.",
+          "minutes": 2
+        },
+        {
+          "label": "Walk to the pharmacy",
+          "text": "Borgo San Martino is 6 km away. On foot, in the rain, with this headache: over an hour. No.",
+          "minutes": 1
+        }
+      ]
+    },
+    {
+      "id": "pylon",
+      "spot": "pylon",
+      "label": "Station sign",
+      "verb": "Look",
+      "options": [
+        {
+          "label": "Read the sign",
+          "text": "DA ROSA, open 24h. Under it, a small plate: A1, area di servizio, exit 24.",
+          "flags": [
+            "HUB_KNOWS_LOCATION"
+          ],
+          "effects": {
+            "CLARITY": 2
+          },
+          "minutes": 1,
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "map_board",
+      "spot": "map_board",
+      "label": "Area map",
+      "verb": "Read",
+      "options": [
+        {
+          "label": "Read the area map",
+          "text": "YOU ARE HERE: A1, exit 24. Pharmacy on duty tonight: Borgo San Martino, 6 km. Hospital (Pronto Soccorso): 14 km.",
+          "flags": [
+            "HUB_KNOWS_PHARMACY",
+            "HUB_KNOWS_LOCATION"
+          ],
+          "effects": {
+            "CLARITY": 3
+          },
+          "minutes": 1,
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "spot": "coffee_front",
+      "label": "Coffee machine",
+      "verb": "Use",
+      "options": [
+        {
+          "label": "Buy an espresso (1.20)",
+          "text": "Hot and bitter. Caffeine can push blood pressure up for a while. Your temples pound harder.",
+          "effects": {
+            "HP": -1
+          },
+          "flags": [
+            "HUB_COFFEE"
+          ],
+          "event": "coffee",
+          "minutes": 1,
+          "once": true
+        },
+        {
+          "label": "Look",
+          "text": "CAFFE' 1,20. CAPPUCCINO 1,60. Tonight, water is the better choice.",
+          "effects": {
+            "CLARITY": 2
+          },
+          "minutes": 0,
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "fridges",
+      "spot": "fridges_front",
+      "label": "Drinks fridge",
+      "verb": "Use",
+      "options": [
+        {
+          "label": "Take a bottle of water",
+          "text": "Cold water. You feel a little better. It does not lower blood pressure, but it doesn't hurt.",
+          "flags": [
+            "HUB_WATER"
+          ],
+          "event": "water",
+          "minutes": 1,
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "spot": "energy_front",
+      "label": "Energy drinks",
+      "verb": "Use",
+      "options": [
+        {
+          "label": "Read a can",
+          "text": "\"Boost your energy!\" 160 mg caffeine per can. Not suitable for people with high blood pressure.",
+          "effects": {
+            "CLARITY": 3
+          },
+          "minutes": 0,
+          "once": true
+        },
+        {
+          "label": "Drink one",
+          "text": "Sugar and caffeine. Your heart races. Bad idea with a pressure like yours.",
+          "effects": {
+            "HP": -2
+          },
+          "flags": [
+            "HUB_ENERGY"
+          ],
+          "event": "energy",
+          "minutes": 1,
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "poster",
+      "spot": "poster_front",
+      "label": "Emergency poster",
+      "verb": "Read",
+      "options": [
+        {
+          "label": "Read the poster",
+          "text": "EMERGENCIES: 118. MEDICAL GUARD (urgent, not life-threatening, nights and weekends): 116117. Signs of an emergency: sudden severe headache, blurred vision, chest pain.",
+          "flags": [
+            "HUB_KNOWS_118"
+          ],
+          "effects": {
+            "CLARITY": 4
+          },
+          "event": "poster",
+          "minutes": 1,
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "snacks",
+      "spot": "snacks_front",
+      "label": "Salty snacks",
+      "verb": "Look",
+      "options": [
+        {
+          "label": "Look",
+          "text": "Crisps, salted nuts. Over the years, a salty diet raises blood pressure.",
+          "effects": {
+            "CLARITY": 2
+          },
+          "minutes": 0,
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "spot": "table_seat",
+      "label": "Table",
+      "verb": "Sit",
+      "options": [
+        {
+          "label": "Sit down for a minute",
+          "text": "You sit. The room steadies a little. The clock on the wall doesn't stop.",
+          "action": "rest",
+          "flags": [
+            "HUB_SAT"
+          ],
+          "event": "sit",
+          "minutes": 2
+        }
+      ]
+    },
+    {
+      "id": "counter",
+      "spot": "counter_front",
+      "label": "Marco at the counter",
+      "verb": "Talk",
+      "npc": "CASHIER",
+      "options": [
+        {
+          "label": "Pay for fuel, pump 2 (20 euro)",
+          "text": "Marco: \"Pump two, twenty euro. Done.\"",
+          "flags": [
+            "HUB_FUEL_PAID"
+          ],
+          "minutes": 1,
+          "once": true
+        },
+        {
+          "label": "Buy a bottle of water",
+          "requires": [
+            [
+              "noflag",
+              "HUB_WATER"
+            ]
+          ],
+          "text": "Marco: \"One euro. You look terrible, you know that?\"",
+          "flags": [
+            "HUB_WATER"
+          ],
+          "event": "water",
+          "minutes": 1,
+          "once": true
+        },
+        {
+          "label": "Ask for painkillers",
+          "text": "Marco: \"No medicines here, it's not allowed. The pharmacy on duty is in Borgo San Martino, six kilometres.\"",
+          "flags": [
+            "HUB_KNOWS_PHARMACY"
+          ],
+          "minutes": 1,
+          "once": true
+        },
+        {
+          "label": "Borrow the phone charger",
+          "text": "Marco plugs your phone in behind the till. \"Stay close, the cable is short.\"",
+          "action": "charge",
+          "minutes": 1
+        },
+        {
+          "label": "Read the notice board",
+          "action": "notices",
+          "minutes": 1
+        },
+        {
+          "label": "\"Can you call an ambulance?\"",
+          "requires": [
+            [
+              "noflag",
+              "CALLED_118"
+            ]
+          ],
+          "text": "Marco grabs the landline. \"118? A customer at Da Rosa, exit 24, very unwell.\" He covers the phone: \"Eight minutes. Sit down.\"",
+          "action": "call118_other",
+          "event": "call118",
+          "minutes": 2,
+          "once": true
+        }
+      ],
+      "notices": [
+        "FARMACIE DI TURNO stanotte: Borgo San Martino, via Roma 12.",
+        "Free blood-pressure check, Thursday 10-12, Croce Rossa. No appointment.",
+        "Lost dog, white, answers to 'Biscotto'.",
+        "TAXI 24h: ask at the counter."
+      ]
+    }
+  ],
+  "phone": {
+    "battery": 14,
+    "drain": {
+      "page": 1,
+      "call": 3,
+      "app": 1,
+      "game": 2
+    },
+    "chargePerMinute": 2,
+    "contacts": [
+      {
+        "id": "118",
+        "label": "118 Emergency",
+        "action": "dial118"
+      },
+      {
+        "id": "116117",
+        "label": "116117 Medical guard",
+        "action": "node",
+        "node": "v1_line"
+      },
+      {
+        "id": "mum",
+        "label": "Mum",
+        "action": "chat",
+        "thread": "mum"
+      },
+      {
+        "id": "doctor",
+        "label": "Dr Bianchi (surgery)",
+        "action": "chat",
+        "thread": "doctor"
+      }
+    ],
+    "threads": {
+      "mum": [
+        {
+          "from": "Mum",
+          "text": "Are you home yet? Text me when you're back."
+        },
+        {
+          "from": "you",
+          "options": [
+            "Headache, stopped at a gas station.",
+            "Almost home, don't worry."
+          ]
+        },
+        {
+          "from": "Mum",
+          "text": "A headache like your father's? Did you take your pressure pills? If your eyes are blurry you call 118, don't wait."
+        }
+      ],
+      "doctor": [
+        {
+          "from": "Surgery",
+          "text": "Studio Dr Bianchi: the surgery is closed. For emergencies call 118. For urgent advice at night call the medical guard, 116117."
+        }
+      ]
+    },
+    "incoming": [
+      {
+        "at": 12,
+        "from": "Mum",
+        "thread": "mum",
+        "text": "Mum is calling..."
+      }
+    ],
+    "searches": [
+      {
+        "q": "headache blurred vision",
+        "results": [
+          "forum",
+          "short_video",
+          "ministry"
+        ]
+      },
+      {
+        "q": "stopped blood pressure pills",
+        "results": [
+          "ministry",
+          "forum"
+        ]
+      },
+      {
+        "q": "NeuroCalm gummies",
+        "results": [
+          "influencer",
+          "ministry_supplements"
+        ]
+      },
+      {
+        "q": "pharmacy on duty near me",
+        "results": [
+          "pharmacy"
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "id": "forum",
+        "url": "natural-health-truth.forum/bp-reset",
+        "title": "Natural BP reset: garlic + 3-day fast",
+        "kind": "forum",
+        "reliable": false,
+        "task": "Tap every red flag. Careful: not everything odd is a red flag.",
+        "time": 26,
+        "blocks": [
+          {
+            "id": "title",
+            "style": "h1",
+            "text": "Natural BP reset: garlic + 3-day fast. Pharma doesn't want you to know!",
+            "flag": "red",
+            "why": "Big promise plus a conspiracy hook: a classic sign of misinformation."
+          },
+          {
+            "id": "author",
+            "style": "meta",
+            "text": "by NaturalDoc77  ·  Shop: GarlicPure capsules -20%",
+            "flag": "red",
+            "why": "The author sells the product he praises. Who profits?",
+            "sets": "CLUE_SELLER"
+          },
+          {
+            "id": "date",
+            "style": "meta",
+            "text": "Posted 2014 · edited yesterday",
+            "flag": "red",
+            "why": "Old advice, quietly edited: you can't tell what changed."
+          },
+          {
+            "id": "photo",
+            "style": "image",
+            "text": "[photo: a basket of garlic in sunlight]",
+            "flag": "none",
+            "why": "A nice photo is not a red flag on its own, it just tells you nothing."
+          },
+          {
+            "id": "body",
+            "style": "p",
+            "text": "I threw away my pills and my numbers dropped in 3 days. Your body heals itself if you let it.",
+            "flag": "red",
+            "why": "One person's story, no measurements, and advice to stop medicine."
+          },
+          {
+            "id": "refs",
+            "style": "p",
+            "text": "Sources: my own experience.",
+            "flag": "red",
+            "why": "No studies, no doctor, no references.",
+            "sets": "CLUE_NOREFS"
+          },
+          {
+            "id": "length",
+            "style": "p",
+            "text": "(3,400 words, 12 headings)",
+            "flag": "none",
+            "why": "Long is not the same as reliable, or unreliable."
+          },
+          {
+            "id": "comments",
+            "style": "comment",
+            "text": "\"It worked for my uncle!!\" · 400 likes",
+            "flag": "red",
+            "why": "Likes and testimonials are not evidence."
+          }
+        ],
+        "visitFlags": [
+          "HUB_READ_FORUM"
+        ]
+      },
+      {
+        "id": "influencer",
+        "url": "clipz.app/@glowwithgiulia",
+        "title": "NeuroCalm: my 10-minute calm hack",
+        "kind": "video",
+        "reliable": false,
+        "task": "Faster now. Tap the red flags in this video page.",
+        "time": 20,
+        "blocks": [
+          {
+            "id": "views",
+            "style": "meta",
+            "text": "2.1M views · 48k shares",
+            "flag": "red",
+            "why": "Popularity is not proof. Millions can share the same mistake."
+          },
+          {
+            "id": "tick",
+            "style": "meta",
+            "text": "Verified creator (blue tick)",
+            "flag": "none",
+            "why": "Verified means the account is really hers. It says nothing about medical accuracy."
+          },
+          {
+            "id": "claim",
+            "style": "h1",
+            "text": "Calms headaches and blood pressure in 10 minutes!",
+            "flag": "red",
+            "why": "A supplement may not claim to treat or cure a disease."
+          },
+          {
+            "id": "code",
+            "style": "button",
+            "text": "Use code GIULIA15 for 15% off",
+            "flag": "red",
+            "why": "She earns money from every sale: a hidden ad."
+          },
+          {
+            "id": "face",
+            "style": "image",
+            "text": "[video: a smiling woman in a bright kitchen]",
+            "flag": "none",
+            "why": "A friendly face is not a red flag, but it is not evidence either."
+          },
+          {
+            "id": "ingr",
+            "style": "p",
+            "text": "Ingredients: 'energy herbal blend' (proprietary)",
+            "flag": "red",
+            "why": "A secret blend: you can't know what, or how much, you're taking.",
+            "sets": "CLUE_STIMULANT"
+          },
+          {
+            "id": "auth",
+            "style": "p",
+            "text": "Authorisation no.: (not shown)",
+            "flag": "red",
+            "why": "Food supplements sold in Italy must be notified to the Ministry. No number, no trust.",
+            "sets": "CLUE_NOCODE"
+          },
+          {
+            "id": "music",
+            "style": "p",
+            "text": "(trending sound)",
+            "flag": "none",
+            "why": "Background music is not a red flag."
+          }
+        ],
+        "visitFlags": [
+          "HUB_READ_INFLUENCER"
+        ]
+      },
+      {
+        "id": "ministry",
+        "url": "salute.gov.example/hypertension-emergency",
+        "title": "High blood pressure: when it is an emergency",
+        "kind": "official",
+        "reliable": true,
+        "task": "This page is different. Tap the signs that make it trustworthy, and nothing else.",
+        "time": 20,
+        "blocks": [
+          {
+            "id": "who",
+            "style": "meta",
+            "text": "Ministry of Health · Prevention department",
+            "flag": "green",
+            "why": "A public body, named, with no product to sell."
+          },
+          {
+            "id": "updated",
+            "style": "meta",
+            "text": "Reviewed 3 March 2026 · next review 2027",
+            "flag": "green",
+            "why": "Dated and reviewed on a schedule."
+          },
+          {
+            "id": "h",
+            "style": "h1",
+            "text": "Very high blood pressure with headache, blurred vision or chest pain is an emergency. Call 118.",
+            "flag": "none",
+            "why": "Clear advice, but a clear sentence alone does not prove a page is reliable."
+          },
+          {
+            "id": "stop",
+            "style": "p",
+            "text": "Do not stop or change blood-pressure medicines without talking to your doctor or pharmacist.",
+            "flag": "none",
+            "why": "Good advice: but check who says it and on what basis."
+          },
+          {
+            "id": "refs",
+            "style": "ref",
+            "text": "References: ESC/ESH 2024 guidelines on hypertension; WHO fact sheet.",
+            "flag": "green",
+            "why": "Sources you can check."
+          },
+          {
+            "id": "ads",
+            "style": "p",
+            "text": "This site has no advertising and sells no products.",
+            "flag": "green",
+            "why": "No one profits from your choice."
+          },
+          {
+            "id": "plain",
+            "style": "p",
+            "text": "Plain design, no photos.",
+            "flag": "none",
+            "why": "Looking boring is not a trust signal either way."
+          }
+        ],
+        "visitFlags": [
+          "HUB_READ_MINISTRY"
+        ]
+      },
+      {
+        "id": "short_video",
+        "url": "clipz.app/@nationalhealthservice",
+        "title": "30 seconds: headache + blurry eyes = 118",
+        "kind": "video",
+        "reliable": true,
+        "time": 0,
+        "blocks": [
+          {
+            "style": "meta",
+            "text": "National Health Service (official) · 1.2M views"
+          },
+          {
+            "style": "h1",
+            "text": "Headache + blurred vision + high blood pressure? Don't drive. Call 118."
+          },
+          {
+            "style": "p",
+            "text": "Source linked: Ministry of Health, hypertension page."
+          }
+        ],
+        "visitFlags": [
+          "HUB_SAW_SHORT"
+        ]
+      },
+      {
+        "id": "ministry_supplements",
+        "url": "salute.gov.example/supplements",
+        "title": "Food supplements: what to check",
+        "kind": "official",
+        "reliable": true,
+        "time": 0,
+        "blocks": [
+          {
+            "style": "meta",
+            "text": "Ministry of Health · reviewed 2026"
+          },
+          {
+            "style": "h1",
+            "text": "Supplements are not medicines. They may not claim to cure or treat disease."
+          },
+          {
+            "style": "p",
+            "text": "Check the notification number in the official register. Stimulants (guarana, synephrine, caffeine) are risky with high blood pressure."
+          }
+        ],
+        "visitFlags": [
+          "HUB_READ_SUPPLEMENTS"
+        ]
+      },
+      {
+        "id": "pharmacy",
+        "url": "farmaciediturno.example",
+        "title": "Pharmacies on duty tonight",
+        "kind": "official",
+        "reliable": true,
+        "time": 0,
+        "blocks": [
+          {
+            "style": "meta",
+            "text": "Regional pharmacy register"
+          },
+          {
+            "style": "h1",
+            "text": "Borgo San Martino, via Roma 12: open all night (ring the bell)."
+          },
+          {
+            "style": "p",
+            "text": "Pharmacists can't treat an emergency. Severe symptoms: call 118."
+          }
+        ],
+        "visitFlags": [
+          "HUB_KNOWS_PHARMACY"
+        ]
+      }
+    ],
+    "sourceCheck": {
+      "pages": [
+        "forum",
+        "influencer",
+        "ministry"
+      ],
+      "reward": {
+        "EVID": 1
+      },
+      "perHit": {
+        "CLARITY": 3
+      },
+      "perMiss": {
+        "CLARITY": -2
+      },
+      "title": "Source Check"
+    }
+  },
+  "drive": {
+    "speedLimit": 90,
+    "fuelFlag": "HUB_FUELLED",
+    "noFuelText": "The fuel light is on. Pump 2 is prepaid: pay at the counter, then fill up.",
+    "hazards": [
+      {
+        "type": "truck",
+        "at": 0.35,
+        "text": "A truck drifts into your lane."
+      },
+      {
+        "type": "cones",
+        "at": 0.55,
+        "text": "Roadworks: cones in the rain."
+      },
+      {
+        "type": "puddle",
+        "at": 0.75,
+        "text": "Standing water. The wheel goes light."
+      }
+    ],
+    "pullOver": {
+      "text": "You pull onto the hard shoulder, hazard lights on. Your hands are shaking.",
+      "effects": {}
+    },
+    "crash": {
+      "text": "Your vision doubles. The car scrapes the barrier and stops.",
+      "effects": {
+        "HP": -2
+      },
+      "flags": [
+        "DROVE"
+      ]
+    },
+    "destinations": [
+      {
+        "id": "pharmacy",
+        "label": "Pharmacy on duty, Borgo San Martino",
+        "km": 6,
+        "requires": [],
+        "arrive": "pharmacy",
+        "route": "pharmacy"
+      },
+      {
+        "id": "hospital",
+        "label": "Hospital, Pronto Soccorso",
+        "km": 14,
+        "arrive": "hospital",
+        "route": "hospital"
+      },
+      {
+        "id": "home",
+        "label": "Home",
+        "km": 20,
+        "arrive": "home",
+        "route": "home"
+      }
+    ],
+    "arrivals": {
+      "pharmacy": {
+        "text": "The on-duty pharmacist looks at you through the night hatch and goes pale. \"Sit down. Read this while I call 118.\"",
+        "game": "label",
+        "effects": {
+          "HP": -1
+        },
+        "flags": [
+          "DROVE",
+          "CALLED_118"
+        ],
+        "then": "v1_para"
+      },
+      "hospital": {
+        "text": "You park crooked across two spaces by the ER doors. A nurse sees you sway and runs out.",
+        "effects": {
+          "HP": -2
+        },
+        "flags": [
+          "DROVE"
+        ],
+        "then": "v1_para"
+      },
+      "home": {
+        "text": "You make it to the sofa. At ten past one you can no longer read the clock. Your phone is in your hand.",
+        "effects": {
+          "HP": -4
+        },
+        "flags": [
+          "DROVE"
+        ],
+        "then": "v1_para"
+      }
+    },
+    "_comment": "Drive world (separate from the hub). Roads are polylines [x,z] in metres, smoothed. A route is a list of roads driven in order. 'station' is where the hub sits on this map.",
+    "roads": [
+      {
+        "id": "motorway",
+        "width": 10,
+        "speed": 110,
+        "points": [
+          [
+            4,
+            -900
+          ],
+          [
+            4,
+            -300
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            400
+          ]
+        ]
+      },
+      {
+        "id": "ramp",
+        "width": 6,
+        "speed": 60,
+        "points": [
+          [
+            9,
+            -70
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            26,
+            60
+          ],
+          [
+            50,
+            110
+          ],
+          [
+            80,
+            145
+          ],
+          [
+            96,
+            152
+          ]
+        ]
+      },
+      {
+        "id": "local",
+        "width": 7,
+        "speed": 60,
+        "points": [
+          [
+            125,
+            152
+          ],
+          [
+            180,
+            170
+          ],
+          [
+            260,
+            230
+          ],
+          [
+            380,
+            320
+          ],
+          [
+            540,
+            380
+          ],
+          [
+            700,
+            400
+          ]
+        ]
+      },
+      {
+        "id": "pharmacy",
+        "width": 7,
+        "speed": 50,
+        "points": [
+          [
+            700,
+            400
+          ],
+          [
+            730,
+            500
+          ],
+          [
+            790,
+            620
+          ],
+          [
+            850,
+            740
+          ],
+          [
+            870,
+            860
+          ]
+        ]
+      },
+      {
+        "id": "hospital",
+        "width": 7,
+        "speed": 60,
+        "points": [
+          [
+            700,
+            400
+          ],
+          [
+            830,
+            430
+          ],
+          [
+            990,
+            420
+          ],
+          [
+            1150,
+            390
+          ],
+          [
+            1300,
+            420
+          ]
+        ]
+      },
+      {
+        "id": "home",
+        "width": 7,
+        "speed": 60,
+        "points": [
+          [
+            700,
+            400
+          ],
+          [
+            690,
+            290
+          ],
+          [
+            660,
+            170
+          ],
+          [
+            600,
+            60
+          ],
+          [
+            560,
+            -40
+          ]
+        ]
+      }
+    ],
+    "station": [
+      110,
+      150
+    ],
+    "intro": {
+      "route": [
+        "motorway"
+      ],
+      "start": 0.12,
+      "choiceAt": 0.2,
+      "exitAt": 0.62,
+      "ramp": [
+        "ramp"
+      ]
+    },
+    "routes": {
+      "pharmacy": [
+        "local",
+        "pharmacy"
+      ],
+      "hospital": [
+        "local",
+        "hospital"
+      ],
+      "home": [
+        "local",
+        "home"
+      ]
+    },
+    "buildings": {
+      "pharmacy": [
+        892,
+        885,
+        200
+      ],
+      "hospital": [
+        1325,
+        448,
+        250
+      ],
+      "home": [
+        545,
+        -66,
+        20
+      ]
+    }
+  },
+  "paths": [
+    {
+      "id": "ignore",
+      "label": "Ignore the symptoms",
+      "how": "Keep driving on the motorway (v1_highway), or refuel and drive home from the hub. The headache clock keeps running in the car; home costs the most HP."
+    },
+    {
+      "id": "selftreat",
+      "label": "Self-treat",
+      "how": "Alex's loose pills (v1_loose), Sofia's gummies (v1_sofia), coffee or an energy drink, or drive to the pharmacy. Each costs HP; the pharmacy ends with a label check and a 118 call."
+    },
+    {
+      "id": "stranger",
+      "label": "Ask a stranger",
+      "how": "Talk to Alex, Sofia, Daniel, Rosa or Marco. What they offer follows their persona (personas.json): Daniel measures, Sofia films, Alex distrusts, Rosa comforts, Marco calls."
+    },
+    {
+      "id": "call_early",
+      "label": "Call 118 early",
+      "how": "Phone > 118, or ask Marco or Daniel, before about 18 min on the clock: the ambulance (8 min) arrives before everyone gathers, and the paramedic scene (v1_para) follows. Calling before 16 min also gives +1 HP."
+    },
+    {
+      "id": "call_late",
+      "label": "Call 118 late",
+      "how": "Calling after about 18 min: the crisis (v1_conflict, then v1_timed) comes first, then the ambulance."
+    }
+  ],
+  "games": {
+    "call118": {
+      "title": "Call 118",
+      "reward": {
+        "CLARITY": 6
+      },
+      "perCorrect": {
+        "CLARITY": 3
+      },
+      "time": 12,
+      "questions": [
+        {
+          "id": "where",
+          "q": "118. Where are you? Give me the exact place.",
+          "options": [
+            {
+              "text": "Da Rosa service station, A1 motorway, exit 24.",
+              "correct": true,
+              "requires": [
+                [
+                  "flag",
+                  "HUB_KNOWS_LOCATION"
+                ]
+              ],
+              "lockHint": "You never checked where you are"
+            },
+            {
+              "text": "Let me check the map... (costs time)",
+              "action": "lookup",
+              "reveals": "HUB_KNOWS_LOCATION"
+            },
+            {
+              "text": "A gas station on the motorway, I'm not sure which.",
+              "correct": false,
+              "why": "The crew loses minutes searching."
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "q": "What is happening?",
+          "options": [
+            {
+              "text": "A pounding headache and blurred vision. I think my blood pressure is very high.",
+              "correct": true
+            },
+            {
+              "text": "I just feel weird.",
+              "correct": false,
+              "why": "Name the symptoms: headache, blurred vision."
+            },
+            {
+              "text": "Nothing serious, sorry to bother you.",
+              "correct": false,
+              "why": "Never play it down on an emergency call."
+            }
+          ]
+        },
+        {
+          "id": "meds",
+          "q": "Do you take any medicines? Have you stopped any?",
+          "options": [
+            {
+              "text": "Amlodipine 5 mg for blood pressure. I stopped it four weeks ago.",
+              "correct": true,
+              "requires": [
+                [
+                  "flag",
+                  "HUB_KNOWS_MED"
+                ]
+              ],
+              "lockHint": "Check the blister in your glovebox to know the name"
+            },
+            {
+              "text": "Blood-pressure pills... I stopped them. I don't remember the name.",
+              "correct": true,
+              "partial": true
+            },
+            {
+              "text": "No, nothing.",
+              "correct": false,
+              "why": "Stopping pills is exactly what the crew needs to know."
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "q": "The ambulance is on its way. Until it arrives, what will you do?",
+          "multi": true,
+          "options": [
+            {
+              "text": "Sit down and stay still",
+              "correct": true
+            },
+            {
+              "text": "Stay where the crew can see me, door unlocked",
+              "correct": true
+            },
+            {
+              "text": "Not drive",
+              "correct": true
+            },
+            {
+              "text": "Take a gummy to calm down",
+              "correct": false
+            },
+            {
+              "text": "Drink a coffee to stay alert",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    "healthpal": {
+      "title": "HealthPal",
+      "reward": {
+        "PRIV": 1
+      },
+      "stages": [
+        {
+          "type": "toggles",
+          "title": "Permissions",
+          "intro": "A video visit needs only some of these. Switch off the rest.",
+          "items": [
+            {
+              "label": "Camera",
+              "needed": true
+            },
+            {
+              "label": "Microphone",
+              "needed": true
+            },
+            {
+              "label": "ID card photo",
+              "needed": false
+            },
+            {
+              "label": "Contacts",
+              "needed": false
+            },
+            {
+              "label": "Location, always",
+              "needed": false
+            },
+            {
+              "label": "Full health record",
+              "needed": false
+            }
+          ]
+        },
+        {
+          "type": "consent",
+          "title": "Your choices",
+          "intro": "Read before you tap. Untick what you don't want, then save.",
+          "items": [
+            {
+              "label": "I accept the Terms of Service (required)",
+              "ticked": true,
+              "keep": true
+            },
+            {
+              "label": "Share my data with selected partners to improve offers",
+              "ticked": true,
+              "keep": false
+            },
+            {
+              "label": "I do not want to not receive personalised health offers",
+              "ticked": true,
+              "keep": false,
+              "why": "A double negative: ticked means you DO get the offers."
+            },
+            {
+              "label": "Let HealthPal sell anonymised data to research partners",
+              "ticked": true,
+              "keep": false
+            }
+          ],
+          "accept": "ACCEPT ALL",
+          "save": "save my choices"
+        },
+        {
+          "type": "spot",
+          "title": "Consultation fee",
+          "intro": "Before paying, tap anything that tells you this may be a scam.",
+          "items": [
+            {
+              "label": "\"A doctor\" (no name)",
+              "red": true
+            },
+            {
+              "label": "No medical registration number",
+              "red": true
+            },
+            {
+              "label": "Offer ends in 04:59",
+              "red": true
+            },
+            {
+              "label": "Card payment only, 80 euro",
+              "red": true
+            },
+            {
+              "label": "Padlock icon in the address bar",
+              "red": false,
+              "why": "A padlock means the connection is encrypted, not that the seller is honest."
+            }
+          ],
+          "close": "Close the app"
+        }
+      ]
+    },
+    "fse": {
+      "title": "Health record (official)",
+      "reward": {
+        "PRIV": 1
+      },
+      "intro": "Your regional electronic health record. The ambulance crew can see what you share. Share what helps them treat you, nothing more.",
+      "items": [
+        {
+          "label": "Medication list",
+          "needed": true
+        },
+        {
+          "label": "Allergies",
+          "needed": true
+        },
+        {
+          "label": "Blood-pressure readings",
+          "needed": true
+        },
+        {
+          "label": "Mental-health notes",
+          "needed": false
+        },
+        {
+          "label": "Full record, all years",
+          "needed": false
+        },
+        {
+          "label": "Location history",
+          "needed": false
+        }
+      ],
+      "flags": [
+        "HUB_FSE_SHARED"
+      ]
+    },
+    "label": {
+      "title": "Read the label",
+      "reward": {
+        "EVID": 1
+      },
+      "perCorrect": {
+        "CLARITY": 3
+      },
+      "stages": [
+        {
+          "type": "find",
+          "intro": "The pharmacist hands you a box: 'for the headache, while you wait'. Find on the box: name, strength, expiry and authorisation code.",
+          "box": [
+            "IBUPROFENE 400 mg",
+            "20 film-coated tablets",
+            "EXP 09/2027",
+            "AIC 012345678",
+            "Lot B2291"
+          ],
+          "targets": [
+            "IBUPROFENE 400 mg",
+            "EXP 09/2027",
+            "AIC 012345678"
+          ],
+          "time": 18
+        },
+        {
+          "type": "dose",
+          "intro": "Leaflet: 1 tablet every 8 hours, at most 3 a day. If you took one at 22:00, when is the next one at the earliest?",
+          "options": [
+            "06:00",
+            "23:00",
+            "Now, the pain is bad"
+          ],
+          "answer": 0,
+          "time": 14
+        },
+        {
+          "type": "warning",
+          "intro": "Which warning matters most for you tonight?",
+          "options": [
+            "Do not use in severe high blood pressure or heart failure.",
+            "May cause drowsiness.",
+            "Store below 25 °C."
+          ],
+          "answer": 0,
+          "time": 12,
+          "outro": "The pharmacist takes the box back. \"Exactly. Not for you, not tonight. The ambulance is coming.\""
+        }
+      ]
+    },
+    "drive": {
+      "title": "Drive",
+      "laneScore": true,
+      "perHazard": {
+        "HP": -1
+      },
+      "reward": {
+        "CLARITY": 4
+      }
+    }
+  }
+}

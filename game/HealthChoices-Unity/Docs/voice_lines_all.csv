@@ -1,0 +1,198 @@
+line_id,speaker,emotion,text
+v1_highway-L0,NARRATOR,tense,23:40. Twenty kilometres from home. A pressure headache is building behind your eyes.
+v1_highway-L1,NARRATOR,uneasy,Four weeks since you stopped your blood-pressure pills. A video called them poison. You felt fine. Until tonight.
+v1_highway-L2,NARRATOR,neutral,A warning light blinks on the dashboard. A gas-station sign glows ahead.
+v1_highway-C0-R0,NARRATOR,worried,You push on. The headache throbs with every heartbeat.
+v1_highway-C1-R0,NARRATOR,calm,You indicate and slow down. Stopping costs you five minutes. Not stopping could cost more.
+v1_highway-C2-R0,ASSISTANT,neutral,"Common causes of headache include dehydration, caffeine withdrawal and stress. There is a coffee machine at the next station."
+v1_highway-C2-R1,NARRATOR,thoughtful,Nothing about blood pressure. It only answered the question you asked.
+v1_ramp-L0,NARRATOR,alarmed,The engine coughs and dies on the exit ramp.
+v1_ramp-L1,NARRATOR,strained,You push the car the last fifty metres. Every push hammers inside your head.
+v1_ramp-C0-R0,NARRATOR,worried,Your hands are shaking when you reach the pumps.
+v1_station-L0,NARRATOR,neutral,You're holding a coffee because the assistant suggested it. It isn't helping.
+v1_station-L1,NARRATOR,neutral,"Fluorescent light, the smell of burnt coffee. The edges of your vision are slightly blurred."
+v1_station-L2,ALEX,curious,"You look pale, friend. Long drive?"
+v1_station-C0-R0,ALEX,knowing,Headaches are your body talking. Most doctors just shut it up with pills.
+v1_station-C0-R1,ALEX,confident,Let me show you something better.
+v1_station-C1-R0,ALEX,approving,Good for you. I've read everything about those pills. The side effects they never tell you.
+v1_station-C1-R1,ALEX,confident,Let me show you something.
+v1_station-C2-R0,ALEX,friendly,Painkillers? Sure. I always carry something.
+v1_loose-L0,NARRATOR,uneasy,Alex pulls three loose white pills from his jacket pocket. No box. No name.
+v1_loose-L1,ALEX,casual,A friend orders them online. Way stronger than the pharmacy stuff.
+v1_loose-C0-R0,NARRATOR,worried,"It goes down dry. You have no idea what it was, or how it mixes with your blood pressure."
+v1_loose-C0-R1,ALEX,confident,"Now, look at this."
+v1_loose-C1-R0,ALEX,defensive,Painkillers. Probably. Does it matter? They work.
+v1_loose-C1-R1,NARRATOR,thoughtful,"No name, no dose, no leaflet. You hand them back."
+v1_loose-C1-R2,ALEX,confident,Fine. Then look at this instead.
+v1_loose-C2-R0,ALEX,shrugging,Suit yourself. There's a smarter way anyway. Look.
+v1_forum-L0,ALEX,excited,This guy explains it all. Natural blood-pressure reset: garlic and a three-day fast.
+v1_forum-L1,ALEX,conspiratorial,Pharma doesn't want you to know this. Read it.
+v1_forum_reply-L0,ALEX,expectant,"So? Pretty convincing, right?"
+v1_forum_reply-C0-R0,ALEX,pleased,"Finally, someone who thinks for themselves. I'll send you the link."
+v1_forum_reply-C0-R1,NARRATOR,worried,Garlic won't bring down a pressure like this. Your head keeps pounding.
+v1_forum_reply-C1-R0,ALEX,surprised,Wait. Let me see that.
+v1_forum_reply-C1-R1,ALEX,thoughtful,Same shop link at the bottom. I never clicked it.
+v1_forum_reply-C1-R2,ALEX,uneasy,"Okay. That's fair. He's selling, not explaining."
+v1_forum_reply-C2-R0,ALEX,defensive,"Sources can be bought too, you know."
+v1_forum_reply-C2-R1,ALEX,thoughtful,But yeah. Not one study. I'll go and look for one.
+v1_forum_reply-C3-R0,ALEX,annoyed,Right. Because doctors never get anything wrong.
+v1_forum_reply-C3-R1,ALEX,cold,Forget I said anything.
+v1_sofia-L0,NARRATOR,neutral,"A car rolls in on a flat tyre. A young woman steps out, phone up, filming."
+v1_sofia-L1,SOFIA,cheerful,Hi guys! Little gas-station adventure tonight!
+v1_sofia-L2,SOFIA,concerned,"Oh no, you look awful. Here, NeuroCalm gummies. Everyone on TikTok swears by them."
+v1_sofia-C0-R0,SOFIA,delighted,Yes! You'll feel amazing in like ten minutes.
+v1_sofia-C0-R1,NARRATOR,alarmed,"Ten minutes later, your heart is racing."
+v1_sofia-C1-R0,SOFIA,amused,"Sure, it's super legit. The review has two million views."
+v1_sofia-C2-R0,SOFIA,shrugging,"Your loss. Anyway, wait, I have a better idea."
+v1_label-L0,SOFIA,impatient,"Quick, my battery's dying."
+v1_label_reply-L0,SOFIA,curious,So? Want one?
+v1_label_reply-C0-R0,SOFIA,surprised,"Wait, seriously? It says 'calm' on the front."
+v1_label_reply-C0-R1,SOFIA,worried,"Okay, that's actually scary. I take them before work."
+v1_label_reply-C1-R0,SOFIA,hesitant,I just trusted the reviews. There were so many.
+v1_label_reply-C1-R1,SOFIA,decisive,Fine. Binning them. Ugh.
+v1_label_reply-C2-R0,SOFIA,cheerful,That's the spirit!
+v1_label_reply-C2-R1,NARRATOR,worried,Your pulse climbs. The headache sharpens.
+v1_app-L0,SOFIA,excited,"Okay, real talk. Download HealthPal. You get a doctor in two minutes!"
+v1_app-L1,NARRATOR,neutral,"The app asks for your ID card photo, your contacts, your location and your full health record."
+v1_app-L2,SOFIA,pushy,Just hit accept all. Everyone does.
+v1_app-C0-R0,SOFIA,pleased,See? Easy.
+v1_app-C0-R1,NARRATOR,uneasy,A pop-up appears. Consultation fee.
+v1_app-C1-R0,NARRATOR,calm,You allow location only. The app still works.
+v1_app-C1-R1,SOFIA,impatient,You're so careful. Fine.
+v1_app-C2-R0,SOFIA,surprised,Old school. Okay.
+v1_app-C2-R1,NARRATOR,neutral,The line rings twice.
+v1_fee-L0,NARRATOR,neutral,"HealthPal: consultation fee, eighty euros. Enter card details to continue."
+v1_fee-L1,NARRATOR,uneasy,No doctor's name. No registration number. Just a timer counting down.
+v1_fee-C0-R0,NARRATOR,regretful,Payment accepted. Please wait for a doctor. Nobody comes.
+v1_fee-C1-R0,NARRATOR,relieved,"You close it. Your data is gone, but your money isn't."
+v1_line-L0,OPERATOR,calm,Medical guard line. What's happening?
+v1_line-L1,NARRATOR,neutral,You explain. The headache. The pills you stopped. The blur.
+v1_line-L2,OPERATOR,urgent,You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now. Don't drive.
+v1_line-C0-R0,OPERATOR,calm,"118. An ambulance is on its way. Sit down, stay where you are, and don't take anything."
+v1_line-C1-R0,OPERATOR,firm,It might be serious. Please call 118 now.
+v1_line-C1-R1,NARRATOR,defensive,You hang up. You don't want a fuss.
+v1_daniel-L0,NARRATOR,neutral,A school minibus pulls in. A man in a cardigan sees you holding your head.
+v1_daniel-L1,DANIEL,alarmed,Your hands are shaking. Did you take something?
+v1_daniel-L2,DANIEL,concerned,Excuse me. You don't look well. I have a blood-pressure monitor in the glovebox. May I?
+v1_daniel-L3,DANIEL,flustered,It keeps asking me to pair it with an app. I never manage these things.
+v1_daniel-C0-R0,DANIEL,relieved,"Of course. The cuff shows the number anyway. Arm out, please."
+v1_daniel-C1-R0,DANIEL,hurt,As you wish. But a number helps more than a guess.
+v1_daniel-C2-R0,DANIEL,focused,Calling now. I'll tell them exactly what you told me.
+v1_bp-L0,NARRATOR,alarmed,"The cuff tightens, then beeps. One hundred ninety over one hundred ten."
+v1_bp-L1,DANIEL,serious,"That's very high. With blurred vision, this is an emergency."
+v1_bp-L2,DANIEL,gentle,Stopping those pills on your own was risky. Your doctor should decide that with you.
+v1_bp-C0-R0,DANIEL,calm,Done. Eight minutes. Sit down and keep still.
+v1_bp-C1-R0,DANIEL,worried,"I can't force you. But I'm staying right here, and I'm keeping my phone ready."
+v1_rosa-L0,NARRATOR,neutral,"The owner, an older woman, hurries over with a cold cloth and a cup."
+v1_rosa-L1,ROSA,warm,"Vinegar cloth on the forehead, and chamomile. My mother did this for every headache."
+v1_rosa-L2,ROSA,kind,"Sit, sit. You're white as the wall."
+v1_rosa-C0-R0,ROSA,pleased,"Bene, bene. Breathe slowly."
+v1_rosa-C0-R1,NARRATOR,calm,The cloth is cool. You feel a little calmer.
+v1_rosa-C1-R0,ROSA,hurt,Superstition? It kept my family going for fifty years.
+v1_rosa-C1-R1,NARRATOR,awkward,She takes the cup back. Daniel looks away.
+v1_rosa-C2-R0,ROSA,approving,"Of course! The cloth for comfort, the doctors for the rest."
+v1_conflict-L0,ALEX,urgent,Forget the ambulance. My herbalist is ten minutes away. I'll drive.
+v1_conflict-L1,ALEX,uneasy,Maybe the ambulance is smarter. I'll wait with you.
+v1_conflict-L2,SOFIA,excited,"Guys, this is crazy. I'm going live."
+v1_conflict-L3,NARRATOR,tense,"Two phones, two plans, and your head is splitting."
+v1_conflict-C0-R0,SOFIA,sulky,"Okay, okay. Camera off."
+v1_conflict-C1-R0,SOFIA,thrilled,We're live! Say hi to eight thousand people!
+v1_conflict-C1-R1,NARRATOR,uneasy,"Your face, your symptoms, your voice. Live."
+v1_conflict-C2-R0,SOFIA,focused,"On it. Nearest emergency room, twelve minutes. Sending it to Daniel."
+v1_timed-L0,NARRATOR,urgent,Your chest tightens. The lights blur and double. Decide now.
+v1_timed-L1,ALEX,urgent,I'll drive you myself!
+v1_timed-L2,SOFIA,panicked,"Another gummy, then lie down!"
+v1_timed-L3,DANIEL,calm,Stay still. The ambulance is eight minutes away.
+v1_timed-C0-R0,NARRATOR,alarmed,"Halfway to his car, your legs give way. In a car, you'd have been alone with it."
+v1_timed-C1-R0,NARRATOR,alarmed,The stimulant hits. Your pulse pounds in your ears.
+v1_timed-C2-R0,DANIEL,steady,Good. Breathe with me. Here they come.
+v1_timed-C3-R0,OPERATOR,calm,118. Ambulance dispatched. Stay seated and don't take anything.
+v1_timed-T-R0,NARRATOR,alarmed,You freeze. Seconds slip away.
+v1_para-L0,NARRATOR,neutral,Signora Rosa called 118 the moment you went pale.
+v1_para-L1,NARRATOR,relieved,Blue lights. A paramedic kneels beside you.
+v1_para-L2,PARAMEDIC,calm,"Hi, I'm Marta. We've got you. When did you stop the medication, and why?"
+v1_para-C0-R0,PARAMEDIC,kind,Thank you. That helps us treat you safely. You're not the first to stop after a video.
+v1_para-C1-R0,PARAMEDIC,concerned,Okay. We'll treat what we see.
+v1_para-C1-R1,NARRATOR,regretful,They will lose time finding out what one sentence could have told them.
+v1_para-C2-R0,PARAMEDIC,kind,A video can't measure your blood pressure. Your doctor can. Don't stop or restart on your own. Talk it through.
+hub_nofuel,NARRATOR,tense,"The fuel light is on. Pump 2 is prepaid: pay at the counter, then fill up."
+hub_pullover,NARRATOR,tense,"You pull onto the hard shoulder, hazard lights on. Your hands are shaking."
+hub_drive_ambulance,NARRATOR,relieved,"You stay in the car, hazards on. Eight minutes later, blue lights fill the mirror."
+hub_arrive_pharmacy,NARRATOR,tense,"The on-duty pharmacist looks at you through the night hatch and goes pale. ""Sit down. Read this while I call 118."""
+hub_arrive_hospital,NARRATOR,tense,You park crooked across two spaces by the ER doors. A nurse sees you sway and runs out.
+hub_arrive_home,NARRATOR,tense,You make it to the sofa. At ten past one you can no longer read the clock. Your phone is in your hand.
+hub_crash,NARRATOR,alarmed,Your vision doubles. The car scrapes the barrier and stops.
+hub_call_mum_0,MUM,worried,Are you home yet? Text me when you're back.
+hub_call_mum_2,MUM,worried,"A headache like your father's? Did you take your pressure pills? If your eyes are blurry you call 118, don't wait."
+hub_car_0,NARRATOR,neutral,"An empty blister pack: AMLODIPINE 5 mg, one a day, prescribed by Dr Bianchi. You stopped four weeks ago, after a video."
+hub_car_1,NARRATOR,neutral,You close your eyes. Resting dulls the pain for a moment. It does not bring the pressure down.
+hub_pump_0,NARRATOR,neutral,The pump clicks off. The warning light on the dashboard goes out.
+hub_pump_1,NARRATOR,neutral,"PREPAGATO: pay at the counter, then fill. Self-service after 22:00."
+hub_road_0,NARRATOR,neutral,"Trucks hiss past in the rain. The green sign reads: A1 MILANO, exit 24. Now you know exactly where you are."
+hub_road_1,NARRATOR,neutral,"Headlights, spray, gone. Nobody stops for a stranger on a motorway at midnight."
+hub_road_2,NARRATOR,neutral,"Borgo San Martino is 6 km away. On foot, in the rain, with this headache: over an hour. No."
+hub_pylon_0,NARRATOR,neutral,"DA ROSA, open 24h. Under it, a small plate: A1, area di servizio, exit 24."
+hub_map_board_0,NARRATOR,neutral,"YOU ARE HERE: A1, exit 24. Pharmacy on duty tonight: Borgo San Martino, 6 km. Hospital (Pronto Soccorso): 14 km."
+hub_coffee_0,NARRATOR,neutral,Hot and bitter. Caffeine can push blood pressure up for a while. Your temples pound harder.
+hub_coffee_1,NARRATOR,neutral,"CAFFE' 1,20. CAPPUCCINO 1,60. Tonight, water is the better choice."
+hub_fridges_0,NARRATOR,neutral,"Cold water. You feel a little better. It does not lower blood pressure, but it doesn't hurt."
+hub_energy_0,NARRATOR,neutral,"""Boost your energy!"" 160 mg caffeine per can. Not suitable for people with high blood pressure."
+hub_energy_1,NARRATOR,neutral,Sugar and caffeine. Your heart races. Bad idea with a pressure like yours.
+hub_poster_0,NARRATOR,neutral,"EMERGENCIES: 118. MEDICAL GUARD (urgent, not life-threatening, nights and weekends): 116117. Signs of an emergency: sudden severe headache, blurred vision, chest pain."
+hub_snacks_0,NARRATOR,neutral,"Crisps, salted nuts. Over the years, a salty diet raises blood pressure."
+hub_table_0,NARRATOR,neutral,You sit. The room steadies a little. The clock on the wall doesn't stop.
+hub_counter_0,CASHIER,neutral,"Marco: ""Pump two, twenty euro. Done."""
+hub_counter_1,CASHIER,neutral,"Marco: ""One euro. You look terrible, you know that?"""
+hub_counter_2,CASHIER,neutral,"Marco: ""No medicines here, it's not allowed. The pharmacy on duty is in Borgo San Martino, six kilometres."""
+hub_counter_3,NARRATOR,neutral,"Marco plugs your phone in behind the till. ""Stay close, the cable is short."""
+hub_counter_5,NARRATOR,neutral,"Marco grabs the landline. ""118? A customer at Da Rosa, exit 24, very unwell."" He covers the phone: ""Eight minutes. Sit down."""
+hub_notices,NARRATOR,neutral,"The notice board: FARMACIE DI TURNO stanotte: Borgo San Martino, via Roma 12.  /  Free blood-pressure check, Thursday 10-12, Croce Rossa. No appointment.  /  Lost dog, white, answers to 'Biscotto'.  /  TAXI 24h: ask at the counter."
+hub_ALEX_transparent,ALEX,surprised,Hang on. Show me that again. ...Huh. I never scrolled that far down.
+hub_ALEX_data,ALEX,surprised,"Okay, a number is a number. I can't argue with a cuff."
+hub_ALEX_authority,ALEX,angry,The Ministry? The same people who take money from pharma? Come on.
+hub_ALEX_popular,ALEX,neutral,"A million views proves nothing. Bots, mostly. ...Although the comments are interesting."
+hub_ALEX_regulatory,ALEX,neutral,A code on a box. Fine. Codes can be faked too.
+hub_ALEX_personal,ALEX,surprised,"You stopped them four weeks ago? And now this? That's... a pattern, I'll give you that."
+hub_ALEX_help_find_pharmacy_yes,ALEX,neutral,"Four seconds. Borgo San Martino, via Roma, open all night. See? You just have to know where to look."
+hub_ALEX_help_find_pharmacy_no,ALEX,angry,Look it up yourself. You've got a phone.
+hub_ALEX_help_call_yes,ALEX,neutral,...Fine. If it makes you feel safer. But I'm telling them about the garlic.
+hub_ALEX_help_call_no,ALEX,angry,For a headache? They'll just give you pills. Let me show you something better.
+hub_ALEX_who,ALEX,neutral,I don't blindly trust doctors. I look at the evidence myself and make up my own mind.
+hub_SOFIA_transparent,SOFIA,surprised,"Wait, really? It says 'calm' on the front. Okay, that's actually scary."
+hub_SOFIA_data,SOFIA,surprised,One-ninety? Is that... bad? That sounds bad.
+hub_SOFIA_authority,SOFIA,neutral,"Too long, didn't read. Is there a video?"
+hub_SOFIA_popular,SOFIA,surprised,"1.2 million views? Okay, that's legit, I'm sharing it."
+hub_SOFIA_regulatory,SOFIA,surprised,There's supposed to be a number? Nobody told me that.
+hub_SOFIA_personal,SOFIA,neutral,You should totally track that in an app. HealthPal does it automatically!
+hub_SOFIA_help_map_yes,SOFIA,neutral,"Done, fourteen kilometres. Want me to send you the pin?"
+hub_SOFIA_help_map_no,SOFIA,angry,Sorry.
+hub_SOFIA_help_call_yes,SOFIA,neutral,"Calling! Oh my God, this is so real. ...Hi, yes, there's someone really sick at Da Rosa?"
+hub_SOFIA_help_call_no,SOFIA,angry,"Me? I'd panic. Use your phone, it's faster."
+hub_SOFIA_who,SOFIA,neutral,"If several people I follow are saying the same thing, there's probably something to it."
+hub_DANIEL_transparent,DANIEL,surprised,Good. You checked who profits. That's the first question.
+hub_DANIEL_data,DANIEL,surprised,"190 over 110 with blurred vision. That's not an opinion, that's an emergency."
+hub_DANIEL_authority,DANIEL,surprised,"Ministry page, dated, with references. That's what I'd trust too."
+hub_DANIEL_popular,DANIEL,angry,"Views are not evidence. Who made it? ...Ah, the health service. Then fine, despite the views."
+hub_DANIEL_regulatory,DANIEL,surprised,No authorisation number. Then it shouldn't be on sale at all.
+hub_DANIEL_personal,DANIEL,surprised,"Amlodipine, stopped four weeks ago. Tell the paramedics exactly that."
+hub_DANIEL_help_call_yes,DANIEL,neutral,"Of course. ...Wait, the lock screen. Sorry. My daughter set this up. There. Hello, 118?"
+hub_DANIEL_help_call_no,DANIEL,angry,Sorry.
+hub_DANIEL_help_app_yes,DANIEL,neutral,"I'll try. Username... password... it wants a code by text? I'm sorry, I never manage these things. You'll be faster."
+hub_DANIEL_help_app_no,DANIEL,angry,Sorry.
+hub_DANIEL_who,DANIEL,neutral,I trust my doctor. I'm less convinced that every app needs access to my health data.
+hub_ROSA_transparent,ROSA,neutral,"Gente cattiva, selling garlic on the internet."
+hub_ROSA_data,ROSA,neutral,"One-ninety... my husband had numbers like that. Sit, tesoro."
+hub_ROSA_authority,ROSA,neutral,"If the Ministry says so, we call. My chamomile can wait."
+hub_ROSA_popular,ROSA,neutral,"Videos, videos. In my day we asked the doctor."
+hub_ROSA_regulatory,ROSA,neutral,No number? Throw it away.
+hub_ROSA_personal,ROSA,neutral,You stopped your pills? Madonna. Never without the doctor.
+hub_ROSA_help_guard_yes,ROSA,neutral,"The guardia medica, 116117. But with your eyes like that, tesoro, it's 118."
+hub_ROSA_help_guard_no,ROSA,angry,Sorry.
+hub_ROSA_who,ROSA,neutral,My mother did this for headaches.
+hub_CASHIER_transparent,CASHIER,neutral,Hm.
+hub_CASHIER_data,CASHIER,neutral,Hm.
+hub_CASHIER_authority,CASHIER,neutral,Hm.
+hub_CASHIER_popular,CASHIER,neutral,Hm.
+hub_CASHIER_regulatory,CASHIER,neutral,Hm.
+hub_CASHIER_personal,CASHIER,neutral,Hm.
+hub_CASHIER_who,CASHIER,neutral,"Pump two, twenty euro."

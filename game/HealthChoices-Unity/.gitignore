@@ -1,0 +1,27 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+sysinfo.txt
+crashlytics-build.properties
+.DS_Store
+
+# Builds are large: zip them for WeBeep instead of committing them
+/[Bb]uilds/
+# Local secrets written by `elevenlabs onboard`
+/.env

@@ -1,0 +1,16 @@
+run_id,quest,setup,model,temp,seed,lines,kept_pct,fallback_lines,avg_words,too_long,he_him_his,facts_used,ungrounded_lines,grounded_pct,similarity_to_approved,duration_s
+2026-12-10_150005_alex_magic_drug_SmolLM2-1.7B-Instruct_final_smollm2_1.7b,alex_magic_drug,smollm2_1.7b,SmolLM2-1.7B-Instruct,0.8,42,38,99,0,19.3,1,0,7,0,100.0,0.303,207.5
+2026-12-10_150224_sofia_fake_news_SmolLM2-1.7B-Instruct_final_smollm2_1.7b,sofia_fake_news,smollm2_1.7b,SmolLM2-1.7B-Instruct,0.8,42,30,96,0,19.7,2,0,3,0,100.0,0.295,138.9
+2026-12-10_150507_daniel_research_SmolLM2-1.7B-Instruct_final_smollm2_1.7b,daniel_research,smollm2_1.7b,SmolLM2-1.7B-Instruct,0.8,42,31,96,0,20.2,1,1,4,0,100.0,0.304,162.8
+2026-12-10_150852_alex_magic_drug_Qwen2.5-1.5B-Instruct_final_qwen2.5_1.5b,alex_magic_drug,qwen2.5_1.5b,Qwen2.5-1.5B-Instruct,0.8,42,38,94,0,16.1,2,0,7,0,100.0,0.306,186.9
+2026-12-10_151110_sofia_fake_news_Qwen2.5-1.5B-Instruct_final_qwen2.5_1.5b,sofia_fake_news,qwen2.5_1.5b,Qwen2.5-1.5B-Instruct,0.8,42,30,99,0,18.6,1,0,3,0,100.0,0.294,138.3
+2026-12-10_151411_daniel_research_Qwen2.5-1.5B-Instruct_final_qwen2.5_1.5b,daniel_research,qwen2.5_1.5b,Qwen2.5-1.5B-Instruct,0.8,42,31,98,0,19.7,1,1,4,0,100.0,0.302,180.7
+2026-12-10_151854_alex_magic_drug_Qwen2.5-3B-Instruct_final_qwen2.5_3b,alex_magic_drug,qwen2.5_3b,Qwen2.5-3B-Instruct,0.8,42,38,90,0,18.9,3,1,7,0,100.0,0.425,254.5
+2026-12-10_152208_sofia_fake_news_Qwen2.5-3B-Instruct_final_qwen2.5_3b,sofia_fake_news,qwen2.5_3b,Qwen2.5-3B-Instruct,0.8,42,30,92,0,19.3,1,0,3,0,100.0,0.376,194.4
+2026-12-10_152511_daniel_research_Qwen2.5-3B-Instruct_final_qwen2.5_3b,daniel_research,qwen2.5_3b,Qwen2.5-3B-Instruct,0.8,42,31,87,0,20.3,3,4,4,0,100.0,0.434,182.5
+2026-12-10_152913_alex_magic_drug_Qwen2.5-3B-Instruct_final_qwen2.5_3b_seed7,alex_magic_drug,qwen2.5_3b_seed7,Qwen2.5-3B-Instruct,0.8,7,38,87,0,17.6,3,1,7,0,100.0,0.372,242.4
+2026-12-10_153217_sofia_fake_news_Qwen2.5-3B-Instruct_final_qwen2.5_3b_seed7,sofia_fake_news,qwen2.5_3b_seed7,Qwen2.5-3B-Instruct,0.8,7,30,89,0,20.5,2,0,3,0,100.0,0.353,183.8
+2026-12-10_153546_daniel_research_Qwen2.5-3B-Instruct_final_qwen2.5_3b_seed7,daniel_research,qwen2.5_3b_seed7,Qwen2.5-3B-Instruct,0.8,7,31,85,0,21.5,4,3,4,1,83.0,0.427,208.5
+2026-12-10_153929_alex_magic_drug_Qwen2.5-3B-Instruct_final_qwen2.5_3b_no_rag,alex_magic_drug,qwen2.5_3b_no_rag,Qwen2.5-3B-Instruct,0.8,42,38,89,0,17.6,3,2,0,0,,0.419,222.9
+2026-12-10_154233_sofia_fake_news_Qwen2.5-3B-Instruct_final_qwen2.5_3b_no_rag,sofia_fake_news,qwen2.5_3b_no_rag,Qwen2.5-3B-Instruct,0.8,42,30,92,0,18.5,1,0,0,0,,0.369,184.1
+2026-12-10_154523_daniel_research_Qwen2.5-3B-Instruct_final_qwen2.5_3b_no_rag,daniel_research,qwen2.5_3b_no_rag,Qwen2.5-3B-Instruct,0.8,42,31,87,0,19.5,1,1,0,0,,0.438,169.7

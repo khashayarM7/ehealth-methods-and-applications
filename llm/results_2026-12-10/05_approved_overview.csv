@@ -1,0 +1,4 @@
+quest,nodes,lines,paths,endings reached,unreachable nodes,longest line (chars),reviewed by,made with
+alex_magic_drug,12,38,28,5,none,175,"LLM team (Amirhossein, Kashayar)",Qwen/Qwen2.5-3B-Instruct
+sofia_fake_news,9,30,26,4,none,175,LLM team (Amirhossein),Qwen/Qwen2.5-3B-Instruct
+daniel_research,10,31,7,2,none,176,LLM team (Amirhossein),Qwen/Qwen2.5-3B-Instruct

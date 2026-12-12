@@ -1,0 +1,6 @@
+setup,kept_pct,fallback_lines,avg_words,too_long,he_him_his,facts_used,ungrounded_lines,grounded_pct,similarity_to_approved,duration_s
+smollm2_1.7b,97.0,0.0,19.73,1.33,0.33,4.67,0.0,100.0,0.3,169.73
+qwen2.5_1.5b,97.0,0.0,18.13,1.33,0.33,4.67,0.0,100.0,0.3,168.63
+qwen2.5_3b,89.67,0.0,19.5,2.33,1.67,4.67,0.0,100.0,0.41,210.47
+qwen2.5_3b_seed7,87.0,0.0,19.87,3.0,1.33,4.67,0.33,94.33,0.38,211.57
+qwen2.5_3b_no_rag,89.33,0.0,18.53,1.67,1.0,0.0,0.0,,0.41,192.23

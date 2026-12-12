@@ -1,0 +1,73 @@
+<html><body>
+<h1>eHealth Game – Storyline &amp; Episode 1 Flow (v2, for comments)</h1>
+<p><i>Replaces v1. Model: Dispatch Ep.1 "Pivot" chart (linear scenes, 2–3 choices each, hidden counters, consequence scenes, ending card). Full episodes after confirmation.</i></p>
+
+<h2>1. Learning goals (each = a recurring theme)</h2>
+<table border="1" cellpadding="4">
+<tr><th>#</th><th>Lesson</th><th>Main persona</th><th>Counter</th></tr>
+<tr><td>L1</td><td>Do not rely on unvetted online / social-media health info</td><td>Alex (conspiracy, confirmation bias)</td><td>EVIDENCE</td></tr>
+<tr><td>L2</td><td>Do not buy unvalidated medicines seen on social media</td><td>Sofia (popularity = credibility)</td><td>EVIDENCE</td></tr>
+<tr><td>L3</td><td>Protect medical-record data (permissions, uploads, sharing)</td><td>Sofia (privacy 4/12), Daniel (good at privacy, weak at tech)</td><td>PRIVACY</td></tr>
+<tr><td>L4</td><td>Do not be arrogant toward traditions; respect them, then check evidence</td><td>Daniel + player's own grandmother</td><td>RESPECT vs ARROGANCE</td></tr>
+</table>
+
+<h2>2. Main character (first-person player)</h2>
+<ul>
+<li><b>Who:</b> "You", newly graduated pharmacist, back in your home neighbourhood. Nameless, so the player projects.</li>
+<li><b>Flaw:</b> know-it-all. You laugh at your grandmother's (Nonna) traditional remedies.</li>
+<li><b>Inciting event:</b> Nonna buys "ImmunoMax – ancient herbal recipe" from an Instagram ad. It interacts with her blood thinner. Your attitude decides whether she tells you or hides it.</li>
+<li><b>Pivot:</b> Dr. Bianchi (mentor, head of the new city Digital Health Desk) recruits you to lead a volunteer squad: Alex, Sofia, Daniel.</li>
+<li><b>Arc:</b> from "expert who lectures" to "guide who listens, then checks evidence".</li>
+<li><b>Antagonist:</b> VitaNova, a wellness brand that sells ImmunoMax AND runs a "free" health-records app that harvests data.</li>
+</ul>
+
+<h2>3. Storyline (3 episodes)</h2>
+<ul>
+<li><b>Ep 1 – First Shift:</b> Nonna + ImmunoMax, recruited, meet squad, first dispatch, clash with neighbourhood herbalist. Lessons L4, L2 intro, L3 intro.</li>
+<li><b>Ep 2 – The Miracle Cure:</b> VitaNova influencer campaign; Sofia is offered a sponsorship; fake "online pharmacy" sells antibiotics without prescription; Alex wants to expose pharma instead of VitaNova. Lessons L1, L2.</li>
+<li><b>Ep 3 – The Leak:</b> VitaNova app leaks records (Nonna's too, if you uploaded them in Ep 1). Daniel must use the digital portal under pressure. Final public meeting with herbalist, doctors, citizens. Lessons L3, L4.</li>
+</ul>
+
+<h2>4. Hidden counters (like RMC / Hero / Antihero)</h2>
+<ul>
+<li><b>GUIDE</b> (Hero-like): respectful + evidence-based choices. <b>KNOW-IT-ALL</b> (Antihero-like): mocking, lecturing choices.</li>
+<li><b>EVIDENCE</b>: checks sources, labels, authorisation numbers.</li>
+<li><b>PRIVACY</b>: protects data, reads permissions.</li>
+<li><b>Trust per persona</b>: ALEX / SOFIA / DANIEL (like the mentor counter). Also changed by dispatch success/fail.</li>
+<li><b>Flags</b>: NONNA_HID_PILLS, RECORDS_UPLOADED, HERBALIST_ALLY → carried to Ep 2–3.</li>
+</ul>
+
+<h2>5. Episode 1 – "First Shift" flow</h2>
+<table border="1" cellpadding="4">
+<tr><th>#</th><th>Scene</th><th>Choices → effect</th><th>Consequence scene</th></tr>
+<tr><td>1</td><td>Nonna's kitchen – she offers herbal tea for your cold</td><td>"Thanks, Nonna" (GUIDE+1) · "That's just placebo" (KNOW+2) · "What's in it?" (GUIDE+1, EVID+1)</td><td>–</td></tr>
+<tr><td>2</td><td>The package – ImmunoMax from Instagram</td><td>"Let me read the label" (EVID+2) · "Stop buying junk!" (KNOW+2) · "If it helps you…" (EVID−1)</td><td>Label: no ministry authorisation, warns vs anticoagulants → she calls her doctor. / Junk: NONNA_HID_PILLS. / Helps: nothing happens (yet).</td></tr>
+<tr><td>3</td><td>Two weeks later</td><td colspan="2">Previous pick decides: Nonna fine and proud of you, OR Nonna in ER with bleeding.</td></tr>
+<tr><td>4</td><td>ER desk – flyer: "Upload records, free app, QR"</td><td>"Scan &amp; upload" (PRIV−2, RECORDS_UPLOADED) · "Who runs this app?" (PRIV+2) · "Use official national health portal" (PRIV+1)</td><td>Who runs it → you spot VitaNova logo (Ep 2 hook).</td></tr>
+<tr><td>5</td><td>Dr. Bianchi's offer</td><td>"Why me?" · "I'll fix people's ignorance" (KNOW+1) · "I made mistakes too" (GUIDE+1)</td><td>–</td></tr>
+<tr><td>6</td><td>Meet Alex – "Doctors lie for pharma money"</td><td>"Show me your sources" (EVID+1, ALEX+1) · "Conspiracy nonsense" (KNOW+2, ALEX−2) · "Some did. Let's see how to tell" (GUIDE+1, ALEX+2)</td><td>–</td></tr>
+<tr><td>7</td><td>Meet Sofia – filming a sponsored "detox gummy" reel, asks you to install a tracker app</td><td>"Who paid for this?" (EVID+1) · "Cute, post it" (SOFIA+1, EVID−1) · "Check the permissions first" (PRIV+1, SOFIA+1)</td><td>Permissions → app asks for contacts, location, health records.</td></tr>
+<tr><td>8</td><td>Meet Daniel – stuck at the console, prefers paper and his GP</td><td>"I'll walk you through it" (DANIEL+2) · "It's easy, just click" (KNOW+1, DANIEL−1) · "Paper is fine today" (DANIEL+1)</td><td>–</td></tr>
+<tr><td>9</td><td><b>DISPATCH (gameplay)</b> – 3 incidents on the map</td><td colspan="2">(a) Reel: "garlic replaces blood-pressure pills" → VERIFY → Daniel. (b) Look-alike pharmacy site sells antibiotics w/o prescription → SEARCH+VERIFY → Alex+Daniel. (c) Woman posts lab results in a forum → PRIVACY → Daniel. Success: persona trust +1. Fail: trust −1, consequence text.</td></tr>
+<tr><td>10</td><td>Herbalist Rosa – "Your Desk calls me a fraud"</td><td>"Your remedies are unscientific" (KNOW+2) · "Which remedy, for what? Let's check together" (GUIDE+2, EVID+1) · "Not my problem"</td><td>Check together → she adds drug-interaction warnings (HERBALIST_ALLY). / Unscientific → she posts a video against the Desk.</td></tr>
+<tr><td>11</td><td>Debrief (LLM chat) – pick Alex, Sofia or Daniel</td><td colspan="2">Free LLM conversation about the shift; reflection on lesson; chosen persona +1.</td></tr>
+<tr><td>12</td><td>Nonna's phone call – "Coming Sunday?"</td><td>"Bring the tea" (GUIDE+1) · "Did you ask your doctor?" (EVID+1) · "Busy, sorry"</td><td>–</td></tr>
+</table>
+
+<h3>Ending card (Ep 1)</h3>
+<ul>
+<li>GUIDE ≥ 6 → <b>"The Trusted Guide"</b></li>
+<li>KNOW-IT-ALL ≥ 6 → <b>"The Cold Expert"</b></li>
+<li>Neither → <b>"The Bystander"</b></li>
+<li>Extra line: EVIDENCE and PRIVACY score + which persona trusts you most. Flags carried to Ep 2.</li>
+</ul>
+
+<h2>6. Open questions</h2>
+<ol>
+<li>Player = young pharmacist OK? (alternatives: medical student, GP resident)</li>
+<li>Nonna + herbalist as tradition theme OK? Any specific Italian tradition to use?</li>
+<li>Timed choices (Dispatch-style) or untimed for accessibility?</li>
+<li>Dispatch gameplay in every episode, or only Ep 1 and Ep 3?</li>
+<li>Is the national health portal (Fascicolo Sanitario Elettronico) the "good" option to show?</li>
+</ol>
+</body></html>

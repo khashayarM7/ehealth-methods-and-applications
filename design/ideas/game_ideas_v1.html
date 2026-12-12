@@ -1,0 +1,101 @@
+<html><body>
+<h1>eHealth Game – Story &amp; Flow Ideas (v1, for comments)</h1>
+<p><i>Scope: main character, story options, player loop, Dispatch-style decisions. Full flows after confirmation. Deadline 15 Dec → design for 3 short episodes.</i></p>
+
+<h2>1. Inputs used</h2>
+<ul>
+<li><b>Personas (DHLI /12):</b> Alex (Search 12, Reliability 4, Relevance 6, Privacy 7, Content 11). Sofia (Search 10, Reliability 6, Relevance 7, Privacy 4, Content 12). Daniel (Search 8, Reliability 11, Relevance 10, Privacy 12, Content 5, Operational 6).</li>
+<li><b>Dispatch gameplay (artbook p.43–47):</b> city map with incident pins + timers; hero cards with a 5-axis stat pentagon; drag hero to incident; success = stat match; heroes become busy/tired; hacking mini-game; between shifts: timed dialogue choices that change relationships and branch the story.</li>
+<li><b>Game design fundamentals (Adams):</b> player-centric design; core mechanics = progression + internal economy + social interaction; hierarchy of challenges; avoid dominant strategies; control positive feedback; foldback story structure (branches that rejoin at key beats).</li>
+<li><b>Report needs:</b> story, characters, walkthrough, target audience, personalization, mechanics, LLM role.</li>
+</ul>
+
+<h2>2. Core mechanic (same in all options)</h2>
+<p><b>Incident pentagon = 5 DHLI skills:</b> SEARCH (searching + navigation) · VERIFY (evaluating reliability) · RELEVANCE · PRIVACY · SHARE (adding self-generated content).</p>
+<ul>
+<li>Incident = a health-information problem (viral cure post, data-hungry app, confusing lab result, fake study, health forum rumour).</li>
+<li>Each incident has a hidden requirement pentagon. Player reads clues to infer it (this is the learning act).</li>
+<li>Player dispatches the right agent(s). Outcome = stat match + player's own answer in a short "verify" mini-game (replaces Dispatch hacking: inspect a fake webpage/app screen and flag author, date, sponsor, permissions).</li>
+<li>Timer + limited agents = resource economy. Wrong dispatch = consequence (citizen harmed, trust lost), not game over.</li>
+</ul>
+
+<h2>3. Main character options</h2>
+
+<h3>Option A – "The Operator" (personas are callers)</h3>
+<ul>
+<li><b>Player:</b> new night-shift operator at a city health-information hotline.</li>
+<li><b>Premise:</b> a misinformation wave hits the city during a flu season. Calls spike. Player must route each call to the right specialist (pharmacist, librarian, privacy officer, GP).</li>
+<li><b>Personas:</b> Alex, Sofia, Daniel are recurring callers (LLM-driven). Their problems escalate across episodes; their trust in the hotline is a meter.</li>
+<li><b>Pros:</b> natural LLM use (live caller chat); clear mapping to real eHealth service.</li>
+<li><b>Cons:</b> personas are passive; player does not grow the personas.</li>
+</ul>
+
+<h3>Option B – "The Coach" (personas are your team) – RECOMMENDED</h3>
+<ul>
+<li><b>Player:</b> former ER nurse, moved to the city's new Digital Health Desk. Given a small volunteer squad of "Health Info Ambassadors": Alex, Sofia, Daniel.</li>
+<li><b>Premise:</b> a wellness app/influencer brand ("Vitalis") spreads a miracle-cure trend and quietly harvests user data. The Desk must handle incidents while the squad is flawed: Alex distrusts institutions, Sofia trusts popularity, Daniel is slow with tech.</li>
+<li><b>Personas:</b> = Dispatch heroes. Their DHLI scores ARE their stat pentagons. Weak stats grow only through player coaching (LLM dialogue between shifts).</li>
+<li><b>Pros:</b> closest to Dispatch (flawed team, cards, relationships); personas used fully; built-in "no dominant strategy" (each persona strong in different axes, Daniel+Sofia complement); clear progression.</li>
+<li><b>Cons:</b> only 3 agents → need 1–2 extra helpers (e.g., "AI search bot", "pharmacist on call") to keep dispatch choices interesting.</li>
+</ul>
+
+<h3>Option C – "The Caregiver" (personal story)</h3>
+<ul>
+<li><b>Player:</b> adult whose parent just got a chronic diagnosis (e.g., type 2 diabetes).</li>
+<li><b>Premise:</b> family and friends (the personas) bombard the player with advice, apps and links. Player "dispatches" each question to a source/person and decides what to follow.</li>
+<li><b>Meters:</b> parent's health, family trust, data exposure.</li>
+<li><b>Pros:</b> high personal relevance; strong emotional stakes; simple to explain.</li>
+<li><b>Cons:</b> weakest Dispatch fit (no map/team); more narrative writing needed.</li>
+</ul>
+
+<h2>4. Player process loop (per episode, Option B)</h2>
+<ol>
+<li><b>Briefing scene</b> – short story beat; timed dialogue choice (Dispatch-style, 5–8 s).</li>
+<li><b>Shift (map)</b> – 4–6 incident pins appear with timers.</li>
+<li><b>Read incident</b> – clues reveal parts of the requirement pentagon.</li>
+<li><b>Dispatch</b> – drag persona card(s) to incident. Busy agents unavailable for X seconds.</li>
+<li><b>Verify mini-game</b> – player flags red flags on the source (optional on easy).</li>
+<li><b>Outcome</b> – success/partial/fail + consequence text; city trust meter updates.</li>
+<li><b>Debrief</b> – LLM chat with one persona; player's coaching choices raise that persona's weak stat and relationship.</li>
+<li><b>Branch</b> – meters decide next episode variant.</li>
+</ol>
+
+<h2>5. Story structure (foldback)</h2>
+<ul>
+<li><b>Ep 1 – Onboarding:</b> small incidents; meet squad. Fixed.</li>
+<li><b>Ep 2 – The trend:</b> Vitalis cure goes viral. Branch by who the player trusted: Alex goes rogue (low relationship) OR helps expose Vitalis sources (high).</li>
+<li><b>Ep 3 – The leak:</b> Vitalis data breach. Branch rejoins. Ending based on 3 meters: City Trust, Squad Growth (avg DHLI gain), Relationships.</li>
+<li><b>Endings (3):</b> Desk funded / Desk survives with warnings / Desk shut down.</li>
+</ul>
+
+<h2>6. Decision → skill mapping (examples)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Incident</th><th>Main axes</th><th>Best dispatch</th><th>Persona lesson</th></tr>
+<tr><td>"Lemon water cures infection" reel</td><td>VERIFY, RELEVANCE</td><td>Daniel</td><td>Sofia: popularity ≠ evidence</td></tr>
+<tr><td>Free symptom app wants contacts + location</td><td>PRIVACY</td><td>Daniel</td><td>Sofia: read permissions</td></tr>
+<tr><td>Find official vaccine schedule fast</td><td>SEARCH, operational</td><td>Sofia / Alex</td><td>Daniel: digital confidence</td></tr>
+<tr><td>Forum claims study proves drug harm</td><td>VERIFY, SEARCH</td><td>Alex + Daniel</td><td>Alex: source quality, confirmation bias</td></tr>
+<tr><td>Write a clear post correcting a rumour</td><td>SHARE, VERIFY</td><td>Sofia + Daniel</td><td>Daniel: creating content</td></tr>
+</table>
+
+<h2>7. Personalization</h2>
+<ul>
+<li>Start: 6-question mini eHEALS/DHLI quiz → sets difficulty, timer length, and which incident types appear more.</li>
+<li>LLM personas react to the player's actual choices (memory of past dispatches).</li>
+<li>End report: player's own pentagon vs start.</li>
+</ul>
+
+<h2>8. Recommendation</h2>
+<p><b>Option B (The Coach).</b> Best fit to Dispatch, uses personas as LLM characters with stats, gives clear report material (mechanics, personalization, LLM). Scope: 3 episodes, ~5 incidents each, 1 verify mini-game type.</p>
+
+<h2>9. Open questions</h2>
+<ol>
+<li>Which option (A/B/C) or mix?</li>
+<li>Player identity: fixed (ER nurse) or nameless/customizable?</li>
+<li>Add 1–2 non-persona helper agents? (needed for Option B)</li>
+<li>Target audience: university students, general adults, or health workers?</li>
+<li>LLM inside Unity (API calls live) or only in debrief chats?</li>
+<li>Language: English only, or Italian too?</li>
+<li>Keep the "Vitalis" antagonist, or a real-world topic (e.g., vaccines, diet)?</li>
+</ol>
+</body></html>

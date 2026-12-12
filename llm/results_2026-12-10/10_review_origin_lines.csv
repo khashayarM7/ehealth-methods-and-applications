@@ -1,0 +1,100 @@
+quest,slot,approved line,best similarity,kind
+alex_magic_drug,invite / npc_line,"Hey man, gotta meet up soon. Need your help with something quick later today if u can swing by!",1.0,as generated
+alex_magic_drug,invite / choice 1 / player,On my way; thanks man!,1.0,as generated
+alex_magic_drug,invite / choice 1 / reply,Great! Door’s unlocked - see ya!,1.0,as generated
+alex_magic_drug,alex_request / npc_line,"Man, this Energix Forte has been amazing on everyone who tried it! It really wakes you right back up when your morning slump hits.",1.0,as generated
+alex_magic_drug,alex_request / choice 1 / player,"Tell me more about why you need this, man. How have you been feeling lately?",0.98,as generated
+alex_magic_drug,alex_request / choice 1 / reply,"Aw man, calm down! Yeah, I’ve had a rough week trying to finish all these projects...",1.0,as generated
+alex_magic_drug,alex_request / choice 2 / player,"Gotcha, I’ll get it for you right now; it’s been doing wonders for others.",1.0,as generated
+alex_magic_drug,alex_request / choice 2 / reply,"Great news, buddy! Thanks a bunch.",1.0,as generated
+alex_magic_drug,alex_details / npc_line,"Honestly? I sleep maybe four or five hours, I'm on six coffees a day, and some nights my heart is racing. But thousands of people swear by this stuff, they can't all be wrong.",0.37,rewritten
+alex_magic_drug,alex_details / choice 1 / player,"Okay, I'll take care of it. But promise me you'll get some rest tonight, alright?",0.52,rewritten
+alex_magic_drug,alex_details / choice 1 / reply,"Thanks buddy, you always have my back.",0.46,rewritten
+alex_magic_drug,on_the_street / npc_line,"You're out on the street with Alex's message still open on your phone. You could look up Energix Forte first, or go straight to the pharmacy.",0.47,rewritten
+alex_magic_drug,on_the_street / choice 1 / player,Let's check out this Energix Forte online real quick.,1.0,as generated
+alex_magic_drug,on_the_street / choice 2 / player,Straight to the pharmacy; no time for looking it up now.,1.0,as generated
+alex_magic_drug,research_result / npc_line,"Energix Forte is a strong caffeine and guarana supplement. With Alex's six coffees a day, it could make his heart race. And all the reviews come from the seller's own site.",0.5,rewritten
+alex_magic_drug,research_result / choice 1 / player,"Hey Alex, I looked it up. Energix Forte is a lot of caffeine on top of your six coffees a day. It could make your heart race and your sleep even worse.",0.58,rewritten
+alex_magic_drug,research_result / choice 1 / reply,"Yeah, yeah, you're an expert now, aren't you? Thousands of people say it works.",0.42,rewritten
+alex_magic_drug,research_result / choice 2 / player,Time for some expert advice on these supplements.,1.0,as generated
+alex_magic_drug,pharmacy / npc_line,"Hi there, how can I help you today?",0.47,rewritten
+alex_magic_drug,pharmacy / choice 1 / player,What do you think of Energix Forte for a friend of mine who's exhausted all the time?,0.49,rewritten
+alex_magic_drug,pharmacy / choice 1 / reply,"Sure. Tell me a bit about your friend first: how long has he been this tired, and how much coffee does he drink?",0.47,rewritten
+alex_magic_drug,pharmacy / choice 2 / player,"Just a box of Energix Forte, please.",0.52,rewritten
+alex_magic_drug,pharmacy / choice 2 / reply,"Here you go. Just so you know, it's very strong, there's a lot of caffeine in it.",0.44,rewritten
+alex_magic_drug,pharmacy / choice 3 / player,"No thanks, I've decided I don't need that today. Thank you for asking though.",1.0,as generated
+alex_magic_drug,pharmacy / choice 3 / reply,"Of course, let me know if there's anything else. Have a good evening!",1.0,as generated
+alex_magic_drug,end_told_alex / npc_line,"Five minutes on Google and now you're the expert? You didn't even ask anyone who actually knows. I don't need a lecture, man.",0.36,rewritten
+alex_magic_drug,pharmacist_opinion / npc_line,"It's a strong caffeine supplement, not a good idea for someone who drinks a lot of coffee or sleeps badly. If he's been tired for weeks, a doctor should check it.",0.41,rewritten
+alex_magic_drug,pharmacist_opinion / variant 1 / npc_line,"With six coffees a day and a racing heart, this is not for him. He should cut down on coffee, I can recommend a mild sleep aid, and his doctor should check his heart.",0.49,rewritten
+alex_magic_drug,pharmacist_opinion / choice 1 / player,Thanks. Then I'll take the mild sleep aid for Alex.,0.5,rewritten
+alex_magic_drug,pharmacist_opinion / choice 1 / reply,"Here's a gentle sleep aid. It only helps for a short time though, so he should cut down on coffee and see his doctor if he keeps sleeping badly.",0.38,rewritten
+alex_magic_drug,pharmacist_opinion / choice 2 / player,"I see, thank you for the information. My friend specifically requested Energix Forte, so please go ahead with the purchase.",0.76,edited
+alex_magic_drug,pharmacist_opinion / choice 2 / reply,"Alright. Just tell him it's very strong, and with a lot of coffee it can make his heart race and his sleep worse. Here you go.",0.46,rewritten
+alex_magic_drug,pharmacist_opinion / choice 3 / player,"I appreciate the advice, but I won't buy it. I'll talk to Alex about the risks.",0.56,rewritten
+alex_magic_drug,pharmacist_opinion / choice 3 / reply,"Agreed, discussing the potential risks will help Alex make an informed decision. Take care!",0.37,rewritten
+alex_magic_drug,end_bought / npc_line,"Finally! First dose right now, with a coffee of course. I can already feel it working!",0.46,rewritten
+alex_magic_drug,alex_er / npc_line,I'm in the ER... after the Energix and my usual coffees my heart was racing so bad I got scared. The doctors said it was way too much caffeine. Pretty embarrassing.,0.37,rewritten
+alex_magic_drug,end_refused / npc_line,"Seriously? Fine, I'll just order it online myself then.",0.43,rewritten
+alex_magic_drug,end_good / npc_line,"Wait, you actually asked the pharmacist about me? Thanks, buddy. I'll cut down on the coffee... and maybe call my doctor.",0.37,rewritten
+sofia_fake_news,invite / npc_line,We've been working way too hard this week. Coffee break? I've got something to show you!,0.43,rewritten
+sofia_fake_news,invite / choice 1 / player,"Sounds good, we could both use a break. See you at the coffee shop!",0.54,rewritten
+sofia_fake_news,invite / choice 1 / reply,Perfect! Wait till you see what I'm drinking now.,0.44,rewritten
+sofia_fake_news,coffee_intro / npc_line,"No cappuccino for me anymore, just this green smoothie! I started the Boost Plan two weeks ago, from a fitness influencer I follow. I already have so much more energy at work!",0.43,rewritten
+sofia_fake_news,coffee_intro / choice 1 / player,Tell me more about this Boost Plan. What's in it?,0.76,edited
+sofia_fake_news,coffee_intro / choice 1 / reply,"Happy to! It's all plants: veggies, beans, nuts and whole grains. No processed food, no added sugar.",0.4,rewritten
+sofia_fake_news,plan_details / npc_line,"And I only eat within eight hours a day and drink two litres of water. No supplements either, she says those are only for people who eat badly. So clean, right?",0.36,rewritten
+sofia_fake_news,plan_details / choice 1 / player,"Sounds intense. Anyway, have you tried any new recipes lately?",0.78,edited
+sofia_fake_news,plan_details / choice 1 / reply,"Oh yes, a green juice with spinach, kale, banana and ginger. I'll send you the recipe!",0.41,rewritten
+sofia_fake_news,plan_details / choice 2 / player,Great job sticking to the plan! I'm really impressed.,0.6,edited
+sofia_fake_news,plan_details / choice 2 / reply,"Thanks, glad you think so! Any support makes me even happier!",0.74,edited
+sofia_fake_news,plan_details / choice 3 / player,"Honestly, following a diet from an influencer sounds like a bad idea. Maybe check with a professional first?",0.48,rewritten
+sofia_fake_news,plan_details / choice 3 / reply,"Oh come on, don't be such a buzzkill! Not everything has to come from boring old textbooks.",0.44,rewritten
+sofia_fake_news,plan_details / choice 4 / player,I'd like to read more about it before I give you my opinion.,0.51,rewritten
+sofia_fake_news,plan_details / choice 4 / reply,"Curious, huh? Here's her page, she explains everything!",0.46,rewritten
+sofia_fake_news,end_unnoticed / npc_line,"This smoothie is amazing. Okay, back to work, I've got energy for days!",0.4,rewritten
+sofia_fake_news,sofia_symptoms / npc_line,"I thought the Boost Plan would give me extra energy, but I'm tired and weak all the time, and I get pins and needles in my hands. I eat so healthy, what's going on?",0.56,rewritten
+sofia_fake_news,sofia_symptoms / choice 1 / player,You should see your doctor about this. These symptoms don't seem normal.,0.61,edited
+sofia_fake_news,sofia_symptoms / choice 1 / reply,You're right. I'll book an appointment today.,0.42,rewritten
+sofia_fake_news,sofia_symptoms / choice 2 / player,It's probably just stress. It'll pass.,0.38,rewritten
+sofia_fake_news,sofia_symptoms / choice 2 / reply,"Yeah, work has been crazy lately. Thanks, that's a relief.",0.36,rewritten
+sofia_fake_news,research / npc_line,"That evening you read about the Boost Plan. Most of it is healthy, but with no animal products and no supplements it lacks vitamin B12, which can cause tiredness and weakness.",0.46,rewritten
+sofia_fake_news,research / choice 1 / player,"It's her diet, not my business. I'll keep this to myself.",0.38,rewritten
+sofia_fake_news,research / choice 2 / player,"I read about the Boost Plan. You should stop it: it has no reliable source of vitamin B12, and that can make you tired and weak.",0.43,rewritten
+sofia_fake_news,research / choice 2 / reply,"Oh come on, I feel fantastic on this plan. I'm not stopping now!",0.47,rewritten
+sofia_fake_news,research / choice 3 / player,"Most of the Boost Plan looks good, but there's nothing from animals in it. You should add a vitamin B12 supplement, or eat foods with added B12.",0.55,rewritten
+sofia_fake_news,research / choice 3 / reply,"Good point, I definitely need B12 if I'm avoiding meat and dairy. Thanks for bringing that up, I'll get a supplement first thing tomorrow.",0.82,edited
+sofia_fake_news,end_waiting / npc_line,"Okay... back to my desk. I'm still so tired, though.",0.37,rewritten
+sofia_fake_news,sofia_after_doctor / npc_line,"Turns out the pins and needles were low vitamin B12, from the Boost Plan! My doctor gave me supplements, so it's easy to fix. The influencer never mentioned that...",0.4,rewritten
+sofia_fake_news,end_good / npc_line,"Look, I got the B12! Thanks for reading the whole thing and not just the headline.",0.46,rewritten
+daniel_research,call_out / npc_line,Good evening! Sorry to bother you. My back hurts and my doctor is away for two weeks. Can I take ibuprofen with my blood pressure pills? I'm hopeless with computers...,0.4,rewritten
+daniel_research,call_out / choice 1 / player,"I'll ask Alex, he always has an answer about health.",0.55,rewritten
+daniel_research,call_out / choice 1 / reply,"Thank you... Alex, you say? Well, if you think so.",0.45,rewritten
+daniel_research,call_out / choice 2 / player,"I'll ask Sofia, she reads a lot about health.",0.55,rewritten
+daniel_research,call_out / choice 2 / reply,"Thank you very much, that will be most helpful.",1.0,as generated
+daniel_research,call_out / choice 3 / player,I'll search online for you tonight and get back to you.,0.7,edited
+daniel_research,call_out / choice 3 / reply,That's very kind of you. Computers really aren't my thing.,0.47,rewritten
+daniel_research,call_out / choice 4 / player,I'll ask the pharmacist down the street. She'll know what's safe with your pills.,0.65,edited
+daniel_research,call_out / choice 4 / reply,"That's a sensible idea. Yes, a pharmacist is the right person to ask.",0.44,rewritten
+daniel_research,alex_answer / npc_line,"No probs, buddy. Ibuprofen won't hurt him, he can even double the dose. And those blood pressure pills are just a scam by the drug companies anyway.",0.62,edited
+daniel_research,alex_answer / choice 1 / player,"Alex says ibuprofen is totally safe, you can even double the dose, and that blood pressure pills are a scam by the drug companies.",0.7,edited
+daniel_research,alex_answer / choice 1 / reply,"Hmm... I just checked the leaflet of my blood pressure pills, and there's a warning about painkillers like ibuprofen. I don't think I'll follow that advice.",0.41,rewritten
+daniel_research,alex_answer / choice 2 / player,Double the dose? No way. I'd better ask the pharmacist.,0.51,rewritten
+daniel_research,sofia_study / npc_line,Got you covered! I found this study on social media: it says ibuprofen is safe for everyone.,0.59,rewritten
+daniel_research,sofia_study / choice 1 / player,Not everything on social media holds water. Let me read it properly first.,0.61,edited
+daniel_research,sofia_study / choice 2 / player,Here's a study Sofia found. It says ibuprofen is fine for everyone.,0.56,rewritten
+daniel_research,sofia_study / choice 2 / reply,"Thank you. But I read it, and it says nothing about people who take blood pressure pills. I think I'll ask a professional myself.",0.47,rewritten
+daniel_research,search_minigame / npc_line,"At home, you open an encyclopedia-style health page to find out if ibuprofen is safe with blood pressure pills.",0.71,edited
+daniel_research,pharmacist_answer / npc_line,"With blood pressure pills, ibuprofen can raise blood pressure and make them work less well. Paracetamol is usually safer. He can bring his medicine box and I'll check.",0.54,rewritten
+daniel_research,pharmacist_answer / choice 1 / player,"Daniel, the pharmacist says ibuprofen can raise your blood pressure and make your pills work less well. Paracetamol is usually safer, and she can check your medicine box.",0.58,rewritten
+daniel_research,pharmacist_answer / choice 1 / reply,"What a relief, thank you! I'll go to the pharmacy with my pills tomorrow.",0.5,rewritten
+daniel_research,end_bad / npc_line,Thank you for trying. I think I'll wait and ask a professional myself.,0.53,rewritten
+daniel_research,study_check / npc_line,"The study was done on young, healthy athletes, not on people with high blood pressure. Reliable sources say ibuprofen can raise blood pressure and weaken blood pressure pills.",0.66,edited
+daniel_research,study_check / choice 1 / player,"The study was only on young athletes. Reliable sources say ibuprofen can raise your blood pressure and weaken your pills. Paracetamol is usually better, but ask the pharmacist.",0.63,edited
+daniel_research,study_check / choice 1 / reply,Thank you for checking so carefully. I'll ask the pharmacist about paracetamol tomorrow.,0.48,rewritten
+daniel_research,search_found / npc_line,"You find a reliable section: ibuprofen can raise blood pressure and weaken blood pressure pills. Paracetamol is usually preferred, and a pharmacist can check Daniel's pills.",0.5,rewritten
+daniel_research,search_found / choice 1 / player,"I read that ibuprofen can raise your blood pressure and weaken your pills. Paracetamol is usually better, and the pharmacist can check your exact medicines.",0.58,rewritten
+daniel_research,search_found / choice 1 / reply,Thank you for finding that. I'll take my medicine box to the pharmacy tomorrow.,0.53,rewritten
+daniel_research,search_failed / npc_line,"You get lost among adverts and forum posts, and you can't find a clear answer.",0.7,edited
+daniel_research,search_failed / choice 1 / player,Time to swing by the pharmacy then.,1.0,as generated
+daniel_research,end_good / npc_line,"Thank you, really. I'm glad you checked a reliable source instead of guessing. Come by for a coffee sometime!",0.42,rewritten

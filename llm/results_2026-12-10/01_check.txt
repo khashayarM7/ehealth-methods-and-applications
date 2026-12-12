@@ -1,0 +1,14 @@
+quest alex_magic_drug: OK
+quest daniel_research: OK
+quest sofia_fake_news: OK
+knowledge base: OK (4 warning(s))
+    warning: data_privacy.md 'Checking app permissions': source has no link, add one if you can
+    warning: information_literacy.md 'Does a study answer your question?': source has no link, add one if you can
+    warning: information_literacy.md 'Reading the whole thing, not just the headline': source has no link, add one if you can
+    warning: tags not used by any quest yet: app_privacy, health_data, medicines_online, sleep_aid
+endings alex: OK
+endings daniel: OK
+endings sofia: OK
+approved alex_magic_drug: OK
+approved daniel_research: OK
+approved sofia_fake_news: OK

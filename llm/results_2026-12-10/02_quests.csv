@@ -1,0 +1,4 @@
+quest,npc,title,steps,choices,endings,choices with a delayed event,mini-games,knowledge tags
+alex_magic_drug,alex,The magic drug,12,14,5,2,0,"caffeine, online_health_claims, pharmacist_advice, sleep"
+sofia_fake_news,sofia,Fake news,9,11,4,7,0,"influencer_health, plant_based_diet, vitamin_b12"
+daniel_research,daniel,A bit of research,10,12,2,0,1,"nsaids_blood_pressure, pharmacist_advice, source_evaluation"

@@ -1,0 +1,21 @@
+{"name":"V5 – Night Train","col":[255,240,250],
+"premise":"Overnight train to Milan with your 8-year-old brother (25 kg). At 2 AM he has a high fever and vomits. The next stop with a hospital is 90 minutes away.",
+"meet":"Compartment passengers: Sofia (influencer, oils + online pharmacy) · Alex (going to a \"natural health\" conference) · Daniel (teacher with a first-aid kit) · Old signora (tradition)",
+"nodes":[
+{"t":"1  22:30 boarding – Mum texts: \"His health card is in the bag\"","c":["Photo of the card → family group chat\nPRIV−1","Keep it in the bag\nPRIV+1","Ask your brother how he feels\nHEALTH+1"],"s":["Cousin forwards it to friends","Safe","\"A bit tired.\" You note it"]},
+{"t":"2  Compartment – meet Sofia, Alex, Daniel","c":["Chat with everyone\nALEX+1 SOFIA+1 DANIEL+1","Sleep","Read"],"s":["Alex: off to a natural-health conference","Lights out","Daniel: \"He looks flushed\""]},
+{"t":"3  2 AM – your brother is burning hot, vomits","c":["Search \"child fever\"\nEVID−1","Measure temp, give water\nHEALTH+1","Wake the conductor\nEVID+1"],"s":["A forum: \"hot bath + vinegar\"","39.8 °C","Conductor: next big stop Bologna"]},
+{"t":"4  Sofia – essential-oil roller + \"kids paracetamol\" from an online shop","c":["Use both\nEVID−2 HEALTH−1 SOFIA+1 GAVE_TABLETS","\"Let me check the box\"\nEVID+1 SOFIA+1","Refuse rudely\nARRO+1 SOFIA−1"],"s":["He gets drowsy","→ mini-game","Sofia offended, silent"]},
+{"t":"5  MINI-GAME – Dose check","mini":"Read the box: active ingredient, mg per tablet, weight table, country of approval. Brother = 25 kg.\nCorrect dose + spot unapproved brand EVID+2 · wrong dose HEALTH−1"},
+{"t":"6  Alex – \"Fever is natural. Meds and vaccines did this.\"","c":["Wait it out\nHEALTH−2 ALEX+1","\"What's your source?\"\nEVID+1 ALEX+1 ALEX_DOUBTS","Mock him\nARRO+2 ALEX−2"],"s":["Fever climbs","\"A doctor on YouTube…\" he hesitates","He turns to the window"]},
+{"t":"7  Mum calls – \"Send a photo to my friend's paediatric WhatsApp group\"","c":["Photo with face and name\nPRIV−2 DATA_SHARED","Only temperature and symptoms\nPRIV+1","Call the paediatric emergency line\nEVID+1"]},
+{"t":"8  Train Wi-Fi tele-doctor – \"upload his full health record\"","c":["Upload the record\nPRIV−2 DATA_SHARED","Age, weight, symptoms only\nPRIV+1 EVID+1","Skip it\nHEALTH−1"],"s":["Record goes to an ad network","Advice: correct dose, get off at Bologna","No advice"]},
+{"t":"9  Old signora – wet socks, a lullaby from her village","c":["Thank her, let her help\nRESP+2","\"Medieval stuff\"\nARRO+2","\"Thank you – with the correct dose too\"\nRESP+1 EVID+1"],"s":["He calms, sleeps 20 min\nHEALTH+1","She clutches her bag, silent","He calms; you set a timer"]},
+{"t":"10  Daniel – thermometer, dose by weight, writes times on paper","c":["Calculate it together\nEVID+1 DANIEL+2","Ignore the dose\nHEALTH−1","\"I'll use the app\"\nDANIEL−1"]},
+{"t":"11  3:15 AM","scene":"Previous pick affects scene: GAVE_TABLETS → drowsy, vomits again · otherwise → fever 39.2, stable"},
+{"t":"12  TIMED (8 s) – 40 °C, Bologna in 10 min. Whose plan?","timed":true,"c":["Alex: \"No meds, hospitals overreact\"\nHEALTH−2 ALEX+1","Sofia: \"More tablets, let him sleep\"\nHEALTH−2 SOFIA+1","Daniel: \"Right dose, get off at Bologna\"\nHEALTH+2 DANIEL+1"],"s":["Shaking chills","Hard to wake him","Ambulance on the platform"]},
+{"t":"13  Platform – paramedic: \"What did he take, and when?\"","c":["Exact list with times\nEVID+1","\"Some tablets from a lady\"\nEVID−1","Hand them Sofia's box\nEVID+1"],"s":["Quick triage","Extra tests, delay","\"This brand isn't approved here\""]},
+{"t":"14  Hospital, 5 AM – you call Mum","c":["Tell her what you learned\nEVID+1","Blame Sofia\nARRO+1","\"The signora and Daniel helped\"\nRESP+1"]},
+{"t":"15  Morning – Sofia DMs: \"Can I post about last night?\"","c":["\"No\"\nPRIV+1","\"Yes, with his face\"\nPRIV−2","\"Post the dose lesson, no names\"\nSOFIA+1 EVID+1"]}
+],
+"end":"ENDING CARDS\nHEALTH ≥ 3 → \"Safe Morning\"\nHEALTH < 0 → \"Hospital in Bologna\"\nARRO ≥ 5 → \"Silent Compartment\"\nPRIV ≤ −3 → \"Viral Brother\"\nThen: LLM debrief with the NPC who trusts you most"}

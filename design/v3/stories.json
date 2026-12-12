@@ -1,0 +1,4408 @@
+{
+ "version": "3.2",
+ "game": "eHealth first-person story game",
+ "vars": {
+  "HP": 10,
+  "EVID": 0,
+  "PRIV": 0,
+  "RESP": 0,
+  "ARRO": 0,
+  "CLARITY": 0,
+  "REL_ALEX": 0,
+  "REL_SOFIA": 0,
+  "REL_DANIEL": 0
+ },
+ "lessons": {
+  "L1": "Don't rely on unvetted online or social-media health information",
+  "L2": "Don't buy unvalidated medicines from social media",
+  "L3": "Protect your medical records and health data",
+  "L4": "Respect traditions, then check the evidence"
+ },
+ "rules": {
+  "debrief": "show every debrief line whose cond holds, as the safer action for each mistake",
+  "choice.req": "all conditions must hold, else the choice is shown locked with lockHint",
+  "cond": "[var, op, value] or [\"flag\"|\"noflag\", NAME]; empty list = always",
+  "outcome": "first outcome whose cond holds (HP bands)",
+  "epilogues": "every epilogue whose cond holds",
+  "fates": "first matching fate per NPC",
+  "timed": "if timer runs out, timeoutChoice applies",
+  "investigate": "player taps clues until timer ends or presses Continue; each clue applies effects once; timeoutFlags set if timer ran out",
+  "lines": "node.lines are played in order on entering a node (skip lines whose cond fails); choice.reply is played after the choice, before moving on; max ~25 words per line; emotion tag drives the TTS style and the portrait"
+ },
+ "scenarios": [
+  {
+   "id": "V1",
+   "title": "Last Stop",
+   "setting": "A remote gas station, 23:40",
+   "hpLabel": "Your HP",
+   "premise": "Four weeks ago a video called your blood-pressure pills \"poison\", so you stopped them. Tonight, driving home, the headache starts.",
+   "lessons": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "start": "v1_highway",
+   "nodes": [
+    {
+     "id": "v1_highway",
+     "phase": "Highway",
+     "type": "checkpoint",
+     "text": "23:40. A pressure headache builds behind your eyes. A warning light blinks on the dashboard.",
+     "choices": [
+      {
+       "label": "Keep driving. It's only 20 km.",
+       "next": "v1_ramp",
+       "effects": {
+        "HP": -1
+       },
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "worried",
+         "text": "You push on. The headache throbs with every heartbeat."
+        }
+       ]
+      },
+      {
+       "label": "Pull into the gas station.",
+       "next": "v1_station",
+       "effects": {
+        "HP": 1
+       },
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "calm",
+         "text": "You indicate and slow down. Stopping costs you five minutes. Not stopping could cost more."
+        }
+       ]
+      },
+      {
+       "label": "Ask the voice assistant: \"headache causes\".",
+       "next": "v1_station",
+       "effects": {
+        "EVID": -1
+       },
+       "flags": [
+        "ASSISTANT_COFFEE"
+       ],
+       "reply": [
+        {
+         "speaker": "ASSISTANT",
+         "emotion": "neutral",
+         "text": "Common causes of headache include dehydration, caffeine withdrawal and stress. There is a coffee machine at the next station."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "thoughtful",
+         "text": "Nothing about blood pressure. It only answered the question you asked."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "tense",
+       "text": "23:40. Twenty kilometres from home. A pressure headache is building behind your eyes."
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "uneasy",
+       "text": "Four weeks since you stopped your blood-pressure pills. A video called them poison. You felt fine. Until tonight."
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "A warning light blinks on the dashboard. A gas-station sign glows ahead."
+      }
+     ]
+    },
+    {
+     "id": "v1_ramp",
+     "phase": "Highway",
+     "type": "scene",
+     "text": "The engine dies on the exit ramp. You push the car the last 50 metres. The headache hammers.",
+     "choices": [
+      {
+       "label": "Continue",
+       "next": "v1_station",
+       "effects": {
+        "HP": -1
+       },
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "worried",
+         "text": "Your hands are shaking when you reach the pumps."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "alarmed",
+       "text": "The engine coughs and dies on the exit ramp."
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "strained",
+       "text": "You push the car the last fifty metres. Every push hammers inside your head."
+      }
+     ]
+    },
+    {
+     "id": "v1_station",
+     "phase": "Gas station",
+     "type": "checkpoint",
+     "text": "Fluorescent light. A man at the coffee machine looks at you. ALEX (38, freelance designer): \"You look pale, friend.\" Your vision is slightly blurred.",
+     "choices": [
+      {
+       "label": "\"Just a headache.\"",
+       "next": "v1_forum",
+       "reply": [
+        {
+         "speaker": "ALEX",
+         "emotion": "knowing",
+         "text": "Headaches are your body talking. Most doctors just shut it up with pills."
+        },
+        {
+         "speaker": "ALEX",
+         "emotion": "confident",
+         "text": "Let me show you something better."
+        }
+       ]
+      },
+      {
+       "label": "\"I stopped my blood-pressure pills a month ago.\"",
+       "next": "v1_forum",
+       "effects": {
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "TOLD_ALEX"
+       ],
+       "reply": [
+        {
+         "speaker": "ALEX",
+         "emotion": "approving",
+         "text": "Good for you. I've read everything about those pills. The side effects they never tell you."
+        },
+        {
+         "speaker": "ALEX",
+         "emotion": "confident",
+         "text": "Let me show you something."
+        }
+       ]
+      },
+      {
+       "label": "\"Got any painkillers?\"",
+       "next": "v1_loose",
+       "reply": [
+        {
+         "speaker": "ALEX",
+         "emotion": "friendly",
+         "text": "Painkillers? Sure. I always carry something."
+        }
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "ASSISTANT_COFFEE"
+        ]
+       ],
+       "text": "You're holding a coffee because the assistant said so. A man at the coffee machine looks at you. ALEX (38, freelance designer): \"You look pale, friend.\" Your vision is slightly blurred."
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "You're holding a coffee because the assistant suggested it. It isn't helping.",
+       "cond": [
+        [
+         "flag",
+         "ASSISTANT_COFFEE"
+        ]
+       ]
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "Fluorescent light, the smell of burnt coffee. The edges of your vision are slightly blurred."
+      },
+      {
+       "speaker": "ALEX",
+       "emotion": "curious",
+       "text": "You look pale, friend. Long drive?"
+      }
+     ]
+    },
+    {
+     "id": "v1_loose",
+     "phase": "Gas station",
+     "type": "scene",
+     "text": "Alex pulls three loose white pills from his jacket pocket. No box, no name.",
+     "choices": [
+      {
+       "label": "Swallow one.",
+       "next": "v1_forum",
+       "effects": {
+        "HP": -1,
+        "EVID": -1
+       },
+       "flags": [
+        "TOOK_LOOSE_PILLS"
+       ],
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "worried",
+         "text": "It goes down dry. You have no idea what it was, or how it mixes with your blood pressure."
+        },
+        {
+         "speaker": "ALEX",
+         "emotion": "confident",
+         "text": "Now, look at this."
+        }
+       ]
+      },
+      {
+       "label": "\"What are they, exactly?\"",
+       "next": "v1_forum",
+       "effects": {
+        "EVID": 1
+       },
+       "reply": [
+        {
+         "speaker": "ALEX",
+         "emotion": "defensive",
+         "text": "Painkillers. Probably. Does it matter? They work."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "thoughtful",
+         "text": "No name, no dose, no leaflet. You hand them back."
+        },
+        {
+         "speaker": "ALEX",
+         "emotion": "confident",
+         "text": "Fine. Then look at this instead."
+        }
+       ]
+      },
+      {
+       "label": "\"No thanks.\"",
+       "next": "v1_forum",
+       "reply": [
+        {
+         "speaker": "ALEX",
+         "emotion": "shrugging",
+         "text": "Suit yourself. There's a smarter way anyway. Look."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "uneasy",
+       "text": "Alex pulls three loose white pills from his jacket pocket. No box. No name."
+      },
+      {
+       "speaker": "ALEX",
+       "emotion": "casual",
+       "text": "A friend orders them online. Way stronger than the pharmacy stuff."
+      }
+     ]
+    },
+    {
+     "id": "v1_forum",
+     "phase": "Gas station",
+     "type": "investigate",
+     "text": "Alex turns his phone to you: a forum post, \"Natural BP reset: garlic + 3-day fast. Pharma doesn't want you to know.\" Look closer before you answer.",
+     "timer": 20,
+     "clues": [
+      {
+       "id": "author",
+       "label": "Tap the author's profile",
+       "effects": {
+        "CLARITY": 30
+       },
+       "find": "The author sells a garlic supplement on the same page.",
+       "flags": [
+        "CLUE_SELLER"
+       ]
+      },
+      {
+       "id": "refs",
+       "label": "Look for references",
+       "effects": {
+        "CLARITY": 25
+       },
+       "find": "No studies, no doctor, no sources.",
+       "flags": [
+        "CLUE_NOREFS"
+       ]
+      },
+      {
+       "id": "date",
+       "label": "Check the date",
+       "effects": {
+        "CLARITY": 15
+       },
+       "find": "Posted in 2014, edited yesterday."
+      },
+      {
+       "id": "comments",
+       "label": "Read the comments",
+       "effects": {
+        "CLARITY": 10
+       },
+       "find": "\"It worked for my uncle!!\" — 400 likes."
+      }
+     ],
+     "next": "v1_forum_reply",
+     "timeoutNext": "v1_forum_reply",
+     "timeoutFlags": [
+      "RUSHED_FORUM"
+     ],
+     "lines": [
+      {
+       "speaker": "ALEX",
+       "emotion": "excited",
+       "text": "This guy explains it all. Natural blood-pressure reset: garlic and a three-day fast."
+      },
+      {
+       "speaker": "ALEX",
+       "emotion": "conspiratorial",
+       "text": "Pharma doesn't want you to know this. Read it."
+      }
+     ],
+     "hint": "Twenty seconds. Check it like an expert: who wrote it, what evidence, how recent, who profits?"
+    },
+    {
+     "id": "v1_forum_reply",
+     "phase": "Gas station",
+     "type": "scene",
+     "text": "Alex waits for your reaction.",
+     "choices": [
+      {
+       "label": "\"OK. I'll try the garlic.\"",
+       "next": "v1_sofia",
+       "effects": {
+        "HP": -2,
+        "EVID": -2,
+        "REL_ALEX": 1
+       },
+       "reply": [
+        {
+         "speaker": "ALEX",
+         "emotion": "pleased",
+         "text": "Finally, someone who thinks for themselves. I'll send you the link."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "worried",
+         "text": "Garlic won't bring down a pressure like this. Your head keeps pounding."
+        }
+       ]
+      },
+      {
+       "label": "\"The author sells the supplement he's praising.\"",
+       "next": "v1_sofia",
+       "effects": {
+        "EVID": 2,
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "ALEX_DOUBTS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_SELLER"
+        ]
+       ],
+       "lockHint": "Check who wrote the post",
+       "reply": [
+        {
+         "speaker": "ALEX",
+         "emotion": "surprised",
+         "text": "Wait. Let me see that."
+        },
+        {
+         "speaker": "ALEX",
+         "emotion": "thoughtful",
+         "text": "Same shop link at the bottom. I never clicked it."
+        },
+        {
+         "speaker": "ALEX",
+         "emotion": "uneasy",
+         "text": "Okay. That's fair. He's selling, not explaining."
+        }
+       ]
+      },
+      {
+       "label": "\"There isn't a single source in it.\"",
+       "next": "v1_sofia",
+       "effects": {
+        "EVID": 1
+       },
+       "flags": [
+        "ALEX_DOUBTS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_NOREFS"
+        ]
+       ],
+       "lockHint": "Look for references",
+       "reply": [
+        {
+         "speaker": "ALEX",
+         "emotion": "defensive",
+         "text": "Sources can be bought too, you know."
+        },
+        {
+         "speaker": "ALEX",
+         "emotion": "thoughtful",
+         "text": "But yeah. Not one study. I'll go and look for one."
+        }
+       ]
+      },
+      {
+       "label": "\"That's conspiracy garbage.\"",
+       "next": "v1_sofia",
+       "effects": {
+        "ARRO": 2,
+        "REL_ALEX": -2
+       },
+       "flags": [
+        "ALEX_HOSTILE"
+       ],
+       "reply": [
+        {
+         "speaker": "ALEX",
+         "emotion": "annoyed",
+         "text": "Right. Because doctors never get anything wrong."
+        },
+        {
+         "speaker": "ALEX",
+         "emotion": "cold",
+         "text": "Forget I said anything."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "ALEX",
+       "emotion": "expectant",
+       "text": "So? Pretty convincing, right?"
+      }
+     ]
+    },
+    {
+     "id": "v1_sofia",
+     "phase": "Gas station",
+     "type": "checkpoint",
+     "text": "A car with a flat tyre rolls in. SOFIA (27, marketing) is filming her night for followers. \"Oh no, you look awful. Try these, NeuroCalm gummies, everyone on TikTok uses them.\"",
+     "choices": [
+      {
+       "label": "Take two.",
+       "next": "v1_app",
+       "effects": {
+        "HP": -3,
+        "EVID": -2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "TOOK_GUMMIES"
+       ],
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "delighted",
+         "text": "Yes! You'll feel amazing in like ten minutes."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "alarmed",
+         "text": "Ten minutes later, your heart is racing."
+        }
+       ]
+      },
+      {
+       "label": "\"Can I see the box?\"",
+       "next": "v1_label",
+       "effects": {
+        "REL_SOFIA": 1
+       },
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "amused",
+         "text": "Sure, it's super legit. The review has two million views."
+        }
+       ]
+      },
+      {
+       "label": "\"No thanks.\"",
+       "next": "v1_app",
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "shrugging",
+         "text": "Your loss. Anyway, wait, I have a better idea."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "A car rolls in on a flat tyre. A young woman steps out, phone up, filming."
+      },
+      {
+       "speaker": "SOFIA",
+       "emotion": "cheerful",
+       "text": "Hi guys! Little gas-station adventure tonight!"
+      },
+      {
+       "speaker": "SOFIA",
+       "emotion": "concerned",
+       "text": "Oh no, you look awful. Here, NeuroCalm gummies. Everyone on TikTok swears by them."
+      }
+     ]
+    },
+    {
+     "id": "v1_label",
+     "phase": "Gas station",
+     "type": "investigate",
+     "text": "Sofia hands you the pouch. Check it fast, she's impatient.",
+     "timer": 15,
+     "clues": [
+      {
+       "id": "ingr",
+       "label": "Ingredients",
+       "effects": {
+        "CLARITY": 30
+       },
+       "find": "\"Energy herbal blend\" — contains a stimulant. Bad with high blood pressure.",
+       "flags": [
+        "CLUE_STIMULANT"
+       ]
+      },
+      {
+       "id": "code",
+       "label": "Authorisation number",
+       "effects": {
+        "CLARITY": 25
+       },
+       "find": "No authorisation or notification number anywhere.",
+       "flags": [
+        "CLUE_NOCODE"
+       ]
+      },
+      {
+       "id": "shop",
+       "label": "Seller link",
+       "effects": {
+        "CLARITY": 10
+       },
+       "find": "A TikTok shop with no address."
+      }
+     ],
+     "next": "v1_label_reply",
+     "timeoutNext": "v1_label_reply",
+     "lines": [
+      {
+       "speaker": "SOFIA",
+       "emotion": "impatient",
+       "text": "Quick, my battery's dying."
+      }
+     ],
+     "hint": "Fifteen seconds. Ingredients, authorisation number, seller."
+    },
+    {
+     "id": "v1_label_reply",
+     "phase": "Gas station",
+     "type": "scene",
+     "text": "Sofia: \"So? Want one?\"",
+     "choices": [
+      {
+       "label": "\"There's a stimulant in this. Not with my blood pressure.\"",
+       "next": "v1_app",
+       "effects": {
+        "EVID": 2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "SOFIA_BINS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_STIMULANT"
+        ]
+       ],
+       "lockHint": "Read the ingredients",
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "surprised",
+         "text": "Wait, seriously? It says 'calm' on the front."
+        },
+        {
+         "speaker": "SOFIA",
+         "emotion": "worried",
+         "text": "Okay, that's actually scary. I take them before work."
+        }
+       ]
+      },
+      {
+       "label": "\"No authorisation number. I'd bin these.\"",
+       "next": "v1_app",
+       "effects": {
+        "EVID": 1,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "SOFIA_BINS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_NOCODE"
+        ]
+       ],
+       "lockHint": "Look for an authorisation number",
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "hesitant",
+         "text": "I just trusted the reviews. There were so many."
+        },
+        {
+         "speaker": "SOFIA",
+         "emotion": "decisive",
+         "text": "Fine. Binning them. Ugh."
+        }
+       ]
+      },
+      {
+       "label": "\"Fine, one won't hurt.\"",
+       "next": "v1_app",
+       "effects": {
+        "HP": -2
+       },
+       "flags": [
+        "TOOK_GUMMIES"
+       ],
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "cheerful",
+         "text": "That's the spirit!"
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "worried",
+         "text": "Your pulse climbs. The headache sharpens."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "SOFIA",
+       "emotion": "curious",
+       "text": "So? Want one?"
+      }
+     ]
+    },
+    {
+     "id": "v1_app",
+     "phase": "Gas station",
+     "type": "scene",
+     "text": "Sofia: \"Download HealthPal, you get a doctor in 2 minutes!\" The app asks for: ID card photo, contacts, location, health records.",
+     "choices": [
+      {
+       "label": "Accept all.",
+       "next": "v1_fee",
+       "effects": {
+        "PRIV": -2
+       },
+       "flags": [
+        "DATA_SHARED"
+       ],
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "pleased",
+         "text": "See? Easy."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "uneasy",
+         "text": "A pop-up appears. Consultation fee."
+        }
+       ]
+      },
+      {
+       "label": "Allow only what's needed.",
+       "next": "v1_daniel",
+       "effects": {
+        "PRIV": 1
+       },
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "calm",
+         "text": "You allow location only. The app still works."
+        },
+        {
+         "speaker": "SOFIA",
+         "emotion": "impatient",
+         "text": "You're so careful. Fine."
+        }
+       ]
+      },
+      {
+       "label": "Skip it. Call the medical guard line (116117).",
+       "next": "v1_line",
+       "effects": {
+        "PRIV": 2,
+        "EVID": 1
+       },
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "surprised",
+         "text": "Old school. Okay."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "neutral",
+         "text": "The line rings twice."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "SOFIA",
+       "emotion": "excited",
+       "text": "Okay, real talk. Download HealthPal. You get a doctor in two minutes!"
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "The app asks for your ID card photo, your contacts, your location and your full health record."
+      },
+      {
+       "speaker": "SOFIA",
+       "emotion": "pushy",
+       "text": "Just hit accept all. Everyone does."
+      }
+     ]
+    },
+    {
+     "id": "v1_fee",
+     "phase": "Gas station",
+     "type": "scene",
+     "text": "HealthPal: \"Consultation €80. Enter card details to continue.\"",
+     "choices": [
+      {
+       "label": "Pay.",
+       "next": "v1_daniel",
+       "effects": {
+        "EVID": -1
+       },
+       "flags": [
+        "PAID_SCAM"
+       ],
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "regretful",
+         "text": "Payment accepted. Please wait for a doctor. Nobody comes."
+        }
+       ]
+      },
+      {
+       "label": "Close the app.",
+       "next": "v1_daniel",
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "relieved",
+         "text": "You close it. Your data is gone, but your money isn't."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "HealthPal: consultation fee, eighty euros. Enter card details to continue."
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "uneasy",
+       "text": "No doctor's name. No registration number. Just a timer counting down."
+      }
+     ]
+    },
+    {
+     "id": "v1_line",
+     "phase": "Gas station",
+     "type": "scene",
+     "text": "Operator: \"You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now.\"",
+     "choices": [
+      {
+       "label": "Call 118.",
+       "next": "v1_daniel",
+       "effects": {
+        "HP": 1
+       },
+       "flags": [
+        "CALLED_118"
+       ],
+       "reply": [
+        {
+         "speaker": "OPERATOR",
+         "emotion": "calm",
+         "text": "118. An ambulance is on its way. Sit down, stay where you are, and don't take anything."
+        }
+       ]
+      },
+      {
+       "label": "\"It's probably nothing.\"",
+       "next": "v1_daniel",
+       "effects": {
+        "ARRO": 1
+       },
+       "reply": [
+        {
+         "speaker": "OPERATOR",
+         "emotion": "firm",
+         "text": "It might be serious. Please call 118 now."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "defensive",
+         "text": "You hang up. You don't want a fuss."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "OPERATOR",
+       "emotion": "calm",
+       "text": "Medical guard line. What's happening?"
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "You explain. The headache. The pills you stopped. The blur."
+      },
+      {
+       "speaker": "OPERATOR",
+       "emotion": "urgent",
+       "text": "You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now. Don't drive."
+      }
+     ]
+    },
+    {
+     "id": "v1_daniel",
+     "phase": "Gas station",
+     "type": "checkpoint",
+     "text": "A school minibus pulls in. DANIEL (48, maths teacher) sees you holding your head. \"I have a blood-pressure monitor in the glovebox. May I?\" He fumbles with its pairing app: \"I never manage these things.\"",
+     "choices": [
+      {
+       "label": "\"Please. Skip the app, just read the cuff.\"",
+       "next": "v1_bp",
+       "effects": {
+        "EVID": 1,
+        "REL_DANIEL": 1
+       },
+       "reply": [
+        {
+         "speaker": "DANIEL",
+         "emotion": "relieved",
+         "text": "Of course. The cuff shows the number anyway. Arm out, please."
+        }
+       ]
+      },
+      {
+       "label": "\"Gadgets won't help.\"",
+       "next": "v1_rosa",
+       "effects": {
+        "ARRO": 1,
+        "REL_DANIEL": -1
+       },
+       "reply": [
+        {
+         "speaker": "DANIEL",
+         "emotion": "hurt",
+         "text": "As you wish. But a number helps more than a guess."
+        }
+       ]
+      },
+      {
+       "label": "\"Can you call 118 for me?\"",
+       "next": "v1_rosa",
+       "effects": {
+        "REL_DANIEL": 1
+       },
+       "flags": [
+        "CALLED_118"
+       ],
+       "reply": [
+        {
+         "speaker": "DANIEL",
+         "emotion": "focused",
+         "text": "Calling now. I'll tell them exactly what you told me."
+        }
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "TOOK_GUMMIES"
+        ]
+       ],
+       "text": "Your heart is racing from the gummies. A school minibus pulls in. DANIEL (48, maths teacher): \"You don't look well. I have a blood-pressure monitor. May I?\""
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "A school minibus pulls in. A man in a cardigan sees you holding your head."
+      },
+      {
+       "speaker": "DANIEL",
+       "emotion": "alarmed",
+       "text": "Your hands are shaking. Did you take something?",
+       "cond": [
+        [
+         "flag",
+         "TOOK_GUMMIES"
+        ]
+       ]
+      },
+      {
+       "speaker": "DANIEL",
+       "emotion": "concerned",
+       "text": "Excuse me. You don't look well. I have a blood-pressure monitor in the glovebox. May I?"
+      },
+      {
+       "speaker": "DANIEL",
+       "emotion": "flustered",
+       "text": "It keeps asking me to pair it with an app. I never manage these things."
+      }
+     ]
+    },
+    {
+     "id": "v1_bp",
+     "phase": "Gas station",
+     "type": "scene",
+     "text": "190/110. Daniel's face changes. \"This is an emergency. You shouldn't have stopped those pills without your doctor.\"",
+     "choices": [
+      {
+       "label": "\"Call 118.\"",
+       "next": "v1_rosa",
+       "flags": [
+        "CALLED_118"
+       ],
+       "reply": [
+        {
+         "speaker": "DANIEL",
+         "emotion": "calm",
+         "text": "Done. Eight minutes. Sit down and keep still."
+        }
+       ]
+      },
+      {
+       "label": "\"It's always high. It's fine.\"",
+       "next": "v1_rosa",
+       "effects": {
+        "HP": -1,
+        "ARRO": 1
+       },
+       "reply": [
+        {
+         "speaker": "DANIEL",
+         "emotion": "worried",
+         "text": "I can't force you. But I'm staying right here, and I'm keeping my phone ready."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "alarmed",
+       "text": "The cuff tightens, then beeps. One hundred ninety over one hundred ten."
+      },
+      {
+       "speaker": "DANIEL",
+       "emotion": "serious",
+       "text": "That's very high. With blurred vision, this is an emergency."
+      },
+      {
+       "speaker": "DANIEL",
+       "emotion": "gentle",
+       "text": "Stopping those pills on your own was risky. Your doctor should decide that with you."
+      }
+     ]
+    },
+    {
+     "id": "v1_rosa",
+     "phase": "Gas station",
+     "type": "scene",
+     "text": "SIGNORA ROSA, the owner, brings a cold vinegar cloth and chamomile. \"My mother did this for headaches.\"",
+     "choices": [
+      {
+       "label": "\"Thank you, that's kind.\"",
+       "next": "v1_conflict",
+       "effects": {
+        "RESP": 2,
+        "HP": 1
+       },
+       "reply": [
+        {
+         "speaker": "ROSA",
+         "emotion": "pleased",
+         "text": "Bene, bene. Breathe slowly."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "calm",
+         "text": "The cloth is cool. You feel a little calmer."
+        }
+       ]
+      },
+      {
+       "label": "\"That's superstition.\"",
+       "next": "v1_conflict",
+       "effects": {
+        "ARRO": 2,
+        "REL_DANIEL": -1
+       },
+       "reply": [
+        {
+         "speaker": "ROSA",
+         "emotion": "hurt",
+         "text": "Superstition? It kept my family going for fifty years."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "awkward",
+         "text": "She takes the cup back. Daniel looks away."
+        }
+       ]
+      },
+      {
+       "label": "\"Thank you, and we still wait for the ambulance.\"",
+       "next": "v1_conflict",
+       "effects": {
+        "RESP": 1,
+        "EVID": 1
+       },
+       "reply": [
+        {
+         "speaker": "ROSA",
+         "emotion": "approving",
+         "text": "Of course! The cloth for comfort, the doctors for the rest."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "The owner, an older woman, hurries over with a cold cloth and a cup."
+      },
+      {
+       "speaker": "ROSA",
+       "emotion": "warm",
+       "text": "Vinegar cloth on the forehead, and chamomile. My mother did this for every headache."
+      },
+      {
+       "speaker": "ROSA",
+       "emotion": "kind",
+       "text": "Sit, sit. You're white as the wall."
+      }
+     ]
+    },
+    {
+     "id": "v1_conflict",
+     "phase": "Gas station",
+     "type": "scene",
+     "text": "Alex: \"Forget the ambulance, my herbalist is 10 minutes away.\" Sofia lifts her phone: \"Guys, I'm going live.\"",
+     "choices": [
+      {
+       "label": "\"Nobody films me.\"",
+       "next": "v1_timed",
+       "effects": {
+        "PRIV": 1,
+        "REL_SOFIA": -1
+       },
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "sulky",
+         "text": "Okay, okay. Camera off."
+        }
+       ]
+      },
+      {
+       "label": "\"Fine, go live.\"",
+       "next": "v1_timed",
+       "effects": {
+        "PRIV": -2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "STREAMED"
+       ],
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "thrilled",
+         "text": "We're live! Say hi to eight thousand people!"
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "uneasy",
+         "text": "Your face, your symptoms, your voice. Live."
+        }
+       ]
+      },
+      {
+       "label": "\"Sofia, find the nearest ER on the map instead.\"",
+       "next": "v1_timed",
+       "effects": {
+        "EVID": 1,
+        "REL_SOFIA": 1
+       },
+       "reply": [
+        {
+         "speaker": "SOFIA",
+         "emotion": "focused",
+         "text": "On it. Nearest emergency room, twelve minutes. Sending it to Daniel."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "ALEX",
+       "emotion": "urgent",
+       "text": "Forget the ambulance. My herbalist is ten minutes away. I'll drive.",
+       "cond": [
+        [
+         "noflag",
+         "ALEX_DOUBTS"
+        ]
+       ]
+      },
+      {
+       "speaker": "ALEX",
+       "emotion": "uneasy",
+       "text": "Maybe the ambulance is smarter. I'll wait with you.",
+       "cond": [
+        [
+         "flag",
+         "ALEX_DOUBTS"
+        ]
+       ]
+      },
+      {
+       "speaker": "SOFIA",
+       "emotion": "excited",
+       "text": "Guys, this is crazy. I'm going live."
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "tense",
+       "text": "Two phones, two plans, and your head is splitting."
+      }
+     ]
+    },
+    {
+     "id": "v1_timed",
+     "phase": "Crisis",
+     "type": "timed",
+     "text": "Your chest tightens. The lights blur. Decide now.",
+     "choices": [
+      {
+       "label": "Alex: \"I'll drive you myself.\"",
+       "next": "v1_para",
+       "effects": {
+        "HP": -4,
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "DROVE"
+       ],
+       "req": [
+        [
+         "noflag",
+         "ALEX_HOSTILE"
+        ]
+       ],
+       "lockHint": "Alex won't help you after you mocked him",
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "alarmed",
+         "text": "Halfway to his car, your legs give way. In a car, you'd have been alone with it."
+        }
+       ]
+      },
+      {
+       "label": "Sofia: \"Another gummy and lie down.\"",
+       "next": "v1_para",
+       "effects": {
+        "HP": -2
+       },
+       "req": [
+        [
+         "noflag",
+         "SOFIA_BINS"
+        ]
+       ],
+       "lockHint": "Sofia threw the gummies away",
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "alarmed",
+         "text": "The stimulant hits. Your pulse pounds in your ears."
+        }
+       ]
+      },
+      {
+       "label": "Daniel: \"Stay still. The ambulance is 8 minutes away.\"",
+       "next": "v1_para",
+       "effects": {
+        "HP": 3,
+        "REL_DANIEL": 1
+       },
+       "req": [
+        [
+         "flag",
+         "CALLED_118"
+        ]
+       ],
+       "lockHint": "Nobody has called 118 yet",
+       "reply": [
+        {
+         "speaker": "DANIEL",
+         "emotion": "steady",
+         "text": "Good. Breathe with me. Here they come."
+        }
+       ]
+      },
+      {
+       "label": "Call 118 yourself, right now.",
+       "next": "v1_para",
+       "effects": {
+        "HP": 1
+       },
+       "flags": [
+        "CALLED_118"
+       ],
+       "req": [
+        [
+         "noflag",
+         "CALLED_118"
+        ]
+       ],
+       "lockHint": "An ambulance is already coming",
+       "reply": [
+        {
+         "speaker": "OPERATOR",
+         "emotion": "calm",
+         "text": "118. Ambulance dispatched. Stay seated and don't take anything."
+        }
+       ]
+      }
+     ],
+     "timer": 8,
+     "timeoutChoice": {
+      "label": "You freeze.",
+      "next": "v1_para",
+      "effects": {
+       "HP": -2
+      },
+      "reply": [
+       {
+        "speaker": "NARRATOR",
+        "emotion": "alarmed",
+        "text": "You freeze. Seconds slip away."
+       }
+      ]
+     },
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "urgent",
+       "text": "Your chest tightens. The lights blur and double. Decide now."
+      },
+      {
+       "speaker": "ALEX",
+       "emotion": "urgent",
+       "text": "I'll drive you myself!",
+       "cond": [
+        [
+         "noflag",
+         "ALEX_HOSTILE"
+        ]
+       ]
+      },
+      {
+       "speaker": "SOFIA",
+       "emotion": "panicked",
+       "text": "Another gummy, then lie down!",
+       "cond": [
+        [
+         "noflag",
+         "SOFIA_BINS"
+        ]
+       ]
+      },
+      {
+       "speaker": "DANIEL",
+       "emotion": "calm",
+       "text": "Stay still. The ambulance is eight minutes away.",
+       "cond": [
+        [
+         "flag",
+         "CALLED_118"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v1_para",
+     "phase": "Ending",
+     "type": "scene",
+     "text": "A paramedic kneels beside you. \"When did you stop the medication, and why?\"",
+     "choices": [
+      {
+       "label": "Tell the truth: four weeks, a video.",
+       "next": "END",
+       "effects": {
+        "EVID": 1,
+        "HP": 1
+       },
+       "reply": [
+        {
+         "speaker": "PARAMEDIC",
+         "emotion": "kind",
+         "text": "Thank you. That helps us treat you safely. You're not the first to stop after a video."
+        }
+       ]
+      },
+      {
+       "label": "Hide it. Too embarrassing.",
+       "next": "END",
+       "effects": {
+        "HP": -2
+       },
+       "reply": [
+        {
+         "speaker": "PARAMEDIC",
+         "emotion": "concerned",
+         "text": "Okay. We'll treat what we see."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "regretful",
+         "text": "They will lose time finding out what one sentence could have told them."
+        }
+       ]
+      },
+      {
+       "label": "\"Was the video right?\"",
+       "next": "END",
+       "effects": {
+        "EVID": 2
+       },
+       "reply": [
+        {
+         "speaker": "PARAMEDIC",
+         "emotion": "kind",
+         "text": "A video can't measure your blood pressure. Your doctor can. Don't stop or restart on your own. Talk it through."
+        }
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "neutral",
+       "text": "Signora Rosa called 118 the moment you went pale.",
+       "cond": [
+        [
+         "noflag",
+         "CALLED_118"
+        ]
+       ]
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "relieved",
+       "text": "Blue lights. A paramedic kneels beside you."
+      },
+      {
+       "speaker": "PARAMEDIC",
+       "emotion": "calm",
+       "text": "Hi, I'm Marta. We've got you. When did you stop the medication, and why?"
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "good",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       8
+      ]
+     ],
+     "title": "Safe Arrival",
+     "text": "Treated in time. Your doctor restarts the pills and explains why stopping them was dangerous."
+    },
+    {
+     "id": "mid",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       4
+      ]
+     ],
+     "title": "Long Night",
+     "text": "Two days on the ward. You will be fine, but it was closer than it should have been."
+    },
+    {
+     "id": "bad",
+     "cond": [],
+     "title": "Night in ICU",
+     "text": "Hypertensive crisis with a stroke warning. Recovery will take weeks."
+    }
+   ],
+   "epilogues": [
+    {
+     "cond": [
+      [
+       "ARRO",
+       ">=",
+       5
+      ]
+     ],
+     "title": "Alone at the Pump",
+     "text": "By the end, nobody at the station wanted to help you."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "title": "HealthPal sold your data",
+     "text": "A week later: spam calls, and your ID shows up in a data-broker list."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "STREAMED"
+      ]
+     ],
+     "title": "80k views",
+     "text": "Sofia's live of your collapse is everywhere, comments full of fake cures."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "PAID_SCAM"
+      ]
+     ],
+     "title": "€80 gone",
+     "text": "The HealthPal \"doctor\" never called back."
+    }
+   ],
+   "fates": {
+    "Alex": [
+     {
+      "cond": [
+       [
+        "flag",
+        "ALEX_DOUBTS"
+       ]
+      ],
+      "text": "Alex deletes the forum bookmark and books his own check-up."
+     },
+     {
+      "cond": [
+       [
+        "flag",
+        "ALEX_HOSTILE"
+       ]
+      ],
+      "text": "Alex posts about \"pharma zombies\" from the station."
+     },
+     {
+      "cond": [],
+      "text": "Alex still sends the garlic video to his friends."
+     }
+    ],
+    "Sofia": [
+     {
+      "cond": [
+       [
+        "flag",
+        "SOFIA_BINS"
+       ]
+      ],
+      "text": "Sofia reports the gummy shop and posts what she learned."
+     },
+     {
+      "cond": [
+       [
+        "flag",
+        "STREAMED"
+       ]
+      ],
+      "text": "Sofia's video goes viral. She keeps the gummies."
+     },
+     {
+      "cond": [],
+      "text": "The gummies stay in Sofia's bag."
+     }
+    ],
+    "Daniel": [
+     {
+      "cond": [
+       [
+        "REL_DANIEL",
+        ">=",
+        2
+       ]
+      ],
+      "text": "Daniel visits you in hospital with a paper BP diary for you."
+     },
+     {
+      "cond": [
+       [
+        "REL_DANIEL",
+        "<",
+        0
+       ]
+      ],
+      "text": "Daniel drives off without a word."
+     },
+     {
+      "cond": [],
+      "text": "Daniel texts to ask how you are."
+     }
+    ]
+   },
+   "debrief": [
+    {
+     "cond": [
+      [
+       "flag",
+       "TOOK_LOOSE_PILLS"
+      ]
+     ],
+     "text": "You swallowed an unlabelled pill. Safer: only take medicines with a box, a name and a leaflet."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "TOOK_GUMMIES"
+      ]
+     ],
+     "text": "The gummies held a stimulant. Safer: check ingredients and the authorisation number, and ask a pharmacist."
+    },
+    {
+     "cond": [
+      [
+       "noflag",
+       "ALEX_DOUBTS"
+      ]
+     ],
+     "text": "The forum post was sold by its author. Safer: check who wrote it, what evidence, how recent, who profits."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "text": "HealthPal got your ID and records. Safer: grant only the permissions an app really needs."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "STREAMED"
+      ]
+     ],
+     "text": "Your emergency went live. Safer: you can always say no to being filmed."
+    },
+    {
+     "cond": [
+      [
+       "noflag",
+       "CALLED_118"
+      ]
+     ],
+     "text": "Blurred vision and very high blood pressure are an emergency. Safer: call 118 at once."
+    },
+    {
+     "cond": [],
+     "text": "Stopping a prescribed medicine after a video is risky. Safer: talk to your doctor or pharmacist before stopping."
+    }
+   ],
+   "voices": {
+    "NARRATOR": {
+     "name": "Narrator (inner voice)",
+     "voice": "calm neutral adult, close to the mic"
+    },
+    "ALEX": {
+     "name": "Alex Moretti, 38",
+     "voice": "warm male voice, fast when excited, sarcastic edge"
+    },
+    "SOFIA": {
+     "name": "Sofia Romano, 27",
+     "voice": "bright young female voice, upbeat, quick"
+    },
+    "DANIEL": {
+     "name": "Daniel Conti, 48",
+     "voice": "measured male voice, polite, teacher-like"
+    },
+    "ROSA": {
+     "name": "Signora Rosa, gas-station owner, 70s",
+     "voice": "older female voice, warm, light Italian accent"
+    },
+    "OPERATOR": {
+     "name": "Phone operator (116117 / 118)",
+     "voice": "calm professional voice, phone filter"
+    },
+    "ASSISTANT": {
+     "name": "Car voice assistant",
+     "voice": "synthetic assistant voice"
+    },
+    "PARAMEDIC": {
+     "name": "Marta, paramedic",
+     "voice": "calm female voice, reassuring"
+    }
+   }
+  },
+  {
+   "id": "V2",
+   "title": "Festival Rash",
+   "setting": "A summer music festival, day 2",
+   "hpLabel": "Your HP",
+   "premise": "You wake up in your tent with a fever and an itchy rash spreading up your arms. Weak signal. The first-aid tent is across the field.",
+   "lessons": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "start": "v2_tent",
+   "nodes": [
+    {
+     "id": "v2_tent",
+     "phase": "Tent",
+     "type": "checkpoint",
+     "text": "07:00. 38.5 °C. Red patches on both arms.",
+     "choices": [
+      {
+       "label": "Post a photo story: \"what is this??\"",
+       "next": "v2_sofia",
+       "effects": {
+        "PRIV": -1,
+        "EVID": -1
+       },
+       "flags": [
+        "POSTED_RASH"
+       ]
+      },
+      {
+       "label": "Walk to the first-aid tent.",
+       "next": "v2_queue",
+       "effects": {
+        "EVID": 1
+       }
+      },
+      {
+       "label": "Ignore it. Concert at 11.",
+       "next": "v2_sofia",
+       "effects": {
+        "HP": -2
+       }
+      }
+     ]
+    },
+    {
+     "id": "v2_queue",
+     "phase": "First aid",
+     "type": "scene",
+     "text": "A two-hour queue. A volunteer, DANIEL (48, maths teacher), writes your name down. \"Come back at noon, we'll see you first.\"",
+     "choices": [
+      {
+       "label": "Go back to the tent.",
+       "next": "v2_sofia",
+       "flags": [
+        "DANIEL_KNOWS"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v2_sofia",
+     "phase": "Camp",
+     "type": "checkpoint",
+     "text": "SOFIA (27, marketing), your tent neighbour: \"I follow a wellness influencer who sells an antibiotic cream. No prescription, €15.\"",
+     "choices": [
+      {
+       "label": "Order and apply it.",
+       "next": "v2_campfire",
+       "effects": {
+        "HP": -3,
+        "EVID": -2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "USED_CREAM"
+       ]
+      },
+      {
+       "label": "\"Show me the shop.\"",
+       "next": "v2_shop",
+       "effects": {
+        "REL_SOFIA": 1
+       }
+      },
+      {
+       "label": "\"Antibiotics need a doctor.\"",
+       "next": "v2_campfire",
+       "effects": {
+        "EVID": 1
+       }
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "POSTED_RASH"
+        ]
+       ],
+       "text": "40 replies: \"scabies\", \"measles lol\", \"bed bugs\". SOFIA (27, marketing), your tent neighbour, saw it: \"My influencer sells an antibiotic cream. No prescription, €15.\""
+      }
+     ]
+    },
+    {
+     "id": "v2_shop",
+     "phase": "Camp",
+     "type": "investigate",
+     "text": "Sofia opens the shop on her phone. Check it before the signal drops.",
+     "timer": 20,
+     "clues": [
+      {
+       "id": "logo",
+       "label": "EU common logo",
+       "effects": {
+        "CLARITY": 25
+       },
+       "find": "No EU online-pharmacy logo.",
+       "flags": [
+        "CLUE_NOLOGO"
+       ]
+      },
+      {
+       "id": "rx",
+       "label": "Prescription rule",
+       "effects": {
+        "CLARITY": 30
+       },
+       "find": "Sells a prescription-only antibiotic without prescription.",
+       "flags": [
+        "CLUE_RX"
+       ]
+      },
+      {
+       "id": "pharm",
+       "label": "Pharmacist name",
+       "effects": {
+        "CLARITY": 15
+       },
+       "find": "No pharmacist, no address."
+      },
+      {
+       "id": "rev",
+       "label": "Reviews",
+       "effects": {
+        "CLARITY": 10
+       },
+       "find": "200 five-star reviews, all posted the same day."
+      }
+     ],
+     "next": "v2_shop_reply",
+     "timeoutNext": "v2_shop_reply"
+    },
+    {
+     "id": "v2_shop_reply",
+     "phase": "Camp",
+     "type": "scene",
+     "text": "Sofia: \"So, should I order two?\"",
+     "choices": [
+      {
+       "label": "\"It sells antibiotics without prescription. That's illegal and unsafe.\"",
+       "next": "v2_campfire",
+       "effects": {
+        "EVID": 2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "SOFIA_REPORTS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_RX"
+        ]
+       ],
+       "lockHint": "Check how it handles prescriptions"
+      },
+      {
+       "label": "\"No EU pharmacy logo. Fake shop.\"",
+       "next": "v2_campfire",
+       "effects": {
+        "EVID": 1
+       },
+       "flags": [
+        "SOFIA_REPORTS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_NOLOGO"
+        ]
+       ],
+       "lockHint": "Look for the EU logo"
+      },
+      {
+       "label": "\"Order it.\"",
+       "next": "v2_campfire",
+       "effects": {
+        "HP": -3
+       },
+       "flags": [
+        "USED_CREAM"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v2_campfire",
+     "phase": "Camp",
+     "type": "scene",
+     "text": "Evening. ALEX (38, freelance designer) at the campfire: \"The medic tent is pharma-sponsored. Colloidal silver fixes everything. Here.\"",
+     "choices": [
+      {
+       "label": "Drink some.",
+       "next": "v2_night",
+       "effects": {
+        "HP": -1,
+        "EVID": -2,
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "DRANK_SILVER"
+       ]
+      },
+      {
+       "label": "\"Show me the evidence.\"",
+       "next": "v2_night",
+       "effects": {
+        "EVID": 1,
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "ALEX_DOUBTS"
+       ]
+      },
+      {
+       "label": "\"You're an idiot.\"",
+       "next": "v2_night",
+       "effects": {
+        "ARRO": 2,
+        "REL_ALEX": -2
+       },
+       "flags": [
+        "ALEX_HOSTILE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v2_night",
+     "phase": "Night",
+     "type": "scene",
+     "text": "39.5 °C. Chills. The festival app pings: \"Post your rash in the Rash Check group (2,000 campers)!\"",
+     "choices": [
+      {
+       "label": "Post with face and name.",
+       "next": "v2_gran",
+       "effects": {
+        "PRIV": -2
+       },
+       "flags": [
+        "DATA_SHARED"
+       ]
+      },
+      {
+       "label": "Post a cropped photo, no name.",
+       "next": "v2_gran",
+       "effects": {
+        "PRIV": 1
+       },
+       "flags": [
+        "CLUE_ZONEB"
+       ]
+      },
+      {
+       "label": "Don't post.",
+       "next": "v2_gran",
+       "effects": {
+        "PRIV": 2
+       }
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "USED_CREAM"
+        ]
+       ],
+       "text": "Blisters where you put the cream. 39.5 °C. The festival app pings: \"Post your rash in the Rash Check group!\""
+      }
+     ]
+    },
+    {
+     "id": "v2_gran",
+     "phase": "Morning",
+     "type": "scene",
+     "text": "A grandmother from the next camp brings aloe and an oat bath. \"In my village we always did this.\"",
+     "choices": [
+      {
+       "label": "\"Thank you.\" Let her help.",
+       "next": "v2_firstaid",
+       "effects": {
+        "RESP": 2,
+        "HP": 1
+       }
+      },
+      {
+       "label": "\"That's nonsense.\"",
+       "next": "v2_firstaid",
+       "effects": {
+        "ARRO": 2
+       }
+      },
+      {
+       "label": "\"Thank you, and I'm going to first aid too.\"",
+       "next": "v2_firstaid",
+       "effects": {
+        "RESP": 1,
+        "EVID": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v2_firstaid",
+     "phase": "First aid",
+     "type": "checkpoint",
+     "text": "DANIEL, the volunteer, takes your temperature and calls the doctor: \"Fever plus rash means a doctor today. Six other campers have this.\" He hands you the registration tablet: \"I hate these things.\" A pre-ticked box shares your data with the festival sponsor.",
+     "choices": [
+      {
+       "label": "Sign as it is.",
+       "next": "v2_queue2",
+       "effects": {
+        "PRIV": -2,
+        "REL_DANIEL": 1
+       },
+       "flags": [
+        "DATA_SHARED"
+       ]
+      },
+      {
+       "label": "Untick the sponsor box.",
+       "next": "v2_queue2",
+       "effects": {
+        "PRIV": 2,
+        "REL_DANIEL": 1
+       }
+      },
+      {
+       "label": "\"I already checked online.\" Leave.",
+       "next": "v2_queue2",
+       "effects": {
+        "ARRO": 1,
+        "REL_DANIEL": -1,
+        "HP": -1
+       }
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "DANIEL_KNOWS"
+        ]
+       ],
+       "text": "DANIEL recognises you from the morning. \"Fever plus rash means a doctor today. Six other campers have this.\" A tablet asks for consent: a pre-ticked box shares your data with the festival sponsor."
+      }
+     ]
+    },
+    {
+     "id": "v2_queue2",
+     "phase": "First aid",
+     "type": "scene",
+     "text": "In the queue: Alex and Sofia. Both have the rash now.",
+     "choices": [
+      {
+       "label": "\"Alex, get checked.\"",
+       "next": "v2_post",
+       "effects": {
+        "REL_ALEX": 2
+       },
+       "req": [
+        [
+         "noflag",
+         "ALEX_HOSTILE"
+        ]
+       ],
+       "lockHint": "Alex won't listen after you insulted him"
+      },
+      {
+       "label": "\"Sofia, tell your followers not to buy that cream.\"",
+       "next": "v2_post",
+       "effects": {
+        "EVID": 1,
+        "REL_SOFIA": 1
+       }
+      },
+      {
+       "label": "Say nothing.",
+       "next": "v2_post"
+      }
+     ]
+    },
+    {
+     "id": "v2_post",
+     "phase": "First aid",
+     "type": "scene",
+     "text": "Sofia: \"I'm posting FESTIVAL PLAGUE to my followers.\"",
+     "choices": [
+      {
+       "label": "\"Post the official health advice instead.\"",
+       "next": "v2_timed",
+       "effects": {
+        "EVID": 1,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "OFFICIAL_POST"
+       ]
+      },
+      {
+       "label": "\"Use my photo, it's dramatic.\"",
+       "next": "v2_timed",
+       "effects": {
+        "PRIV": -2
+       },
+       "flags": [
+        "DATA_SHARED"
+       ]
+      },
+      {
+       "label": "Let her.",
+       "next": "v2_timed",
+       "effects": {
+        "EVID": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v2_timed",
+     "phase": "Crisis",
+     "type": "timed",
+     "text": "40 °C. Your legs give way. Decide now.",
+     "choices": [
+      {
+       "label": "Alex: \"Leave, treat it yourself at home.\"",
+       "next": "v2_doc",
+       "effects": {
+        "HP": -4
+       },
+       "req": [
+        [
+         "noflag",
+         "ALEX_HOSTILE"
+        ]
+       ],
+       "lockHint": "Alex is not talking to you"
+      },
+      {
+       "label": "Sofia: \"More cream and sleep.\"",
+       "next": "v2_doc",
+       "effects": {
+        "HP": -2
+       },
+       "req": [
+        [
+         "noflag",
+         "SOFIA_REPORTS"
+        ]
+       ],
+       "lockHint": "Sofia no longer trusts the cream"
+      },
+      {
+       "label": "Daniel: \"Stay. The doctor is coming and we report this.\"",
+       "next": "v2_doc",
+       "effects": {
+        "HP": 3,
+        "REL_DANIEL": 1
+       },
+       "flags": [
+        "REPORTED"
+       ]
+      }
+     ],
+     "timer": 8,
+     "timeoutChoice": {
+      "label": "You pass out in the queue.",
+      "next": "v2_doc",
+      "effects": {
+       "HP": -2
+      }
+     }
+    },
+    {
+     "id": "v2_doc",
+     "phase": "Ending",
+     "type": "scene",
+     "text": "The doctor: \"What did you put on it?\"",
+     "choices": [
+      {
+       "label": "Everything, the cream and the silver too.",
+       "next": "END",
+       "effects": {
+        "EVID": 1,
+        "HP": 1
+       }
+      },
+      {
+       "label": "Hide the cream.",
+       "next": "END",
+       "effects": {
+        "HP": -1
+       }
+      },
+      {
+       "label": "Show the fake shop page.",
+       "next": "END",
+       "effects": {
+        "EVID": 1
+       },
+       "flags": [
+        "SHOP_REPORTED"
+       ]
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "good",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       8
+      ]
+     ],
+     "title": "Outbreak Stopped",
+     "text": "Antibiotics on time. 30 campers are treated early because the cases were reported."
+    },
+    {
+     "id": "mid",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       4
+      ]
+     ],
+     "title": "Hospital Trip",
+     "text": "A night in hospital. Your festival is over, but you recover."
+    },
+    {
+     "id": "bad",
+     "cond": [],
+     "title": "Infection Spreads",
+     "text": "Three days in hospital with an infection that spread."
+    }
+   ],
+   "epilogues": [
+    {
+     "cond": [
+      [
+       "ARRO",
+       ">=",
+       5
+      ]
+     ],
+     "title": "Alone in the Tent",
+     "text": "The neighbours stopped checking on you."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "title": "Viral for the Wrong Reasons",
+     "text": "Your rash photo is a meme, and the sponsor emails you skin-cream ads."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "SHOP_REPORTED"
+      ]
+     ],
+     "title": "Shop taken down",
+     "text": "The fake pharmacy you reported goes offline a week later."
+    }
+   ],
+   "fates": {
+    "Alex": [
+     {
+      "cond": [
+       [
+        "flag",
+        "ALEX_DOUBTS"
+       ]
+      ],
+      "text": "Alex gets checked and throws the silver away."
+     },
+     {
+      "cond": [
+       [
+        "flag",
+        "ALEX_HOSTILE"
+       ]
+      ],
+      "text": "Alex leaves the festival sick and angry."
+     },
+     {
+      "cond": [],
+      "text": "Alex keeps drinking colloidal silver."
+     }
+    ],
+    "Sofia": [
+     {
+      "cond": [
+       [
+        "flag",
+        "OFFICIAL_POST"
+       ]
+      ],
+      "text": "Sofia's post with the official advice reaches 3,000 campers."
+     },
+     {
+      "cond": [
+       [
+        "flag",
+        "SOFIA_REPORTS"
+       ]
+      ],
+      "text": "Sofia unfollows the influencer."
+     },
+     {
+      "cond": [],
+      "text": "Sofia orders the cream for a friend."
+     }
+    ],
+    "Daniel": [
+     {
+      "cond": [
+       [
+        "flag",
+        "REPORTED"
+       ]
+      ],
+      "text": "Daniel's report helps the health authority trace the source."
+     },
+     {
+      "cond": [
+       [
+        "REL_DANIEL",
+        "<",
+        0
+       ]
+      ],
+      "text": "Daniel remembers you as the one who walked out."
+     },
+     {
+      "cond": [],
+      "text": "Daniel keeps volunteering."
+     }
+    ]
+   },
+   "debrief": [
+    {
+     "cond": [
+      [
+       "flag",
+       "USED_CREAM"
+      ]
+     ],
+     "text": "Antibiotics bought without prescription can hide an infection and breed resistance. Safer: a doctor first."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DRANK_SILVER"
+      ]
+     ],
+     "text": "Colloidal silver has no proven benefit and can harm. Safer: ask for the evidence before you try it."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "text": "Your face and health ended up public or with a sponsor. Safer: untick pre-ticked boxes and share without names."
+    },
+    {
+     "cond": [],
+     "text": "Fever plus a spreading rash, in a group, needs a doctor the same day."
+    }
+   ]
+  },
+  {
+   "id": "V3",
+   "title": "The Result",
+   "setting": "Your flat, one long weekend",
+   "hpLabel": "Your HP",
+   "premise": "Friday 23:04. The health portal shows your blood test: fasting glucose 118 mg/dL, in red. Your doctor is away until Monday.",
+   "lessons": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "start": "v3_portal",
+   "nodes": [
+    {
+     "id": "v3_portal",
+     "phase": "Friday",
+     "type": "checkpoint",
+     "text": "The number glows red on your screen. 118 mg/dL.",
+     "choices": [
+      {
+       "label": "Read the portal's explanation.",
+       "next": "v3_ai",
+       "effects": {
+        "EVID": 1
+       },
+       "flags": [
+        "READ_PORTAL"
+       ]
+      },
+      {
+       "label": "Look up \"fasting glucose 118\" on the health-ministry site.",
+       "next": "v3_ai",
+       "effects": {
+        "EVID": 2
+       },
+       "flags": [
+        "READ_PORTAL"
+       ]
+      },
+      {
+       "label": "Search TikTok.",
+       "next": "v3_ai",
+       "effects": {
+        "EVID": -1,
+        "HP": -1
+       },
+       "flags": [
+        "PANIC"
+       ]
+      },
+      {
+       "label": "Screenshot it to the group chat.",
+       "next": "v3_ai",
+       "effects": {
+        "PRIV": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v3_ai",
+     "phase": "Friday",
+     "type": "scene",
+     "text": "An ad: \"AI diagnosis in 60 seconds. Upload your lab PDF and insurance card.\"",
+     "choices": [
+      {
+       "label": "Upload everything.",
+       "next": "v3_gym",
+       "effects": {
+        "PRIV": -2
+       },
+       "flags": [
+        "DATA_SHARED"
+       ]
+      },
+      {
+       "label": "Type the values only.",
+       "next": "v3_gym",
+       "effects": {
+        "PRIV": 1
+       }
+      },
+      {
+       "label": "Close it. Call the medical guard line.",
+       "next": "v3_gym",
+       "effects": {
+        "PRIV": 2,
+        "EVID": 1,
+        "HP": 1
+       }
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "READ_PORTAL"
+        ]
+       ],
+       "text": "The portal says: \"100–125 mg/dL: prediabetes range. Discuss with your doctor.\" Then an ad: \"AI diagnosis in 60 seconds. Upload your lab PDF and insurance card.\""
+      }
+     ]
+    },
+    {
+     "id": "v3_gym",
+     "phase": "Saturday",
+     "type": "checkpoint",
+     "text": "At the gym, SOFIA (27, marketing): \"Glucose Reset capsules! My favourite influencer swears by them. I have a discount code.\"",
+     "choices": [
+      {
+       "label": "Order three boxes.",
+       "next": "v3_cafe",
+       "effects": {
+        "HP": -2,
+        "EVID": -2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "BOUGHT_CAPS"
+       ]
+      },
+      {
+       "label": "\"Let me see the label.\"",
+       "next": "v3_label",
+       "effects": {
+        "REL_SOFIA": 1
+       }
+      },
+      {
+       "label": "Laugh at her.",
+       "next": "v3_cafe",
+       "effects": {
+        "ARRO": 1,
+        "REL_SOFIA": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v3_label",
+     "phase": "Saturday",
+     "type": "investigate",
+     "text": "Sofia shows you the product page.",
+     "timer": 20,
+     "clues": [
+      {
+       "id": "claim",
+       "label": "Main claim",
+       "effects": {
+        "CLARITY": 25
+       },
+       "find": "\"Reverses diabetes in 30 days.\" No supplement can claim to cure a disease.",
+       "flags": [
+        "CLUE_CURE"
+       ]
+      },
+      {
+       "id": "reg",
+       "label": "Registration number",
+       "effects": {
+        "CLARITY": 25
+       },
+       "find": "No notification number from the health ministry.",
+       "flags": [
+        "CLUE_NOREG"
+       ]
+      },
+      {
+       "id": "hate",
+       "label": "Marketing",
+       "effects": {
+        "CLARITY": 10
+       },
+       "find": "\"Doctors hate this!\""
+      },
+      {
+       "id": "photos",
+       "label": "Photos",
+       "effects": {
+        "CLARITY": 10
+       },
+       "find": "Before/after photos from a stock site."
+      }
+     ],
+     "next": "v3_label_reply",
+     "timeoutNext": "v3_label_reply"
+    },
+    {
+     "id": "v3_label_reply",
+     "phase": "Saturday",
+     "type": "scene",
+     "text": "Sofia: \"Convinced?\"",
+     "choices": [
+      {
+       "label": "\"It claims to cure diabetes. That's a red flag.\"",
+       "next": "v3_cafe",
+       "effects": {
+        "EVID": 2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "SOFIA_DOUBTS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_CURE"
+        ]
+       ],
+       "lockHint": "Read the main claim"
+      },
+      {
+       "label": "\"Not registered anywhere.\"",
+       "next": "v3_cafe",
+       "effects": {
+        "EVID": 1
+       },
+       "flags": [
+        "SOFIA_DOUBTS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_NOREG"
+        ]
+       ],
+       "lockHint": "Look for a registration number"
+      },
+      {
+       "label": "\"Order me one.\"",
+       "next": "v3_cafe",
+       "effects": {
+        "HP": -2
+       },
+       "flags": [
+        "BOUGHT_CAPS"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v3_cafe",
+     "phase": "Sunday",
+     "type": "scene",
+     "text": "ALEX (38, freelance designer, moderates a health forum) at a café: \"Doctors push insulin for profit. Fast 5 days and take cinnamon pills.\"",
+     "choices": [
+      {
+       "label": "\"OK. I'll skip Monday.\"",
+       "next": "v3_lunch",
+       "effects": {
+        "HP": -2,
+        "EVID": -2,
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "FAST_PLAN"
+       ]
+      },
+      {
+       "label": "\"Can I see your sources?\"",
+       "next": "v3_lunch",
+       "effects": {
+        "EVID": 1,
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "ALEX_DOUBTS"
+       ]
+      },
+      {
+       "label": "Walk out.",
+       "next": "v3_lunch",
+       "effects": {
+        "ARRO": 1,
+        "REL_ALEX": -1
+       },
+       "flags": [
+        "ALEX_HOSTILE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v3_lunch",
+     "phase": "Sunday",
+     "type": "scene",
+     "text": "Family lunch. Your aunt pours her cinnamon and bitter-melon tea. \"Your grandfather drank this every day.\"",
+     "choices": [
+      {
+       "label": "Drink it and listen to her story.",
+       "next": "v3_daniel",
+       "effects": {
+        "RESP": 2
+       }
+      },
+      {
+       "label": "Lecture the family about evidence.",
+       "next": "v3_daniel",
+       "effects": {
+        "ARRO": 2
+       }
+      },
+      {
+       "label": "Drink it, and say you'll ask the doctor Monday.",
+       "next": "v3_daniel",
+       "effects": {
+        "RESP": 1,
+        "EVID": 1
+       },
+       "flags": [
+        "UNCLE_TIP"
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "BOUGHT_CAPS"
+        ]
+       ],
+       "text": "Family lunch. Stomach cramps from the capsules. Your aunt pours her cinnamon and bitter-melon tea. \"Your grandfather drank this every day.\""
+      }
+     ]
+    },
+    {
+     "id": "v3_daniel",
+     "phase": "Sunday",
+     "type": "checkpoint",
+     "text": "Your neighbour DANIEL (48, maths teacher, type 2 diabetes for 20 years) sees you on the stairs. He shows you his paper glucose diary.",
+     "choices": [
+      {
+       "label": "\"How do you cope?\"",
+       "next": "v3_share",
+       "effects": {
+        "REL_DANIEL": 2
+       }
+      },
+      {
+       "label": "\"Paper? Get an app.\"",
+       "next": "v3_share",
+       "effects": {
+        "ARRO": 1,
+        "REL_DANIEL": -1
+       }
+      },
+      {
+       "label": "\"Which apps do you trust?\"",
+       "next": "v3_share",
+       "effects": {
+        "PRIV": 1,
+        "REL_DANIEL": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v3_share",
+     "phase": "Sunday",
+     "type": "scene",
+     "text": "Daniel: \"Want me to come with you on Monday? I could look at your result.\"",
+     "choices": [
+      {
+       "label": "Show him the printout.",
+       "next": "v3_timed",
+       "effects": {
+        "REL_DANIEL": 1
+       },
+       "flags": [
+        "DANIEL_COMES"
+       ]
+      },
+      {
+       "label": "Forward the full PDF to his email.",
+       "next": "v3_timed",
+       "effects": {
+        "PRIV": -1
+       },
+       "flags": [
+        "DANIEL_COMES"
+       ]
+      },
+      {
+       "label": "\"Thanks, I'll manage.\"",
+       "next": "v3_timed"
+      }
+     ]
+    },
+    {
+     "id": "v3_timed",
+     "phase": "Crisis",
+     "type": "timed",
+     "text": "Sunday 23:00. The panic is back. You pick up the phone.",
+     "choices": [
+      {
+       "label": "Alex: \"Start the fast now.\"",
+       "next": "v3_doc",
+       "effects": {
+        "HP": -3
+       },
+       "flags": [
+        "FASTED"
+       ],
+       "req": [
+        [
+         "noflag",
+         "ALEX_HOSTILE"
+        ]
+       ],
+       "lockHint": "You walked out on Alex"
+      },
+      {
+       "label": "Sofia: \"Double the capsules.\"",
+       "next": "v3_doc",
+       "effects": {
+        "HP": -2
+       },
+       "req": [
+        [
+         "flag",
+         "BOUGHT_CAPS"
+        ]
+       ],
+       "lockHint": "You never bought the capsules"
+      },
+      {
+       "label": "Daniel: \"Write down three questions. I'll come with you.\"",
+       "next": "v3_doc",
+       "effects": {
+        "EVID": 2,
+        "HP": 1,
+        "REL_DANIEL": 1
+       },
+       "flags": [
+        "QUESTIONS"
+       ],
+       "req": [
+        [
+         "flag",
+         "DANIEL_COMES"
+        ]
+       ],
+       "lockHint": "You turned down Daniel's help"
+      },
+      {
+       "label": "Close the phone and sleep.",
+       "next": "v3_doc",
+       "effects": {
+        "HP": 1
+       }
+      }
+     ],
+     "timer": 8,
+     "timeoutChoice": {
+      "label": "You scroll until 3 AM.",
+      "next": "v3_doc",
+      "effects": {
+       "HP": -1
+      }
+     }
+    },
+    {
+     "id": "v3_doc",
+     "phase": "Ending",
+     "type": "scene",
+     "text": "Monday. The doctor: \"Diet, activity, retest in three months. What questions do you have?\"",
+     "choices": [
+      {
+       "label": "Ask your written questions.",
+       "next": "END",
+       "effects": {
+        "EVID": 1
+       },
+       "req": [
+        [
+         "flag",
+         "QUESTIONS"
+        ]
+       ],
+       "lockHint": "You didn't prepare questions"
+      },
+      {
+       "label": "\"Can I just take the capsules?\"",
+       "next": "END",
+       "effects": {
+        "HP": -1,
+        "EVID": -1
+       }
+      },
+      {
+       "label": "\"Is my aunt's tea OK with this?\"",
+       "next": "END",
+       "effects": {
+        "RESP": 1,
+        "EVID": 1
+       }
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "FASTED"
+        ]
+       ],
+       "text": "Monday. You're dizzy from fasting. The doctor frowns: \"Don't do that again. Diet, activity, retest in three months. Questions?\""
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "good",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       8
+      ]
+     ],
+     "title": "Informed Patient",
+     "text": "You leave with a clear plan and a retest date."
+    },
+    {
+     "id": "mid",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       4
+      ]
+     ],
+     "title": "Anxious Googler",
+     "text": "You went, but you leave confused and still scrolling."
+    },
+    {
+     "id": "bad",
+     "cond": [],
+     "title": "Missed Monday",
+     "text": "Dizzy and dehydrated, you end up in the ER instead of the doctor's office."
+    }
+   ],
+   "epilogues": [
+    {
+     "cond": [
+      [
+       "ARRO",
+       ">=",
+       5
+      ]
+     ],
+     "title": "Lonely Expert",
+     "text": "You were right about some facts and alone with all of them."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "title": "Data for Sale",
+     "text": "An insurer offers you a \"special\" policy. A loan company too."
+    }
+   ],
+   "fates": {
+    "Alex": [
+     {
+      "cond": [
+       [
+        "flag",
+        "ALEX_DOUBTS"
+       ]
+      ],
+      "text": "Alex pins a \"check your sources\" post on his forum."
+     },
+     {
+      "cond": [
+       [
+        "flag",
+        "ALEX_HOSTILE"
+       ]
+      ],
+      "text": "Alex writes a forum thread about you."
+     },
+     {
+      "cond": [],
+      "text": "Alex keeps recommending the 5-day fast."
+     }
+    ],
+    "Sofia": [
+     {
+      "cond": [
+       [
+        "flag",
+        "SOFIA_DOUBTS"
+       ]
+      ],
+      "text": "Sofia cancels her own order."
+     },
+     {
+      "cond": [],
+      "text": "Sofia shares her discount code again."
+     }
+    ],
+    "Daniel": [
+     {
+      "cond": [
+       [
+        "flag",
+        "DANIEL_COMES"
+       ]
+      ],
+      "text": "Daniel comes with you on Monday and lends you his diary template."
+     },
+     {
+      "cond": [
+       [
+        "REL_DANIEL",
+        "<",
+        0
+       ]
+      ],
+      "text": "Daniel stops saying hello on the stairs."
+     },
+     {
+      "cond": [],
+      "text": "Daniel waves from his balcony."
+     }
+    ]
+   },
+   "debrief": [
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "text": "An unknown AI site got your lab results and insurance card. Safer: ask your doctor, share values only if needed."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "BOUGHT_CAPS"
+      ]
+     ],
+     "text": "No supplement can cure diabetes. Safer: be wary of any product that promises to cure a disease."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "FAST_PLAN"
+      ]
+     ],
+     "text": "Skipping the appointment for a forum plan delays real care. Safer: keep the appointment and bring questions."
+    },
+    {
+     "cond": [],
+     "text": "118 mg/dL fasting is prediabetes, not an emergency: diet, activity and a retest usually come first."
+    }
+   ]
+  },
+  {
+   "id": "V4",
+   "title": "Stuck in the Elevator",
+   "setting": "An office elevator, floors 7–8, Monday 8:55",
+   "hpLabel": "Your HP",
+   "premise": "Late for a job interview, you jump into the elevator. It stops between floors. Your chest tightens, your hands tingle. Three strangers are stuck with you.",
+   "lessons": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "start": "v4_stop",
+   "nodes": [
+    {
+     "id": "v4_stop",
+     "phase": "Elevator",
+     "type": "checkpoint",
+     "text": "A jolt. The lights dim. Silence.",
+     "choices": [
+      {
+       "label": "Press the alarm.",
+       "next": "v4_intro",
+       "effects": {
+        "EVID": 1
+       }
+      },
+      {
+       "label": "Bang the door and shout.",
+       "next": "v4_intro",
+       "effects": {
+        "HP": -1,
+        "ARRO": 1
+       }
+      },
+      {
+       "label": "Make a joke to break the tension.",
+       "next": "v4_intro",
+       "effects": {
+        "REL_ALEX": 1,
+        "REL_SOFIA": 1,
+        "REL_DANIEL": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v4_intro",
+     "phase": "Elevator",
+     "type": "scene",
+     "text": "SOFIA (27, marketing) is already filming. ALEX (38, freelance designer) sighs. DANIEL (48, maths teacher): \"Alarm, then we wait for the operator. That's the protocol.\" Ten minutes pass. Your chest tightens.",
+     "choices": [
+      {
+       "label": "Slow, steady breathing.",
+       "next": "v4_sofia",
+       "effects": {
+        "HP": 1
+       }
+      },
+      {
+       "label": "Search \"chest pain at 28\".",
+       "next": "v4_search"
+      },
+      {
+       "label": "Tell the others how you feel.",
+       "next": "v4_sofia",
+       "effects": {
+        "REL_DANIEL": 1
+       },
+       "flags": [
+        "TOLD_GROUP"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v4_search",
+     "phase": "Elevator",
+     "type": "investigate",
+     "text": "Three results load on one bar of signal. Which do you open?",
+     "timer": 15,
+     "clues": [
+      {
+       "id": "official",
+       "label": "Health-service page",
+       "effects": {
+        "CLARITY": 30,
+        "EVID": 1
+       },
+       "find": "Lists panic-attack signs and when to call 112.",
+       "flags": [
+        "CLUE_OFFICIAL"
+       ]
+      },
+      {
+       "id": "forum",
+       "label": "Anxiety forum",
+       "effects": {
+        "CLARITY": 5,
+        "HP": -1
+       },
+       "find": "\"Mine was a heart attack!!!\""
+      },
+      {
+       "id": "reel",
+       "label": "Influencer reel",
+       "effects": {
+        "CLARITY": 0,
+        "HP": -1
+       },
+       "find": "\"5 signs you're dying\".",
+       "flags": [
+        "PANIC"
+       ]
+      }
+     ],
+     "next": "v4_sofia",
+     "timeoutNext": "v4_sofia",
+     "timeoutFlags": [
+      "PANIC"
+     ]
+    },
+    {
+     "id": "v4_sofia",
+     "phase": "Elevator",
+     "type": "scene",
+     "text": "Sofia: \"Here, CBD anxiety drops. I buy them online.\"",
+     "choices": [
+      {
+       "label": "Take a dose.",
+       "next": "v4_alex",
+       "effects": {
+        "HP": -2,
+        "EVID": -2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "TOOK_DROPS"
+       ]
+      },
+      {
+       "label": "\"What dose? Tested by whom?\"",
+       "next": "v4_alex",
+       "effects": {
+        "EVID": 1,
+        "REL_SOFIA": 1
+       }
+      },
+      {
+       "label": "\"Not now.\"",
+       "next": "v4_alex",
+       "effects": {
+        "REL_SOFIA": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v4_alex",
+     "phase": "Elevator",
+     "type": "scene",
+     "text": "Alex: \"Breathe into a paper bag. And the alarm people are useless, they'll take hours.\"",
+     "choices": [
+      {
+       "label": "Breathe into the bag.",
+       "next": "v4_live",
+       "effects": {
+        "HP": -1,
+        "EVID": -1,
+        "REL_ALEX": 1
+       }
+      },
+      {
+       "label": "\"Where did you read that?\"",
+       "next": "v4_live",
+       "effects": {
+        "EVID": 1,
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "ALEX_DOUBTS"
+       ]
+      },
+      {
+       "label": "\"The health service says the opposite.\"",
+       "next": "v4_live",
+       "effects": {
+        "EVID": 2,
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "ALEX_DOUBTS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_OFFICIAL"
+        ]
+       ],
+       "lockHint": "Open a reliable source first"
+      },
+      {
+       "label": "\"You'll kill me.\"",
+       "next": "v4_live",
+       "effects": {
+        "ARRO": 1,
+        "REL_ALEX": -1
+       },
+       "flags": [
+        "ALEX_HOSTILE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v4_live",
+     "phase": "Elevator",
+     "type": "checkpoint",
+     "text": "Sofia goes live: \"Stuck with a guy having a heart attack!\"",
+     "choices": [
+      {
+       "label": "\"Fine, keep going.\"",
+       "next": "v4_daniel",
+       "effects": {
+        "PRIV": -2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "STREAMED"
+       ]
+      },
+      {
+       "label": "\"No face, no health details.\"",
+       "next": "v4_daniel",
+       "effects": {
+        "PRIV": 1,
+        "REL_SOFIA": 1
+       }
+      },
+      {
+       "label": "\"Stop. Delete it.\"",
+       "next": "v4_daniel",
+       "effects": {
+        "PRIV": 2,
+        "REL_SOFIA": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v4_daniel",
+     "phase": "Elevator",
+     "type": "scene",
+     "text": "Daniel: \"My grandmother taught me to count breaths: in four, hold four, out six. Try with me?\"",
+     "choices": [
+      {
+       "label": "Try it with him.",
+       "next": "v4_op",
+       "effects": {
+        "RESP": 2,
+        "HP": 1,
+        "REL_DANIEL": 1
+       }
+      },
+      {
+       "label": "\"Old wives' tale.\"",
+       "next": "v4_op",
+       "effects": {
+        "ARRO": 2,
+        "REL_DANIEL": -1
+       }
+      },
+      {
+       "label": "Try it, and ask him to call 112 too.",
+       "next": "v4_op",
+       "effects": {
+        "RESP": 1,
+        "EVID": 1
+       },
+       "flags": [
+        "CALLED_112"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v4_op",
+     "phase": "Elevator",
+     "type": "scene",
+     "text": "The operator connects: \"Anyone hurt? Any medical conditions?\"",
+     "choices": [
+      {
+       "label": "Give only what's relevant.",
+       "next": "v4_timed",
+       "effects": {
+        "PRIV": 1,
+        "EVID": 1
+       }
+      },
+      {
+       "label": "Read out your health-app login so they can see everything.",
+       "next": "v4_timed",
+       "effects": {
+        "PRIV": -2
+       },
+       "flags": [
+        "DATA_SHARED"
+       ]
+      },
+      {
+       "label": "Refuse to answer.",
+       "next": "v4_timed",
+       "effects": {
+        "HP": -1
+       }
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "STREAMED"
+        ]
+       ],
+       "text": "The operator connects. Sofia's live chat scrolls: \"it's anxiety lol\", \"take magnesium\", an ad. Operator: \"Any medical conditions?\""
+      }
+     ]
+    },
+    {
+     "id": "v4_timed",
+     "phase": "Crisis",
+     "type": "timed",
+     "text": "Your breath gets short. Whose advice now?",
+     "choices": [
+      {
+       "label": "Alex: \"Bag breathing, ignore them.\"",
+       "next": "v4_out",
+       "effects": {
+        "HP": -2
+       },
+       "req": [
+        [
+         "noflag",
+         "ALEX_HOSTILE"
+        ]
+       ],
+       "lockHint": "Alex has stopped talking to you"
+      },
+      {
+       "label": "Sofia: \"Another dose.\"",
+       "next": "v4_out",
+       "effects": {
+        "HP": -1,
+        "PRIV": -1
+       },
+       "req": [
+        [
+         "flag",
+         "TOOK_DROPS"
+        ]
+       ],
+       "lockHint": "You never took the drops"
+      },
+      {
+       "label": "Daniel: \"Count with me. Stay on the line.\"",
+       "next": "v4_out",
+       "effects": {
+        "HP": 3,
+        "REL_DANIEL": 1
+       }
+      },
+      {
+       "label": "Call 112 yourself.",
+       "next": "v4_out",
+       "effects": {
+        "HP": 1
+       },
+       "flags": [
+        "CALLED_112"
+       ],
+       "req": [
+        [
+         "noflag",
+         "CALLED_112"
+        ]
+       ],
+       "lockHint": "112 is already on the way"
+      }
+     ],
+     "timer": 8,
+     "timeoutChoice": {
+      "label": "You freeze and hyperventilate.",
+      "next": "v4_out",
+      "effects": {
+       "HP": -2
+      }
+     }
+    },
+    {
+     "id": "v4_out",
+     "phase": "Ending",
+     "type": "scene",
+     "text": "The doors open. A paramedic: \"Let's do an ECG.\" It's normal: a panic attack.",
+     "choices": [
+      {
+       "label": "Ask about panic-attack resources.",
+       "next": "END",
+       "effects": {
+        "EVID": 1
+       }
+      },
+      {
+       "label": "\"So I'm fine. Forget it.\"",
+       "next": "END",
+       "effects": {
+        "HP": -1
+       }
+      },
+      {
+       "label": "Download the app they suggest, after checking its permissions.",
+       "next": "END",
+       "effects": {
+        "PRIV": 1
+       }
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "good",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       8
+      ]
+     ],
+     "title": "Calm in the Box",
+     "text": "ECG fine. You leave with tools for the next panic attack."
+    },
+    {
+     "id": "mid",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       4
+      ]
+     ],
+     "title": "Shaken",
+     "text": "An ER check and a missed interview."
+    },
+    {
+     "id": "bad",
+     "cond": [],
+     "title": "Fainted",
+     "text": "Carried out on a stretcher."
+    }
+   ],
+   "epilogues": [
+    {
+     "cond": [
+      [
+       "ARRO",
+       ">=",
+       5
+      ]
+     ],
+     "title": "Nobody Talks to You",
+     "text": "In the lobby, the three walk away without a word."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "STREAMED"
+      ]
+     ],
+     "title": "Trending Patient",
+     "text": "200k views. Your interviewer saw it."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "title": "Login exposed",
+     "text": "Your health-app password was read out on a live stream. Change it."
+    }
+   ],
+   "fates": {
+    "Alex": [
+     {
+      "cond": [
+       [
+        "flag",
+        "ALEX_DOUBTS"
+       ]
+      ],
+      "text": "Alex looks up the health-service page on the way out."
+     },
+     {
+      "cond": [],
+      "text": "Alex keeps the paper bag in his pocket."
+     }
+    ],
+    "Sofia": [
+     {
+      "cond": [
+       [
+        "flag",
+        "STREAMED"
+       ]
+      ],
+      "text": "Sofia's video trends; she gets 2k new followers."
+     },
+     {
+      "cond": [],
+      "text": "Sofia deletes the clip."
+     }
+    ],
+    "Daniel": [
+     {
+      "cond": [
+       [
+        "REL_DANIEL",
+        ">=",
+        2
+       ]
+      ],
+      "text": "Daniel gives you his number: \"Breathe in four, hold four, out six.\""
+     },
+     {
+      "cond": [],
+      "text": "Daniel nods goodbye."
+     }
+    ]
+   },
+   "debrief": [
+    {
+     "cond": [
+      [
+       "flag",
+       "TOOK_DROPS"
+      ]
+     ],
+     "text": "Unlabelled CBD drops have an unknown dose. Safer: don't take medicines from strangers in a crisis."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "STREAMED"
+      ]
+     ],
+     "text": "Your health moment went live. Safer: ask for no face and no health details."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "text": "Reading out a login exposes your whole record. Safer: give the operator only the relevant facts."
+    },
+    {
+     "cond": [],
+     "text": "Chest tightness should always be checked, but slow breathing and calling for help are the right first steps."
+    }
+   ]
+  },
+  {
+   "id": "V5",
+   "title": "Night Train",
+   "setting": "Overnight train to Milan",
+   "hpLabel": "Your brother's HP",
+   "premise": "You travel with your 8-year-old brother (25 kg). At 2 AM he has a high fever and vomits. The next stop with a hospital is 90 minutes away.",
+   "lessons": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "start": "v5_board",
+   "nodes": [
+    {
+     "id": "v5_board",
+     "phase": "Boarding",
+     "type": "checkpoint",
+     "text": "22:30. Mum texts: \"His health card is in the bag.\" In the compartment: SOFIA (27, marketing), ALEX (38, freelance designer, going to a natural-health conference), DANIEL (48, maths teacher), and an old signora.",
+     "choices": [
+      {
+       "label": "Photo of the card to the family group chat.",
+       "next": "v5_fever",
+       "effects": {
+        "PRIV": -1
+       }
+      },
+      {
+       "label": "Keep the card in the bag.",
+       "next": "v5_fever",
+       "effects": {
+        "PRIV": 1
+       }
+      },
+      {
+       "label": "Ask your brother how he feels.",
+       "next": "v5_fever",
+       "effects": {
+        "HP": 1
+       },
+       "flags": [
+        "NOTICED_EARLY"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v5_fever",
+     "phase": "2 AM",
+     "type": "scene",
+     "text": "Your brother is burning hot. He vomits.",
+     "choices": [
+      {
+       "label": "Search \"child fever\", open the first video.",
+       "next": "v5_sofia",
+       "effects": {
+        "EVID": -1,
+        "HP": -1
+       }
+      },
+      {
+       "label": "Measure his temperature, give small sips of water.",
+       "next": "v5_sofia",
+       "effects": {
+        "HP": 1
+       }
+      },
+      {
+       "label": "Wake the conductor.",
+       "next": "v5_sofia",
+       "effects": {
+        "EVID": 1
+       },
+       "flags": [
+        "CONDUCTOR"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v5_sofia",
+     "phase": "2 AM",
+     "type": "checkpoint",
+     "text": "Sofia: \"I have an essential-oil roller and kids' paracetamol from an online shop.\"",
+     "choices": [
+      {
+       "label": "Use both.",
+       "next": "v5_alex",
+       "effects": {
+        "HP": -3,
+        "EVID": -2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "GAVE_TABLETS"
+       ]
+      },
+      {
+       "label": "\"Let me check the box.\"",
+       "next": "v5_dose",
+       "effects": {
+        "REL_SOFIA": 1
+       }
+      },
+      {
+       "label": "Refuse rudely.",
+       "next": "v5_alex",
+       "effects": {
+        "ARRO": 1,
+        "REL_SOFIA": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v5_dose",
+     "phase": "2 AM",
+     "type": "investigate",
+     "text": "Dose check. He weighs 25 kg.",
+     "timer": 20,
+     "clues": [
+      {
+       "id": "mg",
+       "label": "Strength per tablet",
+       "effects": {
+        "CLARITY": 25
+       },
+       "find": "500 mg per tablet: an adult strength.",
+       "flags": [
+        "CLUE_MG"
+       ]
+      },
+      {
+       "id": "table",
+       "label": "Weight table",
+       "effects": {
+        "CLARITY": 25
+       },
+       "find": "About 15 mg/kg: roughly 375 mg for him. Half an adult tablet is not precise.",
+       "flags": [
+        "CLUE_DOSE"
+       ]
+      },
+      {
+       "id": "approval",
+       "label": "Country of approval",
+       "effects": {
+        "CLARITY": 20
+       },
+       "find": "Brand not approved in the EU.",
+       "flags": [
+        "CLUE_UNAPPROVED"
+       ]
+      },
+      {
+       "id": "oil",
+       "label": "Oil label",
+       "effects": {
+        "CLARITY": 10
+       },
+       "find": "\"Not for children under 10.\""
+      }
+     ],
+     "next": "v5_dose_reply",
+     "timeoutNext": "v5_dose_reply"
+    },
+    {
+     "id": "v5_dose_reply",
+     "phase": "2 AM",
+     "type": "scene",
+     "text": "Sofia waits, tablet in hand.",
+     "choices": [
+      {
+       "label": "\"Adult strength, unapproved brand. No.\"",
+       "next": "v5_alex",
+       "effects": {
+        "EVID": 2,
+        "REL_SOFIA": 1
+       },
+       "flags": [
+        "SOFIA_LEARNS"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_UNAPPROVED"
+        ]
+       ],
+       "lockHint": "Check where it's approved"
+      },
+      {
+       "label": "\"We need a children's dose by weight.\"",
+       "next": "v5_alex",
+       "effects": {
+        "EVID": 1
+       },
+       "flags": [
+        "NEED_DOSE"
+       ],
+       "req": [
+        [
+         "flag",
+         "CLUE_DOSE"
+        ]
+       ],
+       "lockHint": "Read the weight table"
+      },
+      {
+       "label": "Give half a tablet.",
+       "next": "v5_alex",
+       "effects": {
+        "HP": -2
+       },
+       "flags": [
+        "GAVE_TABLETS"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v5_alex",
+     "phase": "2:30 AM",
+     "type": "scene",
+     "text": "Alex: \"Fever is natural. Meds, and vaccines, did this to kids.\"",
+     "choices": [
+      {
+       "label": "Wait it out.",
+       "next": "v5_mum",
+       "effects": {
+        "HP": -2,
+        "REL_ALEX": 1
+       }
+      },
+      {
+       "label": "\"What's your source?\"",
+       "next": "v5_mum",
+       "effects": {
+        "EVID": 1,
+        "REL_ALEX": 1
+       },
+       "flags": [
+        "ALEX_DOUBTS"
+       ]
+      },
+      {
+       "label": "Mock him.",
+       "next": "v5_mum",
+       "effects": {
+        "ARRO": 2,
+        "REL_ALEX": -2
+       },
+       "flags": [
+        "ALEX_HOSTILE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v5_mum",
+     "phase": "2:40 AM",
+     "type": "scene",
+     "text": "Mum calls: \"Send a photo of him to my friend's paediatric WhatsApp group.\"",
+     "choices": [
+      {
+       "label": "Photo with his face and name.",
+       "next": "v5_signora",
+       "effects": {
+        "PRIV": -2
+       },
+       "flags": [
+        "DATA_SHARED"
+       ]
+      },
+      {
+       "label": "Only temperature, weight and symptoms.",
+       "next": "v5_signora",
+       "effects": {
+        "PRIV": 1,
+        "EVID": 1
+       }
+      },
+      {
+       "label": "Call the paediatric emergency line instead.",
+       "next": "v5_signora",
+       "effects": {
+        "EVID": 1
+       },
+       "flags": [
+        "CALLED_LINE"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v5_signora",
+     "phase": "3 AM",
+     "type": "scene",
+     "text": "The old signora: \"Wet socks, and a lullaby from my village. It always worked on my grandchildren.\"",
+     "choices": [
+      {
+       "label": "\"Thank you.\" Let her help.",
+       "next": "v5_daniel",
+       "effects": {
+        "RESP": 2,
+        "HP": 1
+       }
+      },
+      {
+       "label": "\"Medieval stuff.\"",
+       "next": "v5_daniel",
+       "effects": {
+        "ARRO": 2
+       }
+      },
+      {
+       "label": "\"Thank you, and he'll get the right dose too.\"",
+       "next": "v5_daniel",
+       "effects": {
+        "RESP": 1,
+        "EVID": 1
+       }
+      }
+     ],
+     "variants": [
+      {
+       "cond": [
+        [
+         "flag",
+         "GAVE_TABLETS"
+        ]
+       ],
+       "text": "Your brother is drowsy and vomits again. The old signora: \"Wet socks, and a lullaby from my village.\""
+      }
+     ]
+    },
+    {
+     "id": "v5_daniel",
+     "phase": "3:10 AM",
+     "type": "checkpoint",
+     "text": "Daniel, who leads school trips, opens his first-aid kit: thermometer, children's paracetamol syrup, a notebook. \"Let's dose by weight and write down the times.\"",
+     "choices": [
+      {
+       "label": "Calculate it together.",
+       "next": "v5_timed",
+       "effects": {
+        "EVID": 1,
+        "HP": 1,
+        "REL_DANIEL": 2
+       },
+       "flags": [
+        "RIGHT_DOSE"
+       ]
+      },
+      {
+       "label": "Ignore the dose.",
+       "next": "v5_timed",
+       "effects": {
+        "HP": -1
+       }
+      },
+      {
+       "label": "\"I'll use an app.\"",
+       "next": "v5_timed",
+       "effects": {
+        "REL_DANIEL": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "v5_timed",
+     "phase": "Crisis",
+     "type": "timed",
+     "text": "40 °C. He's hard to wake. Bologna in 10 minutes.",
+     "choices": [
+      {
+       "label": "Alex: \"No meds. Hospitals overreact.\"",
+       "next": "v5_platform",
+       "effects": {
+        "HP": -2
+       },
+       "req": [
+        [
+         "noflag",
+         "ALEX_HOSTILE"
+        ]
+       ],
+       "lockHint": "Alex won't speak to you"
+      },
+      {
+       "label": "Sofia: \"More tablets, let him sleep.\"",
+       "next": "v5_platform",
+       "effects": {
+        "HP": -3
+       },
+       "req": [
+        [
+         "noflag",
+         "SOFIA_LEARNS"
+        ]
+       ],
+       "lockHint": "Sofia put the tablets away"
+      },
+      {
+       "label": "Daniel: \"Get off at Bologna. I'll call ahead.\"",
+       "next": "v5_platform",
+       "effects": {
+        "HP": 3,
+        "REL_DANIEL": 1
+       },
+       "flags": [
+        "GOT_OFF"
+       ]
+      }
+     ],
+     "timer": 8,
+     "timeoutChoice": {
+      "label": "The doors close. You stay on the train.",
+      "next": "v5_platform",
+      "effects": {
+       "HP": -2
+      }
+     }
+    },
+    {
+     "id": "v5_platform",
+     "phase": "Ending",
+     "type": "scene",
+     "text": "A paramedic: \"What did he take, and when?\"",
+     "choices": [
+      {
+       "label": "Give the exact list with times.",
+       "next": "END",
+       "effects": {
+        "EVID": 1
+       },
+       "req": [
+        [
+         "flag",
+         "RIGHT_DOSE"
+        ]
+       ],
+       "lockHint": "Nobody wrote the times down"
+      },
+      {
+       "label": "\"Some tablets from a lady.\"",
+       "next": "END",
+       "effects": {
+        "EVID": -1
+       }
+      },
+      {
+       "label": "Hand over Sofia's box.",
+       "next": "END",
+       "effects": {
+        "EVID": 1
+       }
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    {
+     "id": "good",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       8
+      ]
+     ],
+     "title": "Safe Morning",
+     "text": "Fluids and the right dose. He's home by noon."
+    },
+    {
+     "id": "mid",
+     "cond": [
+      [
+       "HP",
+       ">=",
+       4
+      ]
+     ],
+     "title": "Hospital in Bologna",
+     "text": "One night on the children's ward."
+    },
+    {
+     "id": "bad",
+     "cond": [],
+     "title": "Paediatric ICU",
+     "text": "Severe dehydration. He will recover, slowly."
+    }
+   ],
+   "epilogues": [
+    {
+     "cond": [
+      [
+       "ARRO",
+       ">=",
+       5
+      ]
+     ],
+     "title": "Silent Compartment",
+     "text": "Nobody spoke to you for the rest of the night."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "title": "Viral Brother",
+     "text": "His photo travels from the WhatsApp group to strangers' phones."
+    }
+   ],
+   "fates": {
+    "Alex": [
+     {
+      "cond": [
+       [
+        "flag",
+        "ALEX_DOUBTS"
+       ]
+      ],
+      "text": "Alex skips one talk at his conference."
+     },
+     {
+      "cond": [],
+      "text": "Alex tells the story as proof that fevers are natural."
+     }
+    ],
+    "Sofia": [
+     {
+      "cond": [
+       [
+        "flag",
+        "SOFIA_LEARNS"
+       ]
+      ],
+      "text": "Sofia posts a dose-by-weight explainer, no names."
+     },
+     {
+      "cond": [],
+      "text": "Sofia recommends the online tablets to a friend."
+     }
+    ],
+    "Daniel": [
+     {
+      "cond": [
+       [
+        "REL_DANIEL",
+        ">=",
+        2
+       ]
+      ],
+      "text": "Daniel sends a photo of his dosing notebook page \"for next time\"."
+     },
+     {
+      "cond": [],
+      "text": "Daniel gets off in Milan with a wave."
+     }
+    ]
+   },
+   "debrief": [
+    {
+     "cond": [
+      [
+       "flag",
+       "GAVE_TABLETS"
+      ]
+     ],
+     "text": "An adult-strength, unapproved tablet is unsafe for a child. Safer: children's medicine dosed by weight, from a pharmacy."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "DATA_SHARED"
+      ]
+     ],
+     "text": "His face and name left the family. Safer: share symptoms, not identity."
+    },
+    {
+     "cond": [
+      [
+       "noflag",
+       "GOT_OFF"
+      ]
+     ],
+     "text": "A child who is hard to wake needs care now. Safer: get off at the next station with a hospital, or call 112."
+    },
+    {
+     "cond": [],
+     "text": "In a child's fever, write down what was given and when: it is the most useful thing for the paramedic."
+    }
+   ]
+  }
+ ],
+ "session": {
+  "consent": {
+   "title": "Before you start",
+   "text": [
+    "This is an educational game about health information. It is not medical advice and not a medical device.",
+    "The characters' lines were written with the help of AI, and their voices are AI-generated.",
+    "We never ask for your real health data. Your answers stay on this device for this session only.",
+    "In a real emergency, call 112 (118 in Italy)."
+   ],
+   "button": "I understand, start"
+  },
+  "title": {
+   "theme": "Trust and evidence in online health information",
+   "message": "Check the source before you trust, buy or share."
+  },
+  "objectives": {
+   "explicit": "Get through the night safely.",
+   "implicit": "Practise four checks: who wrote it, what evidence, how recent, who profits."
+  },
+  "onboarding": {
+   "intro": "Five quick questions, no right answers. They tune the game to you.",
+   "scale": [
+    "Strongly disagree",
+    "Disagree",
+    "Not sure",
+    "Agree",
+    "Strongly agree"
+   ],
+   "items": [
+    {
+     "id": "q1",
+     "text": "I can tell a reliable health website from an unreliable one.",
+     "domain": "REL",
+     "source": "eHEALS-like (self-perceived)"
+    },
+    {
+     "id": "q2",
+     "text": "I check who wrote health information and whether they sell something.",
+     "domain": "REL",
+     "source": "DHLI evaluating reliability"
+    },
+    {
+     "id": "q3",
+     "text": "Before installing a health app, I read what data it asks for.",
+     "domain": "PRIV",
+     "source": "DHLI protecting privacy"
+    },
+    {
+     "id": "q4",
+     "text": "I find it easy to use apps and websites for my health.",
+     "domain": "OP/NAV",
+     "source": "DHLI operational + navigation"
+    },
+    {
+     "id": "q5",
+     "text": "I would try a remedy that many people recommend online.",
+     "domain": "REL (reversed)",
+     "source": "DHLI evaluating reliability"
+    }
+   ],
+   "confidence": {
+    "text": "How sure are you that you can spot fake health information?",
+    "min": 0,
+    "max": 100,
+    "unit": "%"
+   },
+   "profile_rules": [
+    {
+     "profile": "Alex-like",
+     "when": "confidence >= 70 and q2 <= 3",
+     "effect": "guide = Daniel; fewer hints on reliability; debrief focus: evaluating reliability"
+    },
+    {
+     "profile": "Sofia-like",
+     "when": "q4 >= 4 and q3 <= 2",
+     "effect": "guide = Daniel; privacy hints on; debrief focus: protecting privacy"
+    },
+    {
+     "profile": "Daniel-like",
+     "when": "q4 <= 2 and q2 >= 4",
+     "effect": "guide = Rosa/Daniel; timers +50%; operational hints on; debrief focus: operational skills"
+    },
+    {
+     "profile": "Balanced",
+     "when": "otherwise",
+     "effect": "default timers and hints"
+    }
+   ]
+  },
+  "post_quiz": {
+   "repeat_items": true,
+   "knowledge": [
+    {
+     "q": "A popular video says your prescribed pills are poison. Best first step?",
+     "options": [
+      "Stop them and see how you feel",
+      "Ask your doctor or pharmacist before changing anything",
+      "Look for more videos that agree"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which is a red flag on a supplement you saw on social media?",
+     "options": [
+      "It lists an authorisation number",
+      "It promises to cure a disease",
+      "It names the manufacturer"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A symptom-checker app asks for your ID photo, contacts and full health record. What do you do?",
+     "options": [
+      "Accept all, it's faster",
+      "Allow only what it needs, or use an official service",
+      "Share it, everyone does"
+     ],
+     "answer": 1
+    }
+   ],
+   "sus": "System Usability Scale, 10 items, 1–5 (score above 68 = good)",
+   "log": "choices, time per scene, timeouts, clues found, ending"
+  }
+ }
+}

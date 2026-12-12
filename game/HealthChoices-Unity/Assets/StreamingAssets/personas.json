@@ -1,0 +1,196 @@
+{
+  "_comment": "Persona behaviour table. Scores and behaviours come from the persona cards (HLS19-Q12, eHEALS, DHLI 3-12 per domain: 3-6 low, 7-8 intermediate, 9-12 high). The hub reads this file: 'evidence' says how each NPC reacts when you SHOW them something (trust = the stories.json REL_ variable), 'help' what they do when you ask, 'events' how they react to what you do near them, 'barks' what they say on their own. Evidence kinds: transparent (who wrote it, who profits, what's inside), data (a measurement), authority (an institution says so), popular (views, likes, many people), regulatory (codes, registers), personal (your own record). Story lines stay in stories.json; these are short extra lines for the open world.",
+  "kinds": {
+    "transparent": "Shows who wrote it, who profits or what is inside.",
+    "data": "A measurement or number you can check.",
+    "authority": "An institution or professional says so.",
+    "popular": "Many views, likes or people.",
+    "regulatory": "An official code or register.",
+    "personal": "Your own health record."
+  },
+  "evidence": {
+    "seller":    { "flag": "CLUE_SELLER",          "kind": "transparent", "label": "The forum author sells the garlic capsules" },
+    "norefs":    { "flag": "CLUE_NOREFS",          "kind": "transparent", "label": "The forum post has no sources" },
+    "stimulant": { "flag": "CLUE_STIMULANT",       "kind": "transparent", "label": "NeuroCalm contains a stimulant" },
+    "nocode":    { "flag": "CLUE_NOCODE",          "kind": "regulatory",  "label": "NeuroCalm has no authorisation number" },
+    "ministry":  { "flag": "HUB_READ_MINISTRY",    "kind": "authority",   "label": "Ministry of Health page: this is an emergency" },
+    "short":     { "flag": "HUB_SAW_SHORT",        "kind": "popular",     "label": "30-second health-service video, 1.2M views" },
+    "bp":        { "flag": "HUB_BP_READ",          "kind": "data",        "label": "Your reading: 190/110" },
+    "medlist":   { "flag": "HUB_KNOWS_MED",        "kind": "personal",    "label": "Your empty blister: amlodipine 5 mg, stopped 4 weeks ago" }
+  },
+  "people": {
+    "ALEX": {
+      "name": "Alex Moretti", "age": 38, "role": "Freelance graphic designer",
+      "archetype": "The Distrustful Online Researcher",
+      "quote": "I don't blindly trust doctors. I look at the evidence myself and make up my own mind.",
+      "scores": { "HLS19": "Inadequate", "eHEALS": "High",
+        "DHLI": { "operational": 11, "navigation": 10, "searching": 12, "reliability": 4, "relevance": 6, "content": 11, "privacy": 7 } },
+      "behaviour": ["Searches independently before asking a clinician", "Values testimonials, shares health information often", "Responds to transparent evidence, not appeals to authority"],
+      "trustVar": "REL_ALEX",
+      "accepts": ["transparent", "data"],
+      "rejects": ["authority"],
+      "tells": ["types fast on his laptop", "quotes forum threads", "rolls his eyes at 'official'"],
+      "helps": "Finds anything online in seconds, if he trusts you.",
+      "misleads": "Loose pills, the garlic forum, his herbalist.",
+      "reactions": {
+        "transparent": { "delta": 2, "line": "Hang on. Show me that again. ...Huh. I never scrolled that far down." },
+        "data":        { "delta": 1, "line": "Okay, a number is a number. I can't argue with a cuff." },
+        "authority":   { "delta": -1, "line": "The Ministry? The same people who take money from pharma? Come on." },
+        "popular":     { "delta": 0, "line": "A million views proves nothing. Bots, mostly. ...Although the comments are interesting." },
+        "regulatory":  { "delta": 0, "line": "A code on a box. Fine. Codes can be faked too." },
+        "personal":    { "delta": 1, "line": "You stopped them four weeks ago? And now this? That's... a pattern, I'll give you that." }
+      },
+      "help": [
+        { "id": "find_pharmacy", "label": "\"Can you find a pharmacy open now?\"", "minTrust": 1,
+          "yes": "Four seconds. Borgo San Martino, via Roma, open all night. See? You just have to know where to look.", "flags": ["HUB_KNOWS_PHARMACY"],
+          "no": "Look it up yourself. You've got a phone." },
+        { "id": "call", "label": "\"Can you call an ambulance?\"", "minTrust": 2,
+          "yes": "...Fine. If it makes you feel safer. But I'm telling them about the garlic.", "action": "call118_other",
+          "no": "For a headache? They'll just give you pills. Let me show you something better." }
+      ],
+      "events": {
+        "coffee":  "Good choice. Natural stimulant, better than their pills.",
+        "energy":  "Ha. At least that's honest chemistry.",
+        "call118": "An ambulance? For a headache? You're giving them exactly what they want.",
+        "poster":  "Those posters are paid for by somebody, you know."
+      },
+      "barks": {
+        "idle":   ["Three studies, all funded by pharma. Classic.", "Forty-two comments and not one doctor dares answer."],
+        "near":   ["You look pale, friend.", "Headache? Your body is talking to you."],
+        "called": ["You look pale, friend. Come here, sit."],
+        "hostile": ["Don't come back to me when their pills fail you."]
+      }
+    },
+    "SOFIA": {
+      "name": "Sofia Romano", "age": 27, "role": "Marketing specialist",
+      "archetype": "The Fast and Uncritical Digital Native",
+      "quote": "If several people I follow are saying the same thing, there's probably something to it.",
+      "scores": { "HLS19": "Problematic", "eHEALS": "High",
+        "DHLI": { "operational": 12, "navigation": 12, "searching": 10, "reliability": 6, "relevance": 7, "content": 12, "privacy": 4 } },
+      "behaviour": ["Searches online as soon as a health question appears", "Uses follower counts and repetition as credibility signals", "Tries apps, overlooks permissions", "Puts speed and convenience before checking"],
+      "trustVar": "REL_SOFIA",
+      "accepts": ["popular", "data"],
+      "rejects": [],
+      "tells": ["films everything", "reads comments out loud", "taps 'accept' without reading"],
+      "helps": "Fastest phone in the station: maps, apps, calls, in seconds.",
+      "misleads": "NeuroCalm gummies, HealthPal, going live.",
+      "reactions": {
+        "transparent": { "delta": 1, "line": "Wait, really? It says 'calm' on the front. Okay, that's actually scary." },
+        "data":        { "delta": 1, "line": "One-ninety? Is that... bad? That sounds bad." },
+        "authority":   { "delta": 0, "line": "Too long, didn't read. Is there a video?" },
+        "popular":     { "delta": 2, "line": "1.2 million views? Okay, that's legit, I'm sharing it.", "note": "She believes it because of the views, not the source. Right answer, wrong reason." },
+        "regulatory":  { "delta": 1, "line": "There's supposed to be a number? Nobody told me that." },
+        "personal":    { "delta": 0, "line": "You should totally track that in an app. HealthPal does it automatically!" }
+      },
+      "help": [
+        { "id": "map", "label": "\"Can you find the nearest hospital?\"", "minTrust": 0,
+          "yes": "Done, fourteen kilometres. Want me to send you the pin?", "flags": ["HUB_KNOWS_PHARMACY"] },
+        { "id": "call", "label": "\"Can you call 118 for me?\"", "minTrust": 1,
+          "yes": "Calling! Oh my God, this is so real. ...Hi, yes, there's someone really sick at Da Rosa?", "action": "call118_other",
+          "no": "Me? I'd panic. Use your phone, it's faster." }
+      ],
+      "events": {
+        "call118": "Are you calling an ambulance?! Wait, can I film this? For awareness.",
+        "energy":  "Ooh, that's the one with the crazy caffeine. Love it.",
+        "water":   "Hydration! So important.",
+        "sit":     "You look so pale. Want a gummy?"
+      },
+      "barks": {
+        "idle":   ["Okay guys, midnight vlog, flat tyre edition!", "Two hundred likes already, you're the best."],
+        "near":   ["Hi! Are you okay? You look like, really bad.", "Don't mind me, I'm live. Kidding! Maybe."],
+        "called": ["Oh no, you look awful! Come here!"],
+        "hostile": ["Fine, whatever. I was just trying to help."]
+      }
+    },
+    "DANIEL": {
+      "name": "Daniel Conti", "age": 48, "role": "Secondary-school mathematics teacher",
+      "archetype": "The Evidence-Oriented but Digitally Cautious User",
+      "quote": "I trust my doctor. I'm less convinced that every app needs access to my health data.",
+      "scores": { "HLS19": "Excellent", "eHEALS": "Low",
+        "DHLI": { "operational": 6, "navigation": 7, "searching": 8, "reliability": 11, "relevance": 10, "content": 5, "privacy": 12 } },
+      "behaviour": ["Prefers physicians, hospitals and recognised sources", "Checks who produced the information", "Finds unfamiliar navigation, logins and uploads frustrating", "Limits unnecessary health apps"],
+      "trustVar": "REL_DANIEL",
+      "accepts": ["authority", "data", "transparent", "regulatory"],
+      "rejects": ["popular"],
+      "tells": ["reads labels twice", "asks 'who wrote this?'", "squints at his phone, gives up on apps"],
+      "helps": "Measures, explains, stays with you. Slow with phones.",
+      "misleads": "Nobody, but he can lose minutes fighting with an app.",
+      "reactions": {
+        "transparent": { "delta": 1, "line": "Good. You checked who profits. That's the first question." },
+        "data":        { "delta": 2, "line": "190 over 110 with blurred vision. That's not an opinion, that's an emergency." },
+        "authority":   { "delta": 2, "line": "Ministry page, dated, with references. That's what I'd trust too." },
+        "popular":     { "delta": -1, "line": "Views are not evidence. Who made it? ...Ah, the health service. Then fine, despite the views." },
+        "regulatory":  { "delta": 1, "line": "No authorisation number. Then it shouldn't be on sale at all." },
+        "personal":    { "delta": 1, "line": "Amlodipine, stopped four weeks ago. Tell the paramedics exactly that." }
+      },
+      "help": [
+        { "id": "call", "label": "\"Can you call 118 for me?\"", "minTrust": -1,
+          "yes": "Of course. ...Wait, the lock screen. Sorry. My daughter set this up. There. Hello, 118?", "action": "call118_other", "minutes": 2 },
+        { "id": "app", "label": "\"Can you open my health record on the app?\"", "minTrust": 0,
+          "yes": "I'll try. Username... password... it wants a code by text? I'm sorry, I never manage these things. You'll be faster.", "minutes": 2 }
+      ],
+      "events": {
+        "coffee":  "Coffee, now? Your pressure doesn't need that.",
+        "energy":  "Please put that down. Read the can: not for people with high blood pressure.",
+        "call118": "Good. That's the right call.",
+        "water":   "Water's fine. Sit while you drink it."
+      },
+      "barks": {
+        "idle":   ["Bluetooth pairing... again. Why does a cuff need an app?", "Exit 24, then left. Paper maps never run out of battery."],
+        "near":   ["Excuse me, are you all right?", "You're holding your head. How long has that been going on?"],
+        "called": ["Excuse me, are you all right? I have a blood-pressure monitor in the glovebox."],
+        "hostile": ["As you wish."]
+      }
+    },
+    "ROSA": {
+      "name": "Signora Rosa", "age": 71, "role": "Owner of the station",
+      "archetype": "Tradition and kindness",
+      "quote": "My mother did this for headaches.",
+      "scores": { "note": "Not one of the three study personas: she stands for the RESP / ARRO lesson (respect traditions, then check the evidence)." },
+      "behaviour": ["Comforts first, with home remedies", "Takes offence if mocked", "Listens to a doctor when asked kindly"],
+      "trustVar": null,
+      "accepts": ["authority", "data"],
+      "rejects": [],
+      "tells": ["polishes the coffee machine", "calls everyone 'tesoro'"],
+      "helps": "A chair, a cold cloth, the landline, the medical guard number.",
+      "misleads": "Chamomile and vinegar instead of a call, if you let her.",
+      "reactions": {
+        "transparent": { "delta": 0, "line": "Gente cattiva, selling garlic on the internet." },
+        "data":        { "delta": 0, "line": "One-ninety... my husband had numbers like that. Sit, tesoro." },
+        "authority":   { "delta": 0, "line": "If the Ministry says so, we call. My chamomile can wait." },
+        "popular":     { "delta": 0, "line": "Videos, videos. In my day we asked the doctor." },
+        "regulatory":  { "delta": 0, "line": "No number? Throw it away." },
+        "personal":    { "delta": 0, "line": "You stopped your pills? Madonna. Never without the doctor." }
+      },
+      "help": [
+        { "id": "guard", "label": "\"Is there a doctor at night?\"", "minTrust": -9,
+          "yes": "The guardia medica, 116117. But with your eyes like that, tesoro, it's 118.", "flags": ["HUB_KNOWS_118"] }
+      ],
+      "events": {
+        "coffee": "No coffee for you tonight. Water.",
+        "sit":    "Brava, sit. I bring you something cold."
+      },
+      "barks": {
+        "idle":   ["This machine, every night the same.", "Marco, the receipts!"],
+        "near":   ["Tutto bene, tesoro?", "You're white as a sheet."],
+        "called": ["Madonna, sit down, sit down."],
+        "hostile": ["Superstition, he says."]
+      }
+    },
+    "CASHIER": {
+      "name": "Marco", "age": 24, "role": "Night cashier",
+      "archetype": "Practical bystander",
+      "quote": "Pump two, twenty euro.",
+      "scores": { "note": "Not a study persona: a neutral helper who knows the area." },
+      "behaviour": ["Knows the pharmacy on duty", "Calls 118 without fuss when asked"],
+      "trustVar": null, "accepts": [], "rejects": [],
+      "tells": ["scrolls football results", "yawns"],
+      "helps": "Fuel, water, charger, the notice board, the landline.",
+      "misleads": "Nobody.",
+      "reactions": {},
+      "help": [],
+      "events": { "call118": "Want me to call them from the landline? It's quicker." },
+      "barks": { "idle": ["Inter lost again.", "Long night, eh?"], "near": ["Evening. Pump number?"], "called": [], "hostile": [] }
+    }
+  }
+}

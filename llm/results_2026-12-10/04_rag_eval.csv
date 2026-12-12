@@ -1,0 +1,5 @@
+method,hit@1,hit@3,MRR
+bm25 (plain),0.696,0.957,0.837
+bm25 + query expansion,0.87,1.0,0.935
+embeddings,0.783,1.0,0.891
+hybrid (bm25 + expansion + embeddings),0.87,1.0,0.935

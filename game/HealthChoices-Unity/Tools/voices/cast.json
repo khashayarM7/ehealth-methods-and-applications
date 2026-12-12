@@ -1,0 +1,33 @@
+{
+  "_comment": "Who speaks with which ElevenLabs voice. Premade voices + Italian-accent voices from the public Voice Library (used by id, not added to the account). Settings merge: defaults < speaker < emotion.",
+  "model": "eleven_multilingual_v2",
+  "defaults": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "use_speaker_boost": true, "speed": 1.0 },
+  "speakers": {
+    "NARRATOR":  { "voice_id": "SAz9YHcvj6GT2YYXdXww", "voice": "River - relaxed, neutral (inner voice, any gender)", "settings": { "stability": 0.62, "style": 0.1, "speed": 0.96 } },
+    "ALEX":      { "voice_id": "iP95p4xoKVk53GoZ742B", "voice": "Chris - charming, down-to-earth, casual (38, sarcastic designer)", "settings": { "style": 0.35, "speed": 1.04 } },
+    "SOFIA":     { "voice_id": "FGY2WhTYpPnrIDTdsKH5", "voice": "Laura - enthusiast, quirky, sassy (27, social-media marketer)", "settings": { "style": 0.35, "speed": 1.06 } },
+    "DANIEL":    { "voice_id": "onwK4e9ZLuTAKqWW03F9", "voice": "Daniel - steady, formal (48, maths teacher)", "settings": { "stability": 0.6, "style": 0.15, "speed": 0.97 } },
+    "ROSA":      { "voice_id": "V4hbKpM9VBIJ9lKaWBjM", "voice": "Lea - mature Italian woman (71, station owner)", "settings": { "stability": 0.55, "style": 0.25, "speed": 0.95 } },
+    "CASHIER":   { "voice_id": "UEw8Jol3Z7Kb3TdaL0BQ", "voice": "Rocco G. - young Italian man (Marco, 24, night cashier)", "settings": { "style": 0.2 } },
+    "MUM":       { "voice_id": "ocb5roe7gELIkZqiOElv", "voice": "Clara - soft, gentle, Italian accent (Mum, on the phone)", "settings": { "style": 0.3 } },
+    "PARAMEDIC": { "voice_id": "NeTWyxKL7qMefrZEowed", "voice": "Silvia - warm, clear, Italian accent (Marta, paramedic)", "settings": { "stability": 0.6, "speed": 0.97 } },
+    "OPERATOR":  { "voice_id": "cjVigY5qzO86Huf0OWal", "voice": "Eric - smooth, trustworthy (116117 / 118 operator)", "settings": { "stability": 0.7, "style": 0.05 } },
+    "ASSISTANT": { "voice_id": "Xb7hH8MSUJpSbSDYk0k2", "voice": "Alice - clear educator (car voice assistant)", "settings": { "stability": 0.85, "style": 0.0, "speed": 1.03 } }
+  },
+  "emotions": {
+    "panicked":  { "stability": 0.3, "speed": 1.1 },
+    "alarmed":   { "stability": 0.35, "speed": 1.06 },
+    "urgent":    { "stability": 0.38, "speed": 1.08 },
+    "excited":   { "stability": 0.35, "speed": 1.08 },
+    "flustered": { "stability": 0.35 },
+    "strained":  { "stability": 0.4, "speed": 0.95 },
+    "angry":     { "stability": 0.38 },
+    "surprised": { "stability": 0.4 },
+    "pushy":     { "stability": 0.4 },
+    "impatient": { "stability": 0.4, "speed": 1.06 },
+    "calm":      { "stability": 0.68, "speed": 0.95 },
+    "gentle":    { "stability": 0.65, "speed": 0.94 },
+    "kind":      { "stability": 0.62, "speed": 0.96 },
+    "relieved":  { "stability": 0.6, "speed": 0.95 }
+  }
+}

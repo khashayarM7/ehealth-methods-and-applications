@@ -1,0 +1,40 @@
+01_Beforeyoustart.png  Consent · "Before you start": educational, not medical advice; AI-written lines and AI voices; no real health data; emergency number
+02_Aboutyou16.png  Onboarding · "About you" pre-questionnaire (5-point self-rating, 1 of 6)
+03_Aboutyou66.png  Onboarding · confidence in spotting fake health information (0-100%)
+04_title.png  Title card · Last Stop, 23:49, premise and goal
+05_v1_highway_choices.png  Highway · first choice at the dashboard warning light
+06_hub_arrival.png  Hub · free-roam forecourt, headache clock, HP and persona trust panel
+07_phone_chat_mum.png  Phone · Messages app: Mum asks about the blood-pressure pills
+08_hub_shop.png  Hub · shop interior, NPC barks and talk prompt
+09_v1_station_choices.png  Persona talk · Alex Moretti (talking bust, choice list)
+10_v1_forum_source.png  Mini-game · Source Check on Alex's forum post (timer, four checks)
+11_v1_forum_reply_choices.png  Persona talk · reply to Alex; option locked until the clue is found
+12_v1_sofia_choices.png  Persona talk · Sofia Romano offers NeuroCalm gummies
+13_game_healthpal_toggles.png  Mini-game · HealthPal permissions (switch off what is not needed)
+14_game_healthpal_consent.png  Mini-game · HealthPal pre-ticked consent choices
+15_game_healthpal_spot.png  Mini-game · spot the scam in the paid "Dr. Online" consultation
+16_v1_daniel_choices.png  Persona talk · Daniel Conti and his blood-pressure app
+17_v1_bp_game_steady.png  Mini-game · hold still for the BP cuff
+18_v1_bpL0.png  Result · BP 190/110 and Daniel's advice
+19_hot_counter.png  Hub · Marco at the counter (fuel, water, painkillers, phone charger, ambulance)
+20_drive_start.png  Drive · leaving the station: sat-nav, speed, night clock
+21_drive_hazard_truck.png  Drive · hazard with blurred vision ("A truck drifts into your lane")
+22_v1_conflict_choices.png  Finale · Alex and Sofia pull in different directions
+23_v1_timed_choices.png  Finale · timed crisis decision
+24_game_call118_dial.png  118 call · dial with shaking hands
+25_game_call118_q.png  118 call · operator asks where you are (timed)
+26_game_call118_result.png  118 call · result and feedback on a good call
+27_ambulance.png  Ambulance arrives; operator still on the phone
+28_v1_para_choices.png  Paramedic Marta: "When did you stop the medication, and why?"
+29_epi_leave.png  Ending cutscene · the ambulance leaves the station
+30_epi_hospital_good.png  Ending (good) · Pronto soccorso, "Treated in time"
+31_Chaptercomplete.png  Debrief (good ending) · Safe Arrival, what to do next time, what happened to the people you met
+32_epi_hospital_mid.png  Ending (mid) · Pronto soccorso, "a long night on the ward begins"
+33_Chaptercomplete.png  Debrief (mid ending) · Long Night, "What to do next time"
+34_epi_hospital_bad.png  Ending (bad) · straight to intensive care
+35_Chaptercomplete.png  Debrief (bad ending) · Night in ICU, "What to do next time"
+36_Afterthegame16.png  Post-questionnaire · "After the game", same items as onboarding
+37_Quickcheck13.png  Knowledge quiz · Quick check question
+38_Quickcheck13.png  Knowledge quiz · feedback with the best answer
+39_Aboutthegame110.png  Usability · SUS questionnaire (1 of 10)
+40_results.png  Results · ending, profile, quiz score, SUS, before/after change

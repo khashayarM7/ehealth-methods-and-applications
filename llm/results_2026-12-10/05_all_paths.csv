@@ -1,0 +1,62 @@
+quest,path,steps,ending,friendship_alex,time,alex_health,money,friendship_sofia,sofia_health,friendship_daniel,daniel_health
+alex_magic_drug,1,invite > alex_request > alex_details > on_the_street > research_result > end_told_alex,end_told_alex,-3.0,-2.0,0.0,0.0,0.0,0.0,0.0,0.0
+alex_magic_drug,2,invite > alex_request > alex_details > on_the_street > research_result > pharmacy > pharmacist_opinion > end_good,end_good,7.0,-2.0,10.0,-10.0,0.0,0.0,0.0,0.0
+alex_magic_drug,3,invite > alex_request > alex_details > on_the_street > research_result > pharmacy > pharmacist_opinion > end_bought > [3 days later] > alex_er,alex_er,5.0,-2.0,-20.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,4,invite > alex_request > alex_details > on_the_street > research_result > pharmacy > pharmacist_opinion > end_bought,end_bought,5.0,-2.0,0.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,5,invite > alex_request > alex_details > on_the_street > research_result > pharmacy > pharmacist_opinion > end_refused,end_refused,-3.0,-2.0,0.0,0.0,0.0,0.0,0.0,0.0
+alex_magic_drug,6,invite > alex_request > alex_details > on_the_street > research_result > pharmacy > end_bought > [3 days later] > alex_er,alex_er,5.0,-2.0,-20.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,7,invite > alex_request > alex_details > on_the_street > research_result > pharmacy > end_bought,end_bought,5.0,-2.0,0.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,8,invite > alex_request > alex_details > on_the_street > research_result > pharmacy > end_refused,end_refused,-3.0,-2.0,0.0,0.0,0.0,0.0,0.0,0.0
+alex_magic_drug,9,invite > alex_request > alex_details > on_the_street > pharmacy > pharmacist_opinion > end_good,end_good,7.0,-1.0,10.0,-10.0,0.0,0.0,0.0,0.0
+alex_magic_drug,10,invite > alex_request > alex_details > on_the_street > pharmacy > pharmacist_opinion > end_bought > [3 days later] > alex_er,alex_er,5.0,-1.0,-20.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,11,invite > alex_request > alex_details > on_the_street > pharmacy > pharmacist_opinion > end_bought,end_bought,5.0,-1.0,0.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,12,invite > alex_request > alex_details > on_the_street > pharmacy > pharmacist_opinion > end_refused,end_refused,-3.0,-1.0,0.0,0.0,0.0,0.0,0.0,0.0
+alex_magic_drug,13,invite > alex_request > alex_details > on_the_street > pharmacy > end_bought > [3 days later] > alex_er,alex_er,5.0,-1.0,-20.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,14,invite > alex_request > alex_details > on_the_street > pharmacy > end_bought,end_bought,5.0,-1.0,0.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,15,invite > alex_request > alex_details > on_the_street > pharmacy > end_refused,end_refused,-3.0,-1.0,0.0,0.0,0.0,0.0,0.0,0.0
+alex_magic_drug,16,invite > alex_request > on_the_street > research_result > end_told_alex,end_told_alex,-2.0,-1.0,0.0,0.0,0.0,0.0,0.0,0.0
+alex_magic_drug,17,invite > alex_request > on_the_street > research_result > pharmacy > pharmacist_opinion > end_bought > [3 days later] > alex_er,alex_er,6.0,-1.0,-20.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,18,invite > alex_request > on_the_street > research_result > pharmacy > pharmacist_opinion > end_bought,end_bought,6.0,-1.0,0.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,19,invite > alex_request > on_the_street > research_result > pharmacy > pharmacist_opinion > end_refused,end_refused,-2.0,-1.0,0.0,0.0,0.0,0.0,0.0,0.0
+alex_magic_drug,20,invite > alex_request > on_the_street > research_result > pharmacy > end_bought > [3 days later] > alex_er,alex_er,6.0,-1.0,-20.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,21,invite > alex_request > on_the_street > research_result > pharmacy > end_bought,end_bought,6.0,-1.0,0.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,22,invite > alex_request > on_the_street > research_result > pharmacy > end_refused,end_refused,-2.0,-1.0,0.0,0.0,0.0,0.0,0.0,0.0
+alex_magic_drug,23,invite > alex_request > on_the_street > pharmacy > pharmacist_opinion > end_bought > [3 days later] > alex_er,alex_er,6.0,0.0,-20.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,24,invite > alex_request > on_the_street > pharmacy > pharmacist_opinion > end_bought,end_bought,6.0,0.0,0.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,25,invite > alex_request > on_the_street > pharmacy > pharmacist_opinion > end_refused,end_refused,-2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+alex_magic_drug,26,invite > alex_request > on_the_street > pharmacy > end_bought > [3 days later] > alex_er,alex_er,6.0,0.0,-20.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,27,invite > alex_request > on_the_street > pharmacy > end_bought,end_bought,6.0,0.0,0.0,-25.0,0.0,0.0,0.0,0.0
+alex_magic_drug,28,invite > alex_request > on_the_street > pharmacy > end_refused,end_refused,-2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+sofia_fake_news,1,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [2 days later] > sofia_after_doctor,sofia_after_doctor,0.0,0.0,0.0,0.0,3.0,-5.0,0.0,0.0
+sofia_fake_news,2,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,0.0,0.0,0.0,3.0,-10.0,0.0,0.0
+sofia_fake_news,3,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [7 days later] > sofia_after_doctor,sofia_after_doctor,0.0,0.0,0.0,0.0,1.0,-15.0,0.0,0.0
+sofia_fake_news,4,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,0.0,0.0,0.0,1.0,-20.0,0.0,0.0
+sofia_fake_news,5,invite > coffee_intro > plan_details > end_unnoticed,end_unnoticed,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+sofia_fake_news,6,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [2 days later] > sofia_after_doctor,sofia_after_doctor,0.0,0.0,0.0,0.0,8.0,-5.0,0.0,0.0
+sofia_fake_news,7,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,0.0,0.0,0.0,8.0,-10.0,0.0,0.0
+sofia_fake_news,8,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [7 days later] > sofia_after_doctor,sofia_after_doctor,0.0,0.0,0.0,0.0,6.0,-15.0,0.0,0.0
+sofia_fake_news,9,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,0.0,0.0,0.0,6.0,-20.0,0.0,0.0
+sofia_fake_news,10,invite > coffee_intro > plan_details > end_unnoticed,end_unnoticed,0.0,0.0,0.0,0.0,6.0,0.0,0.0,0.0
+sofia_fake_news,11,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [2 days later] > sofia_after_doctor,sofia_after_doctor,0.0,0.0,0.0,0.0,-2.0,-5.0,0.0,0.0
+sofia_fake_news,12,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,0.0,0.0,0.0,-2.0,-10.0,0.0,0.0
+sofia_fake_news,13,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [7 days later] > sofia_after_doctor,sofia_after_doctor,0.0,0.0,0.0,0.0,-4.0,-15.0,0.0,0.0
+sofia_fake_news,14,invite > coffee_intro > plan_details > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,0.0,0.0,0.0,-4.0,-20.0,0.0,0.0
+sofia_fake_news,15,invite > coffee_intro > plan_details > end_unnoticed,end_unnoticed,0.0,0.0,0.0,0.0,-4.0,0.0,0.0,0.0
+sofia_fake_news,16,invite > coffee_intro > plan_details > research > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [2 days later] > sofia_after_doctor,sofia_after_doctor,0.0,-1.0,0.0,0.0,3.0,-5.0,0.0,0.0
+sofia_fake_news,17,invite > coffee_intro > plan_details > research > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,-1.0,0.0,0.0,3.0,-10.0,0.0,0.0
+sofia_fake_news,18,invite > coffee_intro > plan_details > research > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [7 days later] > sofia_after_doctor,sofia_after_doctor,0.0,-1.0,0.0,0.0,1.0,-15.0,0.0,0.0
+sofia_fake_news,19,invite > coffee_intro > plan_details > research > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,-1.0,0.0,0.0,1.0,-20.0,0.0,0.0
+sofia_fake_news,20,invite > coffee_intro > plan_details > research > end_unnoticed,end_unnoticed,0.0,-1.0,0.0,0.0,1.0,0.0,0.0,0.0
+sofia_fake_news,21,invite > coffee_intro > plan_details > research > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [2 days later] > sofia_after_doctor,sofia_after_doctor,0.0,-1.0,0.0,0.0,-2.0,-5.0,0.0,0.0
+sofia_fake_news,22,invite > coffee_intro > plan_details > research > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,-1.0,0.0,0.0,-2.0,-10.0,0.0,0.0
+sofia_fake_news,23,invite > coffee_intro > plan_details > research > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting > [7 days later] > sofia_after_doctor,sofia_after_doctor,0.0,-1.0,0.0,0.0,-4.0,-15.0,0.0,0.0
+sofia_fake_news,24,invite > coffee_intro > plan_details > research > end_unnoticed > [14 days later] > sofia_symptoms > end_waiting,end_waiting,0.0,-1.0,0.0,0.0,-4.0,-20.0,0.0,0.0
+sofia_fake_news,25,invite > coffee_intro > plan_details > research > end_unnoticed,end_unnoticed,0.0,-1.0,0.0,0.0,-4.0,0.0,0.0,0.0
+sofia_fake_news,26,invite > coffee_intro > plan_details > research > end_good,end_good,0.0,-1.0,0.0,0.0,6.0,10.0,0.0,0.0
+daniel_research,1,call_out > alex_answer > end_bad,end_bad,0.0,-1.0,0.0,0.0,0.0,0.0,-5.0,0.0
+daniel_research,2,call_out > alex_answer > pharmacist_answer > end_good,end_good,0.0,-2.0,0.0,0.0,0.0,0.0,5.0,5.0
+daniel_research,3,call_out > sofia_study > study_check > end_good,end_good,0.0,-2.0,0.0,0.0,3.0,0.0,5.0,5.0
+daniel_research,4,call_out > sofia_study > end_bad,end_bad,0.0,-1.0,0.0,0.0,0.0,0.0,-3.0,0.0
+daniel_research,5,call_out > search_minigame > [mini-game success] > search_found > end_good,end_good,0.0,-1.0,0.0,0.0,0.0,0.0,5.0,5.0
+daniel_research,6,call_out > search_minigame > [mini-game fail] > search_failed > pharmacist_answer > end_good,end_good,0.0,-2.0,0.0,0.0,0.0,0.0,5.0,5.0
+daniel_research,7,call_out > pharmacist_answer > end_good,end_good,0.0,-1.0,0.0,0.0,0.0,0.0,5.0,5.0

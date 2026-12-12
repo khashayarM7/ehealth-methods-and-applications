@@ -1,0 +1,24 @@
+id,title,tags,source
+caffeine_and_sleep#1,Safe amount of caffeine for adults,caffeine,"EFSA, Scientific Opinion on the safety of caffeine (2015) - https://www.efsa.europa.eu/en/topics/topic/caffeine"
+caffeine_and_sleep#2,Too much caffeine and energy supplements,caffeine,"EFSA, Scientific Opinion on the safety of caffeine (2015) - https://www.efsa.europa.eu/en/efsajournal/pub/4102"
+caffeine_and_sleep#3,Caffeine and sleep,"caffeine, sleep",EFSA explains caffeine (2015) - https://www.efsa.europa.eu/en/topics/topic/caffeine
+caffeine_and_sleep#4,Long-lasting tiredness,"sleep, pharmacist_advice","general medical advice; NHS, Tiredness and fatigue - https://www.nhs.uk/conditions/tiredness-and-fatigue/"
+caffeine_and_sleep#5,Sleeping aids from a pharmacy,"sleep, sleep_aid, pharmacist_advice","NHS, Insomnia - https://www.nhs.uk/conditions/insomnia/"
+caffeine_and_sleep#6,Better sleep habits,"sleep, sleep_aid","NHS, Insomnia - https://www.nhs.uk/conditions/insomnia/"
+data_privacy#1,Health data is special,"health_data, app_privacy","European Commission, Data protection - https://commission.europa.eu/law/law-topic/data-protection_en"
+data_privacy#2,Checking app permissions,app_privacy,general digital-literacy guidance
+information_literacy#1,How to check a health source,source_evaluation,"general health-literacy guidance; WHO, infodemic management - https://www.who.int/health-topics/infodemic"
+information_literacy#2,Does a study answer your question?,source_evaluation,general research-literacy guidance
+information_literacy#3,"Reading the whole thing, not just the headline","source_evaluation, influencer_health",general health-literacy guidance
+medicines_online#1,Buying medicines online in the EU,"online_health_claims, medicines_online","European Commission, EU logo for online sale of medicines - https://health.ec.europa.eu/medicinal-products/eu-logo-online-sale-medicines_en"
+medicines_online#2,Falsified medicines,medicines_online,"EMA, Buying medicines online - https://www.ema.europa.eu/en/human-regulatory-overview/public-health-threats/falsified-medicines-overview/buying-medicines-online"
+medicines_online#3,Reviews and testimonials are not evidence,"online_health_claims, source_evaluation","general health-literacy guidance; WHO, infodemic management - https://www.who.int/health-topics/infodemic"
+nutrition#1,Plant-based diets can be healthy,plant_based_diet,"NHS, The vegan diet - https://www.nhs.uk/live-well/eat-well/the-vegan-diet/"
+nutrition#2,Vitamin B12 on a plant-based diet,"vitamin_b12, plant_based_diet","NHS, The vegan diet - https://www.nhs.uk/live-well/eat-well/the-vegan-diet/"
+nutrition#3,Signs of a vitamin B12 deficiency,vitamin_b12,"NHS, Vitamin B12 or folate deficiency anaemia - https://www.nhs.uk/conditions/vitamin-b12-or-folate-deficiency-anaemia/"
+nutrition#4,Diet advice from influencers,"influencer_health, source_evaluation","general health-literacy guidance; NHS, Eat well - https://www.nhs.uk/live-well/eat-well/"
+painkillers#1,Ibuprofen and blood pressure medication,nsaids_blood_pressure,"NHS, Ibuprofen for adults - https://www.nhs.uk/medicines/ibuprofen-for-adults/"
+painkillers#2,Paracetamol as an alternative,nsaids_blood_pressure,"NHS, Paracetamol for adults - https://www.nhs.uk/medicines/paracetamol-for-adults/"
+painkillers#3,Read the medicine leaflet,"nsaids_blood_pressure, pharmacist_advice",EU rules on medicines (Directive 2001/83/EC): every medicine comes with a package leaflet
+pharmacy_and_care#1,What a pharmacist can help with,pharmacist_advice,Federazione Ordini Farmacisti Italiani (FOFI) - https://www.fofi.it
+pharmacy_and_care#2,When to see a doctor,"pharmacist_advice, sleep","general medical advice; NHS, Heart palpitations - https://www.nhs.uk/conditions/heart-palpitations/"

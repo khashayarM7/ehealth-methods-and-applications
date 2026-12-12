@@ -1,0 +1,424 @@
+{
+  "_comment": "Look of each story node. Never changes the story: stories.json stays the single source of text. bg = file in Resources/Backgrounds (a file named after the node id wins). ambience = clip in Resources/Audio. overlay: car | call | app | monitor. source (investigate nodes): phone | label. See ASSET_CREDITS.md for every file. interactions: playable moments by node id (type hotspots | pills | permissions | steady | dial; when before | after the node's lines); every one can be skipped. Hotspot 'anchor' names come from Resources/anchors.json (written by the background renderer). dial118 runs after any choice that mentions 118 (except those listed in 'unless').",
+  "title": {
+    "bg": "bg_title",
+    "music": "music_piano_night",
+    "rain": true
+  },
+  "menu": {
+    "bg": "bg_forecourt",
+    "ambience": "amb_rain_soft",
+    "rain": true
+  },
+  "phases": {
+    "Highway": {
+      "bg": "bg_car_night",
+      "ambience": "amb_car_wipers",
+      "rain": true
+    },
+    "Gas station": {
+      "bg": "bg_forecourt",
+      "ambience": "amb_rain_roof",
+      "rain": true,
+      "flicker": "sign"
+    },
+    "Crisis": {
+      "bg": "bg_crisis",
+      "ambience": "amb_heartbeat",
+      "rain": true,
+      "crisis": true
+    },
+    "Ending": {
+      "bg": "bg_ambulance_night",
+      "ambience": "amb_siren",
+      "rain": true,
+      "siren": true
+    }
+  },
+  "nodes": {
+    "v1_highway": {
+      "bg": "bg_car_night",
+      "overlay": "car",
+      "ambience": "amb_car_wipers"
+    },
+    "v1_ramp": {
+      "bg": "bg_exit_ramp",
+      "ambience": "amb_car_engine"
+    },
+    "v1_station": {
+      "bg": "bg_shop_coffee",
+      "ambience": "amb_fluorescent",
+      "rain": false,
+      "flicker": "tube"
+    },
+    "v1_loose": {
+      "bg": "bg_shop_aisle",
+      "ambience": "amb_fluorescent",
+      "rain": false,
+      "flicker": "tube"
+    },
+    "v1_forum": {
+      "bg": "bg_shop_aisle",
+      "ambience": "amb_fluorescent",
+      "rain": false,
+      "flicker": "tube",
+      "source": "phone",
+      "sourceTitle": "natural-health-truth.forum",
+      "sourceHeader": "Natural BP reset"
+    },
+    "v1_forum_reply": {
+      "bg": "bg_shop_aisle",
+      "ambience": "amb_fluorescent",
+      "rain": false,
+      "flicker": "tube"
+    },
+    "v1_sofia": {
+      "bg": "bg_pumps"
+    },
+    "v1_label": {
+      "bg": "bg_pumps",
+      "source": "label",
+      "sourceTitle": "NeuroCalm",
+      "sourceHeader": "Herbal gummies, 30 pcs"
+    },
+    "v1_label_reply": {
+      "bg": "bg_pumps"
+    },
+    "v1_app": {
+      "bg": "bg_forecourt",
+      "overlay": "app",
+      "overlayTitle": "HealthPal"
+    },
+    "v1_fee": {
+      "bg": "bg_forecourt",
+      "overlay": "app",
+      "overlayTitle": "HealthPal"
+    },
+    "v1_line": {
+      "bg": "bg_forecourt_far",
+      "overlay": "call",
+      "overlayTitle": "Medical guard line 116117"
+    },
+    "v1_daniel": {
+      "bg": "bg_pump_close"
+    },
+    "v1_bp": {
+      "bg": "bg_pump_close",
+      "overlay": "monitor",
+      "overlayTitle": "190/110"
+    },
+    "v1_rosa": {
+      "bg": "bg_shop_counter",
+      "ambience": "amb_rain_soft",
+      "rain": false,
+      "flicker": "tube"
+    },
+    "v1_conflict": {
+      "bg": "bg_forecourt_wet"
+    },
+    "v1_timed": {
+      "bg": "bg_crisis",
+      "ambience": "amb_heartbeat",
+      "crisis": true
+    },
+    "v1_para": {
+      "bg": "bg_ambulance_night",
+      "ambience": "amb_siren",
+      "siren": true
+    }
+  },
+  "outcomes": {
+    "good": {
+      "bg": "bg_ambulance_inside",
+      "music": "music_piano_night"
+    },
+    "mid": {
+      "bg": "bg_hospital_corridor",
+      "music": "music_piano_night"
+    },
+    "bad": {
+      "bg": "bg_icu",
+      "music": "music_piano_night",
+      "siren": false
+    }
+  },
+  "speakers": {
+    "OPERATOR": {
+      "icon": "headset",
+      "call": true
+    },
+    "ASSISTANT": {
+      "icon": "audio-waveform"
+    }
+  },
+  "emotions": {
+    "happy": [
+      "approving",
+      "confident",
+      "pleased",
+      "friendly",
+      "cheerful",
+      "delighted",
+      "excited",
+      "thrilled",
+      "amused",
+      "warm",
+      "kind",
+      "relieved",
+      "gentle"
+    ],
+    "worried": [
+      "concerned",
+      "worried",
+      "uneasy",
+      "alarmed",
+      "flustered",
+      "hesitant",
+      "panicked",
+      "urgent",
+      "tense",
+      "strained",
+      "awkward"
+    ],
+    "angry": [
+      "annoyed",
+      "cold",
+      "defensive",
+      "impatient",
+      "pushy",
+      "sulky",
+      "firm"
+    ],
+    "surprised": [
+      "surprised"
+    ],
+    "sad": [
+      "hurt",
+      "regretful"
+    ],
+    "sly": [
+      "conspiratorial",
+      "knowing",
+      "shrugging"
+    ],
+    "neutral": [
+      "neutral",
+      "calm",
+      "casual",
+      "focused",
+      "steady",
+      "serious",
+      "thoughtful",
+      "expectant",
+      "curious",
+      "decisive"
+    ]
+  },
+  "interactions": {
+    "v1_station": {
+      "type": "hotspots",
+      "when": "before",
+      "title": "Look around",
+      "intro": "Fluorescent light, a humming fridge. Click what catches your eye, then press Done.",
+      "reward": {
+        "CLARITY": 5
+      },
+      "spots": [
+        {
+          "anchor": "coffee",
+          "x": 0.5,
+          "y": 0.55,
+          "label": "Coffee machine",
+          "text": "Caffeine can push blood pressure up for a while. Tonight, water is the better choice.",
+          "effects": {
+            "CLARITY": 3
+          }
+        },
+        {
+          "anchor": "energy",
+          "x": 0.85,
+          "y": 0.6,
+          "label": "Energy drinks",
+          "text": "\"Boost your energy!\" Lots of caffeine and sugar: not what a pounding head needs.",
+          "effects": {
+            "CLARITY": 3
+          }
+        },
+        {
+          "anchor": "poster",
+          "x": 0.3,
+          "y": 0.4,
+          "label": "Poster",
+          "text": "Emergencies: 118. Medical guard for urgent but not life-threatening problems, nights and weekends: 116117.",
+          "effects": {
+            "CLARITY": 4
+          }
+        },
+        {
+          "anchor": "fridges",
+          "x": 0.8,
+          "y": 0.45,
+          "label": "Drinks fridge",
+          "text": "Cold water helps you feel a little better. It does not bring blood pressure down.",
+          "effects": {
+            "CLARITY": 2
+          }
+        }
+      ]
+    },
+    "v1_rosa": {
+      "type": "hotspots",
+      "when": "before",
+      "title": "At the counter",
+      "intro": "Signora Rosa's counter. Look around while she gets the cloth, then press Done.",
+      "reward": {
+        "CLARITY": 5
+      },
+      "spots": [
+        {
+          "anchor": "counter",
+          "x": 0.4,
+          "y": 0.6,
+          "label": "Chamomile",
+          "text": "Kind and comforting. Comfort is not treatment: it will not lower blood pressure.",
+          "effects": {
+            "CLARITY": 3
+          }
+        },
+        {
+          "anchor": "firstaid",
+          "x": 0.3,
+          "y": 0.5,
+          "label": "First-aid kit",
+          "text": "Plasters, gauze and a 118 leaflet. Nothing in here treats high blood pressure.",
+          "effects": {
+            "CLARITY": 3
+          }
+        },
+        {
+          "anchor": "snacks",
+          "x": 0.1,
+          "y": 0.6,
+          "label": "Salty snacks",
+          "text": "Lots of salt. Over the years, a salty diet raises blood pressure.",
+          "effects": {
+            "CLARITY": 2
+          }
+        },
+        {
+          "anchor": "poster",
+          "x": 0.6,
+          "y": 0.45,
+          "label": "Poster",
+          "text": "118 for emergencies. Blurred vision with very high blood pressure is one.",
+          "effects": {
+            "CLARITY": 3
+          }
+        }
+      ]
+    },
+    "v1_loose": {
+      "type": "pills",
+      "when": "after",
+      "title": "Look closer",
+      "intro": "Alex holds out three white pills. What should a safe medicine show? Tap each item (or keys 1-5).",
+      "reward": {
+        "EVID": 1
+      },
+      "items": [
+        {
+          "label": "Name of the medicine"
+        },
+        {
+          "label": "Strength / dose"
+        },
+        {
+          "label": "Expiry date"
+        },
+        {
+          "label": "Box and leaflet"
+        },
+        {
+          "label": "From a pharmacy or a prescription"
+        }
+      ],
+      "outro": "Nothing: no name, no dose, no date, no leaflet. Unknown pills can be fake, too strong or simply the wrong medicine."
+    },
+    "v1_app": {
+      "type": "permissions",
+      "when": "after",
+      "title": "App permissions",
+      "intro": "HealthPal switched everything on. A video visit needs only a few of these. Switch off the rest, then press Continue.",
+      "reward": {
+        "PRIV": 1
+      },
+      "items": [
+        {
+          "label": "Camera",
+          "needed": true
+        },
+        {
+          "label": "Microphone",
+          "needed": true
+        },
+        {
+          "label": "ID card photo",
+          "needed": false
+        },
+        {
+          "label": "Contacts",
+          "needed": false
+        },
+        {
+          "label": "Location, always",
+          "needed": false
+        },
+        {
+          "label": "Full health record",
+          "needed": false
+        }
+      ]
+    },
+    "v1_bp": {
+      "type": "steady",
+      "when": "before",
+      "title": "Hold still",
+      "intro": "Daniel wraps the cuff round your arm. Sit, arm on the car, don't talk: keep the pointer in the circle (or hold Space).",
+      "reward": {
+        "CLARITY": 5
+      },
+      "outro": "Beep. Daniel reads the screen twice."
+    }
+  },
+  "dial118": {
+    "type": "dial",
+    "title": "Call 118",
+    "intro": "Dial 1 1 8 on the keypad (mouse or number keys).",
+    "reward": {
+      "CLARITY": 10
+    },
+    "unless": [
+      "for me"
+    ],
+    "questions": [
+      {
+        "q": "118, what is your emergency, and where are you?",
+        "options": [
+          "At the Da Rosa gas station, exit 24 on the A1. My blood pressure is very high.",
+          "Uh... at a gas station, somewhere on the motorway.",
+          "Can you just send someone, please?"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "What are the symptoms? Have you taken anything?",
+        "options": [
+          "Pounding headache and blurred vision. I stopped my blood-pressure pills a month ago.",
+          "I just feel weird.",
+          "Nothing serious, I think."
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}
