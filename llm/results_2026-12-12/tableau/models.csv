@@ -1,0 +1,5 @@
+model_id,model,hf_id,vendor,params_b,context_tokens,licence,inputs,attention,tokens_per_s,ttft_2k_s,load_s,peak_vram_gb,gpu_s_per_100_lines_full,quality_mean_10_aspects,weighted_score
+smollm2-1.7b,SmolLM2-1.7B,HuggingFaceTB/SmolLM2-1.7B-Instruct,Hugging Face,1.7,8192,Apache-2.0,text,sdpa,31.1,0.37,87.7,14.77,37.0,55.8,63.6
+gemma4-e2b,Gemma 4 E2B,google/gemma-4-E2B-it,Google,5.1,131072,Apache-2.0,"text, image, audio",eager,10.6,0.285,50.5,14.93,36.6,80.9,81.2
+qwen2.5-3b,Qwen2.5-3B,Qwen/Qwen2.5-3B-Instruct,Alibaba (Qwen),3.1,32768,Qwen Research,text,sdpa,19.2,0.645,172.0,11.89,40.8,78.5,75.2
+phi4-mini,Phi-4-mini,microsoft/Phi-4-mini-instruct,Microsoft,3.8,131072,MIT,text,eager,16.9,1.296,221.0,14.96,83.9,80.3,76.0

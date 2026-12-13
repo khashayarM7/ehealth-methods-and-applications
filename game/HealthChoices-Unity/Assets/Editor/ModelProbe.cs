@@ -21,7 +21,7 @@ namespace HealthChoices.EditorTools
                 var mats = string.Join(",", rs.SelectMany(r => r.sharedMaterials).Where(m => m).Select(m => m.name + (m.mainTexture ? "*" : "")).Distinct());
                 sb.AppendLine($"{path.Substring(25)}  size={b.size.x:0.00}x{b.size.y:0.00}x{b.size.z:0.00} center={b.center.x:0.00},{b.center.y:0.00},{b.center.z:0.00} mats={mats}");
             }
-            File.WriteAllText(Path.Combine(Application.dataPath, "../Temp/models.txt"), sb.ToString());
+            File.WriteAllText(Path.Combine(Path.GetTempPath(), "models.txt"), sb.ToString());
         }
     }
 }

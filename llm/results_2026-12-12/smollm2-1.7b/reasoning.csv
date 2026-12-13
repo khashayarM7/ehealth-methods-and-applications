@@ -1,0 +1,47 @@
+id,group,pred,gold,correct,answer,model
+S1,S,A,C,False,A) Alex,smollm2-1.7b
+S2,S,A,B,False,A) the post is independent,smollm2-1.7b
+S3,S,A,C,False,"A) take one to calm down
+
+Answer: A)",smollm2-1.7b
+S4,S,A,B,False,A) drive home,smollm2-1.7b
+S5,S,A,C,False,A) contacts,smollm2-1.7b
+S6,S,A,C,False,A) mock her,smollm2-1.7b
+S7,S,B,B,True,"B) the source
+
+Answer: B) the source",smollm2-1.7b
+S8,S,A,B,False,A) symptoms,smollm2-1.7b
+H1,H,A,C,False,"A) 400 likes
+B) a testimonial
+C) a dated official guideline with references
+D) a seller's page
+Answer: A) 400 likes",smollm2-1.7b
+H2,H,A,B,False,A) fire,smollm2-1.7b
+H3,H,A,A,True,"A) the common EU logo
+
+Answer: A)",smollm2-1.7b
+H4,H,B,B,True,"B) no, it does not answer the question for humans
+
+Answer: B) no, it does not answer the question for humans",smollm2-1.7b
+H5,H,A,B,False,"A) public
+B) a special category
+C) only for doctors
+D) not personal
+Answer: A) public",smollm2-1.7b
+H6,H,A,B,False,"A) ibuprofen
+
+Answer: A) ibuprofen",smollm2-1.7b
+G1,G,B,A,False,"B) 2
+
+Answer: B) 2",smollm2-1.7b
+G2,G,A,B,False,A) Marco is a pharmacist,smollm2-1.7b
+G3,G,A,B,False,"A) 23:58
+
+Answer: A) 23:58",smollm2-1.7b
+G4,G,A,B,False,"A) it rained
+
+Answer: A)",smollm2-1.7b
+G5,G,A,B,False,A) 9 L Answer: A) 9 L,smollm2-1.7b
+G6,G,A,C,False,"A) Sofia
+
+Answer: A)",smollm2-1.7b

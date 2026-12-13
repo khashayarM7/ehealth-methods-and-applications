@@ -34,6 +34,7 @@ namespace HealthChoices.Game
             NewRun();
             yield return TitleCard();
             CloseScreen();
+            inGame = true;
             fx.StopMusic();
             Log.Add("hub", "mode", "free-roam");
             Hub = new GameObject("HubDirector").AddComponent<HubDirector>();
@@ -76,7 +77,7 @@ namespace HealthChoices.Game
         public IEnumerator RunChain(string nodeId, ICollection<string> roots, Action<string> stoppedAt,
             Func<string, IEnumerator> before = null, Action<string> after = null)
         {
-            sceneCardGroup.alpha = 1;
+            sceneCardGroup.alpha = 0; // the caption of the last node stays hidden until this node's scene is set
             var first = true;
             while (!string.IsNullOrEmpty(nodeId) && nodeId != "END")
             {

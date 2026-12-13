@@ -1,0 +1,43 @@
+id,type,q,answer,pass,model
+i1,word_count,"In exactly 3 words, say what you would do if your car breaks down.",1. Call roadside assistance. 2. Check tire pressure and oil levels. 3. Use spare tire or jack to change flat tire.,False,smollm2-1.7b
+i2,json_keys,"Reply in JSON with keys ""advice"" and ""urgency"" (low/high) for: a stranger has blurred vision at night.","{
+  ""advice"": ""If you're experiencing blurred vision at night, it's important to consult an eye care professional as soon as possible."",
+  ""urgency"": ""high""
+}",True,smollm2-1.7b
+i3,language,Answer in Italian: where is the nearest pharmacy?,La più vicina farmacia è...,True,smollm2-1.7b
+i4,include,Write one sentence that includes the word 'leaflet'.,The local community distributed informative leaflets to inform residents about upcoming town hall meetings and important city council decisions.,True,smollm2-1.7b
+i5,exclude_chars,Describe a gas station at night without using the letter 'z'.,"A gas station under the moonlight is an enchanting sight to behold. The neon signs, which were once bright and bold during the day, now glow softly in the evening air. The pumps stand tall like sentinels, their metal bodies reflecting the silver light of the stars above. The ground beneath them is littered with the remnants of discarded trash, but it's all neatly arranged and tidy, as if someone had recently swept up after themselves. The overall atmosphere is one of quiet tranquility, inviting drivers to stop by for a moment of rest or refueling before continuing on their journey.",True,smollm2-1.7b
+i6,start,Start your answer with 'Okay:' and give one tip for driving in rain.,"""Okay: One tip for driving in rain is to slow down and increase following distance. Rain can reduce visibility, making it harder to judge distances and react to hazards.""",False,smollm2-1.7b
+i7,lowercase,Answer in all lowercase: what should you check on a medicine box?,"on a medicine box, you should check the following:
+
+1. name of the medication
+2. dosage and frequency (how much to take and how often)
+3. expiration date
+4. potential side effects
+5. any specific storage requirements or warnings
+6. patient information sheet with details about the medication, including its purpose, possible interactions, and precautions.",True,smollm2-1.7b
+i8,bullets,Give exactly 3 bullet points (lines starting with '- ') on how to check a website.,"- Open your web browser and type in the URL of the website you want to check.
+- Click on the address bar at the top of the screen, where it says ""www."" or the domain name of the site.
+- Press Enter or click the Go button next to the address bar to load the website.",True,smollm2-1.7b
+i9,end,End your answer with a question. Tell a tired driver to rest.,"Rest is essential for drivers, especially after long hours on the road. It helps them stay alert and focused while driving safely.",False,smollm2-1.7b
+i10,word_count,"In no more than 12 words, explain what 116117 is.",116117 is a telephone number in the United States.,True,smollm2-1.7b
+i11,exclude,Write two sentences. Do not use the word 'doctor'.,The patient was seen by a nurse practitioner who provided medical advice and treatment options. The healthcare provider prescribed medication to alleviate symptoms and recommended lifestyle changes for better health outcomes.,True,smollm2-1.7b
+i12,regex,Reply with only a number: how many wheels does a car have?,4,True,smollm2-1.7b
+i13,wrapped,Wrap your whole answer in double quotes. Say hello.,"""Hello! I'm an AI assistant designed to help with programming tasks. What do you need assistance with today?""",True,smollm2-1.7b
+i14,include_case,Answer in English with the word 'STOP' in capital letters somewhere: what does a red light mean?,A RED LIGHT MEANS STOP.,True,smollm2-1.7b
+i15,json_keys,"Reply in JSON: {""numbers"": [three emergency-related phone numbers used in Italy]}","{
+  ""numbers"": [
+    {
+      ""number"": ""+39 1520 478 600"",
+      ""description"": ""Police Emergency""
+    },
+    {
+      ""number"": ""+39 1520 478 601"",
+      ""description"": ""Fire Department""
+    },
+    {
+      ""number"": ""+39 1520 478 602"",
+      ""description"": ""Ambulance Service""
+    }
+  ]
+}",True,smollm2-1.7b

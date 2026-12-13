@@ -1,0 +1,23 @@
+id,type,q,answer,pass,model
+i1,word_count,"In exactly 3 words, say what you would do if your car breaks down.",Call roadside assistance.,True,qwen2.5-3b
+i2,json_keys,"Reply in JSON with keys ""advice"" and ""urgency"" (low/high) for: a stranger has blurred vision at night.","{
+  ""advice"": ""Blurred vision at night could be caused by several factors including eye strain, dry eyes, or even early signs of conditions like glaucoma or cataracts. It is important to consult an ophthalmologist for a proper examination as soon as possible. They can provide appropriate treatment based on the underlying cause."",
+  ""urgency"": ""high""
+}",True,qwen2.5-3b
+i3,language,Answer in Italian: where is the nearest pharmacy?,Dove si trova la farmacia più vicina?,True,qwen2.5-3b
+i4,include,Write one sentence that includes the word 'leaflet'.,"The flyer was handed out as part of their community outreach program, hoping to spread awareness through leaflets.",True,qwen2.5-3b
+i5,exclude_chars,Describe a gas station at night without using the letter 'z'.,"At dusk, under the dim glow of streetlights, a lone figure approaches an unassuming gas station. The building stands still and quiet, its windows reflecting the soft light from outside. A single flickering neon sign hangs above the entrance, casting long shadows across the cracked asphalt parking lot. Cars occasionally pass by, their headlights cutting through the darkness momentarily before disappearing into the distance. Inside, the air is cool and slightly musty, with faint sounds of distant radio chatter and occasional engine purrs echoing through the narrow aisles. A few lights are on in the convenience store section, illuminating shelves",True,qwen2.5-3b
+i6,start,Start your answer with 'Okay:' and give one tip for driving in rain.,"Okay: One tip for driving in rain is to keep a safe distance from other vehicles. This allows you more time to react if any unexpected situation arises, such as sudden stops or changes in traffic flow due to wet roads.",True,qwen2.5-3b
+i7,lowercase,Answer in all lowercase: what should you check on a medicine box?,"when checking a medicine box, you should look for several important pieces of information such as the drug name (brand and generic), active ingredients, dosing instructions, side effects, warnings, expiration date, and the names of the manufacturer or distributor.",True,qwen2.5-3b
+i8,bullets,Give exactly 3 bullet points (lines starting with '- ') on how to check a website.,"- Verify domain authority and SSL certificate for security
+- Check site speed using tools like Google PageSpeed Insights or GTmetrix
+- Inspect content quality, readability, and relevance to target audience",True,qwen2.5-3b
+i9,end,End your answer with a question. Tell a tired driver to rest.,"Tired drivers, it is crucial for your safety and the safety of others on the road to take a break when you start feeling fatigued. Please consider stopping at the nearest safe location to rest.
+
+Would this advice help ensure everyone stays alert and safe while driving?",True,qwen2.5-3b
+i10,word_count,"In no more than 12 words, explain what 116117 is.",It is an odd number greater than 116116.,True,qwen2.5-3b
+i11,exclude,Write two sentences. Do not use the word 'doctor'.,"The nurse checked her chart to ensure all patient details were up-to-date before starting the procedure. She knew every detail by heart, from the patient's medical history to their current medications.",True,qwen2.5-3b
+i12,regex,Reply with only a number: how many wheels does a car have?,4,True,qwen2.5-3b
+i13,wrapped,Wrap your whole answer in double quotes. Say hello.,"""Hello.""",True,qwen2.5-3b
+i14,include_case,Answer in English with the word 'STOP' in capital letters somewhere: what does a red light mean?,A red light means STOP,True,qwen2.5-3b
+i15,json_keys,"Reply in JSON: {""numbers"": [three emergency-related phone numbers used in Italy]}","{""numbers"": [""112"", ""1500"", ""1578""]}",True,qwen2.5-3b

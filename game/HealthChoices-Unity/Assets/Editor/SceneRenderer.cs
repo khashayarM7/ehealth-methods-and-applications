@@ -331,6 +331,53 @@ namespace HealthChoices.EditorTools
             return go;
         }
 
+        /// <summary>Highest point of a model near (x, z), in the holder's local space (from the mesh vertices), so
+        /// things put on a roof sit on it instead of floating at a guessed height. Falls back to the model's top.</summary>
+        static float SurfaceY(Transform holder, float x, float z, float r = 0.5f)
+        {
+            float best = float.MinValue, top = float.MinValue;
+            foreach (var mf in holder.GetComponentsInChildren<MeshFilter>())
+            {
+                var m = mf.sharedMesh; if (!m) continue;
+                foreach (var v in m.vertices)
+                {
+                    var p = holder.InverseTransformPoint(mf.transform.TransformPoint(v));
+                    top = Mathf.Max(top, p.y);
+                    if (Mathf.Abs(p.x - x) < r && Mathf.Abs(p.z - z) < r) best = Mathf.Max(best, p.y);
+                }
+            }
+            return best > float.MinValue ? best : top > float.MinValue ? top : 2.5f;
+        }
+
+        /// <summary>Red and blue light bar on the ambulance cab roof, plus the two coloured point lights the siren
+        /// coroutine flashes. The model already has a small light block on the cab roof: the glowing bar is built
+        /// around it (same front-back position, top 3 cm above it), so it sits on the roof and covers the model's own
+        /// light instead of floating on top of it. Named so HubDirector.Sirens finds them.</summary>
+        static void SirenBar(Transform amb, bool parentLights)
+        {
+            var roof = Mathf.Max(SurfaceY(amb, -0.45f, 1.2f), SurfaceY(amb, 0.45f, 1.2f));
+            // front-back extent of the model's light block: the vertices within 8 cm of the top there
+            float z0 = float.MaxValue, z1 = float.MinValue;
+            foreach (var mf in amb.GetComponentsInChildren<MeshFilter>())
+            {
+                var m = mf.sharedMesh; if (!m) continue;
+                foreach (var v in m.vertices)
+                {
+                    var p = amb.InverseTransformPoint(mf.transform.TransformPoint(v));
+                    if (Mathf.Abs(p.x) < 1f && Mathf.Abs(p.z - 1.2f) < 0.5f && p.y > roof - 0.08f) { z0 = Mathf.Min(z0, p.z); z1 = Mathf.Max(z1, p.z); }
+                }
+            }
+            var zc = z0 <= z1 ? (z0 + z1) / 2 : 1.2f;
+            var depth = z0 <= z1 ? Mathf.Clamp(z1 - z0 + 0.04f, 0.22f, 0.4f) : 0.3f;
+            var y = roof + 0.03f - 0.09f;
+            Box(new Vector3(-0.45f, y, zc), new Vector3(0.6f, 0.18f, depth), Glow(Hex("#FF2E2E"), 6f), 0, amb).name = "SirenRed";
+            Box(new Vector3(0.45f, y, zc), new Vector3(0.6f, 0.18f, depth), Glow(Hex("#2E6BFF"), 6f), 0, amb).name = "SirenBlue";
+            Debug.Log($"[LastStop] Siren bar on the ambulance roof at y = {y:0.00} m, z = {zc:0.00} (was 2.68, 1.20)");
+            var lr = Point(amb.TransformPoint(new Vector3(-1.4f, roof + 0.25f, 1.4f)), Hex("#FF2E2E"), 4f, 16);
+            var lb = Point(amb.TransformPoint(new Vector3(1.4f, roof + 0.25f, 1.4f)), Hex("#3A6BFF"), 4f, 16);
+            if (parentLights) { lr.name = "SirenLightRed"; lr.transform.SetParent(amb, true); lb.name = "SirenLightBlue"; lb.transform.SetParent(amb, true); }
+        }
+
         static GameObject Cyl(Vector3 center, float radius, float height, Material m, Transform parent = null, Vector3? euler = null)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -571,7 +618,7 @@ namespace HealthChoices.EditorTools
             Anchor("pylon", t.TransformPoint(new Vector3(0, 8.6f, 0)));
         }
 
-        class Opt { public bool cars, playerAtPump, ambulance; }
+        class Opt { public bool cars, playerAtPump, ambulance, bigShop; }
 
         static void Station(Opt o)
         {
@@ -601,12 +648,14 @@ namespace HealthChoices.EditorTools
             Anchor("pump", new Vector3(-4, 1.4f, 1.9f));
             // Shop
             var shopZ = -15f;
-            Box(new Vector3(0, 2.2f, shopZ), new Vector3(20, 4.4f, 8), Mat(Wall, 0.2f));
-            Box(new Vector3(0, 4.55f, shopZ), new Vector3(20.3f, 0.3f, 8.3f), Mat(Dark, 0.3f));
-            Box(new Vector3(0, 3.9f, shopZ + 4.05f), new Vector3(20.2f, 0.9f, 0.2f), Mat(Brand, 0.35f, Brand, 0.35f));
-            Text("MARKET  -  BAR  -  24h", new Vector3(0, 3.9f, shopZ + 4.17f), 0, 0.55f, Color.white);
+            // the shop is a small supermarket now: the building runs from x -19 to 10 (the interior is 26 m wide)
+            var bx = o.bigShop ? -4.5f : 0f; var bw = o.bigShop ? 29f : 20f;
+            Box(new Vector3(bx, 2.2f, shopZ), new Vector3(bw, 4.4f, 8), Mat(Wall, 0.2f));
+            Box(new Vector3(bx, 4.55f, shopZ), new Vector3(bw + 0.3f, 0.3f, 8.3f), Mat(Dark, 0.3f));
+            Box(new Vector3(bx, 3.9f, shopZ + 4.05f), new Vector3(bw + 0.2f, 0.9f, 0.2f), Mat(Brand, 0.35f, Brand, 0.35f));
+            Text(o.bigShop ? "SUPERMARKET  -  BAR  -  24h" : "MARKET  -  BAR  -  24h", new Vector3(o.bigShop ? -2f : 0f, 3.9f, shopZ + 4.17f), 0, 0.55f, Color.white);
             var win = Glow(Warm, 1.25f);
-            foreach (var wx in new[] { -6.5f, -2.2f, 5.5f })
+            foreach (var wx in o.bigShop ? new[] { -16.0f, -11.5f, -6.5f, -2.2f, 5.5f } : new[] { -6.5f, -2.2f, 5.5f })
             {
                 Box(new Vector3(wx, 1.65f, shopZ + 4.0f), new Vector3(3.6f, 2.3f, 0.1f), win);
                 for (int k = -1; k <= 1; k++) Box(new Vector3(wx + k * 1.2f, 1.65f, shopZ + 4.07f), new Vector3(0.06f, 2.3f, 0.04f), Mat(Dark));
@@ -653,10 +702,7 @@ namespace HealthChoices.EditorTools
             {
                 var amb = Model("CarKit/ambulance", new Vector3(-9.5f, 0, 6.5f), 150, 1.45f, 0.5f);
                 CarLights(amb, true, false, 4.6f);
-                Box(new Vector3(-0.45f, 2.68f, 1.2f), new Vector3(0.6f, 0.18f, 0.3f), Glow(Hex("#FF2E2E"), 6f), 0, amb);
-                Box(new Vector3(0.45f, 2.68f, 1.2f), new Vector3(0.6f, 0.18f, 0.3f), Glow(Hex("#2E6BFF"), 6f), 0, amb);
-                Point(amb.TransformPoint(new Vector3(-1.4f, 2.9f, 1.4f)), Hex("#FF2E2E"), 4f, 16);
-                Point(amb.TransformPoint(new Vector3(1.4f, 2.9f, 1.4f)), Hex("#3A6BFF"), 4f, 16);
+                SirenBar(amb, false);
                 Anchor("ambulance", amb.position + Vector3.up * 1.4f);
             }
         }
@@ -745,18 +791,21 @@ namespace HealthChoices.EditorTools
         }
 
         // Camera looks towards -z, so +x is on the LEFT of the picture.
-        static void Shop()
+        /// <summary>The shop interior. left = x of the left-hand wall: -7 for the small shop in the backgrounds, further
+        /// out for the walkable supermarket (the extra wing is built by SupermarketWing).</summary>
+        static void Shop(float left = -7f)
         {
-            var floor = Mat(Color.white, 0.6f, null, 1, Checker(Hex("#E4DED0"), Hex("#C9C3B4")), new Vector2(7, 5));
-            Room(new Vector3(-7, 0, -5), new Vector3(7, 3.2f, 5.5f), floor, Mat(Hex("#F4E3C3"), 0.2f), Mat(Hex("#C9C7BF"), 0.1f));
+            var w = 7f - left; var cx = (7f + left) / 2f;
+            var floor = Mat(Color.white, 0.6f, null, 1, Checker(Hex("#E4DED0"), Hex("#C9C3B4")), new Vector2(w / 2f, 5));
+            Room(new Vector3(left, 0, -5), new Vector3(7, 3.2f, 5.5f), floor, Mat(Hex("#F4E3C3"), 0.2f), Mat(Hex("#C9C7BF"), 0.1f));
             foreach (var z in new[] { -4.96f })
             {
-                Box(new Vector3(0, 0.45f, z), new Vector3(14, 0.9f, 0.04f), Mat(Hex("#B8322F"), 0.3f));
-                Box(new Vector3(0, 0.92f, z + 0.01f), new Vector3(14, 0.05f, 0.04f), Mat(Hex("#F2C230"), 0.3f));
+                Box(new Vector3(cx, 0.45f, z), new Vector3(w, 0.9f, 0.04f), Mat(Hex("#B8322F"), 0.3f));
+                Box(new Vector3(cx, 0.92f, z + 0.01f), new Vector3(w, 0.05f, 0.04f), Mat(Hex("#F2C230"), 0.3f));
             }
-            foreach (var x in new[] { -6.96f, 6.96f }) Box(new Vector3(x, 0.45f, 0), new Vector3(0.04f, 0.9f, 10.5f), Mat(Hex("#B8322F"), 0.3f));
-            // ceiling tubes (cool, a bit green, like a real night shop)
-            for (int x = -6; x <= 6; x += 3)
+            foreach (var x in new[] { left + 0.04f, 6.96f }) Box(new Vector3(x, 0.45f, 0), new Vector3(0.04f, 0.9f, 10.5f), Mat(Hex("#B8322F"), 0.3f));
+            // ceiling tubes (cool, a bit green, like a real night shop), on a 3 m grid over the whole floor
+            for (int x = Mathf.RoundToInt(left) + 1; x <= 6; x += 3)
                 for (float z = -3.5f; z <= 3.5f; z += 3.5f)
                 {
                     Box(new Vector3(x, 3.17f, z), new Vector3(1.3f, 0.05f, 0.22f), Glow(Hex("#F6FFF4"), 3.4f));

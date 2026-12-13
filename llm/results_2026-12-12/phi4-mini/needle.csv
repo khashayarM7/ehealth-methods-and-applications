@@ -1,0 +1,16 @@
+tokens,depth,found,status,prompt_tokens,answer,model
+1000,0.1,True,ok,1016,4719,phi4-mini
+1000,0.5,True,ok,1016,4719,phi4-mini
+1000,0.9,True,ok,1016,4719,phi4-mini
+2000,0.1,True,ok,1991,4719,phi4-mini
+2000,0.5,True,ok,1991,4719,phi4-mini
+2000,0.9,True,ok,1991,4719,phi4-mini
+4000,0.1,True,ok,3921,4719,phi4-mini
+4000,0.5,True,ok,3921,4719,phi4-mini
+4000,0.9,True,ok,3921,4719,phi4-mini
+8000,0.1,,error: OutOfMemoryError,,,phi4-mini
+8000,0.5,,error: OutOfMemoryError,,,phi4-mini
+8000,0.9,,error: OutOfMemoryError,,,phi4-mini
+16000,0.1,,error: OutOfMemoryError,,,phi4-mini
+16000,0.5,,error: OutOfMemoryError,,,phi4-mini
+16000,0.9,,error: OutOfMemoryError,,,phi4-mini

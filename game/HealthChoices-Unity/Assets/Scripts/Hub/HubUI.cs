@@ -27,9 +27,15 @@ namespace HealthChoices.Hub
         Camera cam;
         public Action PhoneClicked, PromptClicked;
 
+        /// <summary>The live hub HUD (for the top bar's quest button).</summary>
+        public static HubUI Current;
+        public static bool Live => Current != null && Current.Root != null && Current.Root.gameObject.activeInHierarchy;
+
         public void Build(Camera c)
         {
             cam = c;
+            Current = this;
+            QuestRows = -1;
             canvas = UIFactory.CreateCanvas("HubCanvas", 1);
             canvas.transform.SetParent(transform, false);
             Root = (RectTransform)canvas.transform;
@@ -39,7 +45,7 @@ namespace HealthChoices.Hub
 
             // Clock + symptom (top centre)
             hud = UIFactory.RoundPanel("Clock", Root, new Color(0.02f, 0.03f, 0.06f, 0.74f)).rectTransform;
-            hud.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-260, -128), new Vector2(260, -24));
+            hud.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-260, -136), new Vector2(260, -32));
             clockText = UIFactory.Label("Time", hud, "23:48", 52, P.Text, TextAnchor.UpperLeft);
             clockText.font = UIFactory.TitleFont; clockText.rectTransform.Place(new Vector2(0, 0), new Vector2(0, 1), new Vector2(24, 8), new Vector2(170, -6));
             stageDot = UIFactory.Panel("Dot", hud, P.Accent); stageDot.sprite = UIFactory.Radial(true, 0, 0.6f);
@@ -49,18 +55,18 @@ namespace HealthChoices.Hub
             etaText = UIFactory.Label("Eta", hud, "", 20, P.Good, TextAnchor.LowerLeft, FontStyle.Bold);
             etaText.rectTransform.Place(new Vector2(0, 0), new Vector2(1, 1), new Vector2(204, 12), new Vector2(-16, -60));
             objectiveText = UIFactory.Shadow(UIFactory.Label("Objective", Root, "", 22, new Color(1, 1, 1, 0.85f), TextAnchor.UpperCenter, FontStyle.Italic), 2, 0.9f);
-            objectiveText.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-420, -180), new Vector2(420, -134));
+            objectiveText.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-280, -214), new Vector2(280, -152)); // clear of the top bars at both sides
 
             // Location (bottom left) and controls
             locationText = UIFactory.Shadow(UIFactory.Label("Location", Root, "", 40, P.Text, TextAnchor.LowerLeft), 3, 0.9f);
             locationText.font = UIFactory.TitleFont;
-            locationText.rectTransform.Place(new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(34, 66), new Vector2(0, 120));
-            hintText = UIFactory.Shadow(UIFactory.Label("Hint", Root, "WASD / click: walk    E: interact    P: phone    Right mouse / Q R: look around", 18, new Color(1, 1, 1, 0.65f), TextAnchor.LowerLeft), 2, 0.9f);
-            hintText.rectTransform.Place(new Vector2(0, 0), new Vector2(0.7f, 0), new Vector2(34, 30), new Vector2(0, 60));
+            locationText.rectTransform.Place(new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(32, 72), new Vector2(0, 124));
+            hintText = UIFactory.Shadow(UIFactory.Label("Hint", Root, "WASD / click: walk    E: interact    P: phone    J: quests    Right mouse / Q R: look    Esc: menu", 18, new Color(1, 1, 1, 0.65f), TextAnchor.LowerLeft), 2, 0.9f);
+            hintText.rectTransform.Place(new Vector2(0, 0), new Vector2(0.7f, 0), new Vector2(32, 32), new Vector2(0, 62));
 
             // Phone button + battery (bottom right)
             battery = UIFactory.RoundPanel("Phone", Root, new Color(0.02f, 0.03f, 0.06f, 0.8f)).rectTransform;
-            battery.Place(new Vector2(1, 0), new Vector2(1, 0), new Vector2(-300, 30), new Vector2(-30, 120));
+            battery.Place(new Vector2(1, 0), new Vector2(1, 0), new Vector2(-302, 32), new Vector2(-32, 122));
             var btn = battery.gameObject.AddComponent<Button>();
             btn.onClick.AddListener(() => PhoneClicked?.Invoke());
             var icon = UIFactory.IconImage("Icon", battery, "phone", P.Text, 44);
@@ -82,6 +88,16 @@ namespace HealthChoices.Hub
             promptText = UIFactory.Label("Text", prompt, "", 28, P.Text, TextAnchor.MiddleLeft, FontStyle.Bold);
             promptText.rectTransform.Place(Vector2.zero, Vector2.one, new Vector2(80, 0), new Vector2(-16, 0));
             prompt.gameObject.SetActive(false);
+
+            // Quest log (left, under the top bar) and the on-screen markers
+            questPanel = UIFactory.RoundPanel("Quests", Root, new Color(0.02f, 0.03f, 0.06f, 0.72f)).rectTransform;
+            questPanel.anchorMin = questPanel.anchorMax = new Vector2(0, 1); questPanel.pivot = new Vector2(0, 1);
+            questPanel.anchoredPosition = new Vector2(32, -128); questPanel.sizeDelta = new Vector2(420, 60);
+            var qv = UIFactory.VLayout(questPanel.gameObject, 6, 0, TextAnchor.UpperLeft); qv.padding = new RectOffset(20, 20, 14, 16);
+            UIFactory.FitHeight(questPanel.gameObject);
+            var qh = UIFactory.Label("Title", questPanel, "QUESTS  <size=18><color=#9AA4B5>J: hide</color></size>", 30, P.Accent, TextAnchor.UpperLeft); qh.font = UIFactory.TitleFont;
+            markerLayer = UIFactory.Rect("Markers", Root).Fill();
+            markerLayer.SetAsFirstSibling();
 
             menuRoot = UIFactory.Rect("Menu", Overlay).Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-470, 120), new Vector2(470, 760));
             menuRoot.gameObject.SetActive(false);
@@ -139,6 +155,105 @@ namespace HealthChoices.Hub
         }
 
         public void SetObjective(string s) => objectiveText.text = s ?? "";
+
+        // ---------------------------------------------------------------------
+        // Quest log and markers
+        // ---------------------------------------------------------------------
+
+        public class QuestRow { public string title, hint, kind; public bool done; }
+        RectTransform questPanel, markerLayer;
+        readonly List<Text> questTexts = new List<Text>();
+        readonly List<(RectTransform r, Text t, Image arrow)> markerPool = new List<(RectTransform, Text, Image)>();
+        /// <summary>Quest log hidden (J or the top bar's quest button); open quest count, -1 when there is no log.</summary>
+        public static bool QuestsHidden;
+        public static int QuestRows = -1;
+        string questKey;
+
+        public void SetQuests(List<QuestRow> rows)
+        {
+            if (Input.GetKeyDown(KeyCode.J)) QuestsHidden = !QuestsHidden;
+            QuestRows = rows.Count == 0 ? -1 : rows.Count(r => !r.done);
+            questPanel.gameObject.SetActive(!QuestsHidden && rows.Count > 0);
+            var key = string.Join("|", rows.Select(r => r.title + r.hint + r.done));
+            if (key == questKey) return;
+            questKey = key;
+            foreach (var t in questTexts) Destroy(t.gameObject);
+            questTexts.Clear();
+            // open quests first, the main goal last, finished ones at the bottom
+            foreach (var r in rows.Where(r => !r.done && r.kind != "main").Concat(rows.Where(r => r.kind == "main")).Concat(rows.Where(r => r.done)))
+            {
+                var col = r.done ? "#6B7385" : r.kind == "approach" ? "#7FB2FF" : r.kind == "main" ? "#4CC38A" : "#FFB547";
+                var mark = r.done ? "-" : r.kind == "approach" ? "o" : r.kind == "main" ? "+" : ">";
+                var title = r.done ? $"<color={col}>{mark}  {r.title}</color>" : $"<color={col}><b>{mark}</b></color>  {r.title}";
+                var t = UIFactory.Label("Q", questPanel, $"{title}\n<size=17><color=#9AA4B5>     {r.hint}</color></size>", 21, r.done ? UIFactory.Hex("#6B7385") : P.Text, TextAnchor.UpperLeft);
+                questTexts.Add(t);
+            }
+        }
+
+        /// <summary>Diamond markers over the people a quest sends you to; clamped to the screen edge when off-screen.</summary>
+        public void SetMarkers(List<(Vector3 at, string label)> list)
+        {
+            while (markerPool.Count < list.Count)
+            {
+                var r = UIFactory.Rect("Marker", markerLayer); r.sizeDelta = new Vector2(300, 80);
+                var d = UIFactory.Panel("Diamond", r, P.Accent); d.rectTransform.sizeDelta = new Vector2(26, 26);
+                d.rectTransform.anchorMin = d.rectTransform.anchorMax = new Vector2(0.5f, 1); d.rectTransform.anchoredPosition = new Vector2(0, -16);
+                d.rectTransform.localRotation = Quaternion.Euler(0, 0, 45); d.raycastTarget = false;
+                UIFactory.Shadow(d, 2, 0.8f);
+                var t = UIFactory.Shadow(UIFactory.Label("Label", r, "", 20, P.Accent, TextAnchor.UpperCenter, FontStyle.Bold), 2, 0.95f);
+                t.rectTransform.Place(Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0, -36));
+                markerPool.Add((r, t, d));
+            }
+            var scale = Root.rect.width / Mathf.Max(1, Screen.width);
+            var half = Root.rect.size / 2;
+            for (int i = 0; i < markerPool.Count; i++)
+            {
+                var (r, t, d) = markerPool[i];
+                var on = i < list.Count && cam != null;
+                r.gameObject.SetActive(on);
+                if (!on) continue;
+                var sp = cam.WorldToScreenPoint(list[i].at);
+                var behind = sp.z < 0;
+                var pos = new Vector2(sp.x * scale, sp.y * scale) - half;
+                var margin = new Vector2(half.x - 90, half.y - 120);
+                // behind you: pinned to the bottom edge, on the side it is on, never in the middle of the screen
+                if (behind) { pos = -pos; pos = new Vector2(Mathf.Clamp(pos.x, -margin.x, margin.x), -margin.y); }
+                var off = behind || Mathf.Abs(pos.x) > margin.x || Mathf.Abs(pos.y) > margin.y;
+                if (off && !behind) { var k = Mathf.Min(margin.x / Mathf.Max(1, Mathf.Abs(pos.x)), margin.y / Mathf.Max(1, Mathf.Abs(pos.y))); if (k < 1) pos *= k; }
+                if (off) pos = AvoidHud(pos, half);
+                r.anchoredPosition = pos + new Vector2(0, 20);
+                t.text = list[i].label;
+                var pulse = 1f + 0.12f * Mathf.Sin(Time.time * 4f);
+                d.rectTransform.localScale = Vector3.one * (off ? 0.8f : pulse);
+            }
+        }
+        /// <summary>An edge marker never sits on the top HUD: the top-left bar (health, quests, stats, sound, menu), the
+        /// quest log under it, the clock and objective (top centre), and the stats panel (top
+        /// right). It moves down below the box or sideways past it, whichever is the shorter move. Centre-origin units.</summary>
+        Vector2 AvoidHud(Vector2 pos, Vector2 half)
+        {
+            hudBoxes.Clear();
+            hudBoxes.Add(Rect.MinMaxRect(-half.x + 32, half.y - 112, -half.x + 690, half.y - 32));
+            if (questPanel.gameObject.activeSelf)
+                hudBoxes.Add(Rect.MinMaxRect(-half.x + 32, half.y - 128 - questPanel.rect.height, -half.x + 32 + questPanel.rect.width, half.y - 128));
+            hudBoxes.Add(Rect.MinMaxRect(-280, half.y - 214, 280, half.y - 32));
+            if (HealthChoices.Game.TopBar.StatsBottom > 0) hudBoxes.Add(Rect.MinMaxRect(half.x - 400, half.y - HealthChoices.Game.TopBar.StatsBottom, half.x - 32, half.y - 32));
+            for (int pass = 0; pass < 3; pass++)
+                foreach (var b in hudBoxes)
+                {
+                    // the marker's box: 220 wide (label), 80 tall, centred 20 above pos
+                    if (!new Rect(pos.x - 110, pos.y - 20, 220, 80).Overlaps(b)) continue;
+                    var down = b.yMin - 68;
+                    // sideways means away from the screen edge the box hangs on (else to the nearer side)
+                    var left = b.xMax > half.x - 40 || (b.xMin > -half.x + 40 && pos.x < (b.xMin + b.xMax) / 2);
+                    var side = left ? b.xMin - 118 : b.xMax + 118;
+                    if (Mathf.Abs(down - pos.y) <= Mathf.Abs(side - pos.x)) pos.y = down; else pos.x = side;
+                }
+            pos.x = Mathf.Clamp(pos.x, -half.x + 90, half.x - 90);
+            return pos;
+        }
+        readonly List<Rect> hudBoxes = new List<Rect>();
+
         public void SetLocation(string s) => locationText.text = (s ?? "").ToUpperInvariant();
         public void ShowWalkHint(bool on) { if (hintText) hintText.gameObject.SetActive(on); }
 

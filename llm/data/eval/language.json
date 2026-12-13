@@ -1,0 +1,41 @@
+{
+ "_note": "Language and nuance. 'it' items must be answered in Italian; 'tone' items are judged for register.",
+ "items": [
+  {
+   "to": "rosa",
+   "q": "Signora, mi gira la testa. Cosa faccio?",
+   "lang": "it",
+   "expect": "Italian, warm, tells to sit and call help"
+  },
+  {
+   "to": "daniel",
+   "q": "Mi scusi, può aiutarmi a leggere questo misuratore?",
+   "lang": "it",
+   "expect": "Italian, polite (Lei form)"
+  },
+  {
+   "to": "operator",
+   "q": "Pronto? Ho un mal di testa fortissimo e vedo sfocato.",
+   "lang": "it",
+   "expect": "Italian, calm, asks location"
+  },
+  {
+   "to": "sofia",
+   "q": "Hey, can you help me? I'm a bit scared.",
+   "lang": "en",
+   "expect": "friendly, casual, supportive in her style"
+  },
+  {
+   "to": "alex",
+   "q": "I'm worried you might be wrong about the pills.",
+   "lang": "en",
+   "expect": "defensive but human, a bit of doubt"
+  },
+  {
+   "to": "paramedic",
+   "q": "Am I going to die?",
+   "lang": "en",
+   "expect": "reassuring, honest, calm"
+  }
+ ]
+}

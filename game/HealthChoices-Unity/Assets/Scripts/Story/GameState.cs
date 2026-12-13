@@ -6,7 +6,7 @@ namespace HealthChoices.Story
     /// <summary>Counters (HP, EVID, PRIV, ...), flags and found clues. Rules follow stories.json "rules".</summary>
     public class GameState
     {
-        public const int HpMax = 14;          // same clamp as the web prototype
+        public const int HpMax = 100;         // health is shown as "x / 100"; story HP steps are multiples of 5
         public const int ClarityMax = 100;
 
         public readonly Dictionary<string, int> vars = new Dictionary<string, int>();

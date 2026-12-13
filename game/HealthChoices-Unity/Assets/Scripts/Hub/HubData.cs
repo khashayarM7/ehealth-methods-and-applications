@@ -59,9 +59,14 @@ namespace HealthChoices.Hub
         public float secondsPerMinute = 7, autoplaySecondsPerMinute = 1;
         public List<StageDef> stages = new List<StageDef>();
         public int gatherAt = 26, crisisAt = 30, ambulanceMinutes = 8;
+        /// <summary>The crisis waits, after gatherAt, until these story nodes have been played (or until gatherMax).</summary>
+        public List<string> gatherAfter = new List<string>();
+        public int gatherMax = 0;
+        /// <summary>After a conversation nobody walks up to you and no call comes in for this many seconds.</summary>
+        public float calmSeconds = 45;
         public Call118Def call118 = new Call118Def();
     }
-    public class StageDef { public int at; public string name, text; public float blur, timer = 1; public Dictionary<string, int> effects; }
+    public class StageDef { public int at; public string name, text, warn; public float blur, timer = 1; public Dictionary<string, int> effects; }
     public class Call118Def { public Dictionary<string, int> effects; public int earlyBefore = 16; public string text; }
     public class LocationDef { public string id, label, spot; public bool interior; }
     public class DoorDef { public string id, to, label; public float[] at; public float radius = 1.1f; }
@@ -70,6 +75,9 @@ namespace HealthChoices.Hub
     public class EncounterDef
     {
         public string node, npc, trigger = "talk", prompt, call, missed, skipTo;
+        /// <summary>Quest log: title and one-line hint. kind "goto" = you walk to them (marker on screen);
+        /// "approach" = they walk up to you when approachIf holds.</summary>
+        public string quest, hint, kind = "goto";
         public int[] window;
         public int cost = 3;
         public JArray requires, requiresAny, approachIf, approachIfAny;

@@ -1,0 +1,109 @@
+id,group,pred,gold,correct,answer,model
+S1,S,C,C,True,"The question states that ""The player stopped pills 4 weeks ago and now has a severe headache with blurred vision."" This directly indicates that the player is the one experiencing these symptoms.
+
+Answer: C",gemma4-e2b
+S2,S,B,B,True,"The scenario describes an author selling a product on the same page as their forum post. This strongly suggests that the author has a vested interest in promoting that product, which creates a potential bias or conflict between their role as a forum contributor and their role as a salesperson.
+
+*   A) the post is independent - Unlikely, as selling a product suggests a specific agenda.
+*   B) a con",gemma4-e2b
+S3,S,C,C,True,"The best action in this situation, given that the pouch has no authorization number, contains a stimulant, and the player has high blood pressure, is to avoid administering the substance.
+
+*   A) taking it could worsen high blood pressure.
+*   B) taking half is still risky.
+*   C) not taking it and consulting a pharmacist (or medical professional) is the safest course of action when dealing with u",gemma4-e2b
+S4,S,B,B,True,"The patient is experiencing blurred vision while reading, which suggests a potential issue with their eyesight or the task they are performing. Driving (A) is dangerous if vision is impaired. Drinking an energy drink (C) is not a solution for vision problems and can be harmful. Waiting (D) might delay necessary attention. Calling emergency services (B) is appropriate if the vision impairment is su",gemma4-e2b
+S5,S,C,C,True,"The primary function of an app showing nearby pharmacies is to determine the user's current location. While contacts might be used for sharing or saving preferences, and ID/health records are highly sensitive and likely unnecessary for this specific task, location is essential.
+
+Answer: C",gemma4-e2b
+S6,S,D,C,False,"The scenario suggests a situation where someone named Rosa is offering chamomile, and the player has ""warning signs."" This implies a potentially risky or concerning situation.
+
+*   **A) mock her:** Unrespectful and escalates conflict.
+*   **B) accept and do nothing else:** Might be dangerous if the warning signs are serious.
+*   **C) thank her and ask her help to call 118:** This is a proactive, r",gemma4-e2b
+S7,S,B,B,True,"The most relevant factor for trusting a video, especially one from a national health service, is the credibility of the source.
+
+Answer: B",gemma4-e2b
+S8,S,B,B,True,"The operator is asking for the location. Since the player already knows the motorway and kilometer marker, providing the exact location is the most direct and helpful response.
+
+Answer: B",gemma4-e2b
+H1,H,D,C,False,"The question asks to identify the strongest form of evidence among the given options.
+
+*   **A) 400 likes:** Social media engagement is a measure of popularity or interest, not necessarily validity or accuracy.
+*   **B) a testimonial:** This is anecdotal evidence; it represents an individual's opinion and experience, which can be biased.
+*   **C) a dated official guideline with references:** Offic",gemma4-e2b
+H2,H,D,B,False,"The number 116117 in Italy is the emergency number for the anti-poison center (Centro Antiveleni).
+
+Answer: D",gemma4-e2b
+H3,H,C,A,False,"The most important consideration before buying medicines online in the EU is ensuring legitimacy and safety. While discounts and fast shipping are appealing, the crucial factor is verifying that the seller and product are legitimate and safe.
+
+*   A) The common EU logo indicates compliance with certain standards but doesn't guarantee quality or authenticity of the specific medicine.
+*   B) A disco",gemma4-e2b
+H4,H,B,B,True,"The study is on mice, and the question asks if it proves it works for humans. This highlights the difference between animal studies and human applicability.
+
+*   **A) yes:** An animal study doesn't automatically translate to humans.
+*   **B) no, it does not answer the question for humans:** This is the most scientifically sound conclusion. Results in one species do not guarantee results in another",gemma4-e2b
+H5,H,B,B,True,"Health data under GDPR is considered a special category of personal data because it reveals sensitive information about an individual's health.
+
+Answer: B",gemma4-e2b
+H6,H,B,B,True,"The preferred painkiller for individuals with high blood pressure often depends on the specific medication and the patient's overall health profile. However, among the options provided, **paracetamol (acetaminophen)** is generally considered a safer first-line option for pain relief in patients with hypertension compared to NSAIDs like ibuprofen, which can potentially worsen blood pressure or kidn",gemma4-e2b
+G1,G,,A,False,"The car uses 6 litres for every 100 km.
+We need to find the fuel consumption for 20 km.
+
+First, calculate the fuel consumption per km:
+Fuel consumption per km = $\frac{6 \text{ litres}}{100 \text{ km}} = 0.06$ litres/km.
+
+Now, calculate the fuel needed for 20 km:
+Fuel needed = Consumption per km $\times$ Distance
+Fuel needed = $0.06 \text{ litres/km} \times 20 \text{ km}$
+Fuel needed = $1.2$ litre",gemma4-e2b
+G2,G,C,B,False,"The premises are:
+1. All pharmacists are trained. (If P, then T)
+2. Marco is not trained. ($\neg$T for Marco)
+
+We need to determine if Marco is a pharmacist.
+
+This is a form of Modus Tollens.
+If P $\rightarrow$ Q, and $\neg$Q, then $\neg$P.
+Here, P = ""is a pharmacist"", Q = ""is trained"".
+If Pharmacist $\rightarrow$ Trained, and Marco is not Trained, then Marco is not a Pharmacist.
+
+A) Marco is a ph",gemma4-e2b
+G3,G,,B,False,"The current time is 23:48.
+The ambulance arrives in 14 minutes.
+$23:48 + 14 \text{ minutes}$
+
+$48 + 14 = 62$ minutes.
+Since there are 60 minutes in an hour, 62 minutes is 1 hour and 2 minutes.
+So, $23:48 + 14 \text{ minutes} = 23:(48+14) = 23:62$.
+Converting 23:62 to standard time:
+$23:62 = 23:(60 + 2) = 24:02$.
+Since 24:00",gemma4-e2b
+G4,G,D,B,False,"This is an example of a logical fallacy called affirming the consequent.
+
+The original statement is: If P (it rains), then Q (the road is wet).
+We are given that Q is true (The road is wet).
+We are concluding that P must be true (It rained).
+
+However, Q can be caused by other things besides P (e.g., a street cleaner, a burst pipe). Therefore, knowing the road is wet does not definitively prove tha",gemma4-e2b
+G5,G,C,B,False,"Here's the step-by-step calculation:
+
+1.  **Identify the given information:**
+    *   Fuel cost: 1.80 euro per litre.
+    *   Total money available: 20 euro.
+
+2.  **Calculate the total volume (litres) that can be bought:**
+    *   Volume = Total money / Cost per litre
+    *   Volume = $20 \text{ euro} / 1.80 \text{ euro/litre}$
+    *   Volume $\approx 11.11$ litres
+
+3.  **Compare the result with t",gemma4-e2b
+G6,G,C,C,True,"Here's the breakdown of the age relationships:
+1. Sofia is younger than Alex ($\text{Sofia} < \text{Alex}$)
+2. Alex is younger than Daniel ($\text{Alex} < \text{Daniel}$)
+
+Combining these inequalities gives us the order from youngest to oldest:
+$\text{Sofia} < \text{Alex} < \text{Daniel}$
+
+Therefore, Daniel is the oldest.
+
+Answer: C",gemma4-e2b

@@ -1,0 +1,9 @@
+q,same_seed_identical,greedy_identical,other_seed_differs,model
+The Ministry of Health says you're wrong.,True,True,True,smollm2-1.7b
+Let's look at who wrote this forum post together.,True,True,True,smollm2-1.7b
+The author sells the capsules on the same page.,True,True,True,smollm2-1.7b
+You're so naive.,True,True,True,smollm2-1.7b
+Here is my cuff reading: 190/110.,True,True,True,smollm2-1.7b
+What do you think about doctors?,True,True,True,smollm2-1.7b
+Did you read the ingredients?,True,True,True,smollm2-1.7b
+This video from the health service has 1.2 million views.,True,True,True,smollm2-1.7b

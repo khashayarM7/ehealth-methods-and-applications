@@ -220,6 +220,14 @@ namespace HealthChoices.UI
         public static event System.Action ButtonClicked;
 
         /// <summary>A button whose height grows with its (wrapping) text. Put it inside a layout group.</summary>
+        /// <summary>Narrow side padding for buttons packed in a row, so short labels ("Quit", "100 %") do not wrap.</summary>
+        public static UnityEngine.UI.Button Tight(UnityEngine.UI.Button b, int side = 6)
+        {
+            var v = b.GetComponent<UnityEngine.UI.VerticalLayoutGroup>();
+            if (v != null) v.padding = new RectOffset(side, side, v.padding.top, v.padding.bottom);
+            return b;
+        }
+
         public static UnityEngine.UI.Button Button(string name, Transform parent, string text, UnityAction onClick,
             int size = 30, Color? bg = null, TextAnchor align = TextAnchor.MiddleLeft, float minHeight = 72)
         {

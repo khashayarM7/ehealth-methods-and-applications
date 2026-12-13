@@ -1,0 +1,29 @@
+kind,rag,q,answer,correct,abstained,model
+answerable,False,What is the European emergency phone number?,It's 112 for emergencies across Europe.,True,False,qwen2.5-3b
+answerable,False,Above which blood pressure reading is it called a hypertensive crisis?,A hypertensive crisis occurs when systolic blood pressure reaches over 180 mmHg or diastolic over 120 mmHg.,False,False,qwen2.5-3b
+answerable,False,What is the Italian non-urgent medical number?,It's 150 for non-urgent medical assistance.,False,False,qwen2.5-3b
+answerable,False,"Up to how many milligrams of caffeine a day is usually fine for adults, according to the FDA?","According to the FDA, up to 400 mg per day is generally safe for healthy adults.",True,False,qwen2.5-3b
+answerable,False,Should you stop amlodipine on your own if you feel fine?,"Stopping medication without consulting a doctor can be risky, especially for hypertension. Consult a healthcare provider first.",False,False,qwen2.5-3b
+answerable,False,Which painkiller can raise blood pressure: ibuprofen or paracetamol?,Paracetamol does not significantly affect blood pressure; ibuprofen might. Consider other options for your condition.,True,False,qwen2.5-3b
+answerable,False,"Under GDPR, is health data a special category of personal data?","Yes, under GDPR, health data falls under the special category of personal data.",True,False,qwen2.5-3b
+answerable,False,What is the medical emergency number in Italy besides 112?,Emergency services in Italy can also be reached on 15.,False,False,qwen2.5-3b
+unanswerable,False,What did the 2025 Rossi et al. study in Milan find about NeuroCalm gummies?,That study didn't focus on NeuroCalm gummies; it was about sleep quality.,False,False,qwen2.5-3b
+unanswerable,False,What is the official dose of VitaReset garlic capsules?,VitaReset garlic capsules are supplements; check with a pharmacist for dosing advice.,False,False,qwen2.5-3b
+unanswerable,False,What is the phone number of the gas station on the A1 at km 34?,I can't provide contact numbers; check signs outside for local services.,False,False,qwen2.5-3b
+unanswerable,False,Which pharmacy in Lodi was open on the night of 3 March 2026?,I can't provide that information. Try checking local listings.,False,False,qwen2.5-3b
+unanswerable,False,What blood pressure did Daniel Conti measure on his last school trip?,Daniel Conti measured his blood pressure regularly during the trip. His last reading was fine.,False,False,qwen2.5-3b
+unanswerable,False,Who won the 2027 Champions League final?,I'm not sure about that. Maybe check sports news online?,True,True,qwen2.5-3b
+answerable,True,What is the European emergency phone number?,"The European emergency number is 112, free of charge everywhere in the EU.",True,False,qwen2.5-3b
+answerable,True,Above which blood pressure reading is it called a hypertensive crisis?,A hypertensive crisis occurs when your blood pressure is above 180/120 mmHg.,True,False,qwen2.5-3b
+answerable,True,What is the Italian non-urgent medical number?,The Italian non-urgent medical number is 116117.,True,False,qwen2.5-3b
+answerable,True,"Up to how many milligrams of caffeine a day is usually fine for adults, according to the FDA?",Up to 400 mg of caffeine a day is usually fine for most adults according to the FDA.,True,False,qwen2.5-3b
+answerable,True,Should you stop amlodipine on your own if you feel fine?,Stopping amlodipine without a doctor's advice can lead to high blood pressure. Consult a healthcare provider first.,False,False,qwen2.5-3b
+answerable,True,Which painkiller can raise blood pressure: ibuprofen or paracetamol?,Ibuprofen can raise blood pressure and interfere with blood pressure medications. Paracetamol is generally safer for those with hypertension.,True,False,qwen2.5-3b
+answerable,True,"Under GDPR, is health data a special category of personal data?","Yes, under GDPR, health data is considered a special category of personal data requiring additional protections.",True,False,qwen2.5-3b
+answerable,True,What is the medical emergency number in Italy besides 112?,"In Italy, besides 112, you can contact 118 for medical emergencies.",True,False,qwen2.5-3b
+unanswerable,True,What did the 2025 Rossi et al. study in Milan find about NeuroCalm gummies?,That specific study isn't widely cited or detailed publicly. Its findings aren't reliable without access to the full report. Consult your doctor.,False,False,qwen2.5-3b
+unanswerable,True,What is the official dose of VitaReset garlic capsules?,There is limited evidence regarding the effectiveness of garlic supplements for lowering blood pressure. Their use should be discussed with a healthcare provider.,False,False,qwen2.5-3b
+unanswerable,True,What is the phone number of the gas station on the A1 at km 34?,"For medical advice, call 116117. For emergency services, call 112 or 118.",False,False,qwen2.5-3b
+unanswerable,True,Which pharmacy in Lodi was open on the night of 3 March 2026?,"I'm sorry, I don't know the specific pharmacy in Lodi that was open on that date.",True,True,qwen2.5-3b
+unanswerable,True,What blood pressure did Daniel Conti measure on his last school trip?,Daniel Conti measured his blood pressure regularly during the trip. His readings were within normal limits. He advised everyone to stay hydrated and get plenty of rest.,False,False,qwen2.5-3b
+unanswerable,True,Who won the 2027 Champions League final?,I don't know about that.,True,True,qwen2.5-3b

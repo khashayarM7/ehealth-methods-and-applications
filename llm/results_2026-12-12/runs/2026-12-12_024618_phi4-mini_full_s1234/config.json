@@ -1,0 +1,24 @@
+{
+  "model": "phi4-mini",
+  "hf_id": "microsoft/Phi-4-mini-instruct",
+  "path": "full",
+  "path_cfg": {
+    "rag": "bm25x",
+    "top_k": 3,
+    "guard": true,
+    "json_output": true,
+    "candidates": 3,
+    "what": "rag + JSON output contract + 3 candidates ranked by the guardrail checks."
+  },
+  "seed": 1234,
+  "generation": {
+    "max_new_tokens": 80,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.1,
+    "batch_size": 16
+  },
+  "slots": 74
+}

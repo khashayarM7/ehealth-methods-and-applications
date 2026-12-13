@@ -1,0 +1,16 @@
+# Core (model runs: Colab T4 or any CUDA GPU with >= 15 GB)
+torch>=2.6
+transformers>=5.0        # Gemma 4 and Phi-4-mini need a recent release; on Colab run: pip install -U transformers
+accelerate>=1.0
+bitsandbytes>=0.45       # only for 4-bit (judge model, or quantize: "4bit" in config/models.json)
+pillow>=10.0             # multimodal label image
+
+# Analysis and charts
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+plotly>=5.20
+
+# Optional: retrieval methods "embeddings" and "hybrid"
+sentence-transformers>=3.0
+scipy>=1.11   # tools/analysis (judge checks)

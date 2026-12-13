@@ -1,0 +1,80 @@
+{
+  "_help": "The 4 benchmarked models. All run on a free Colab T4 (15 GB), one at a time. dtype: float16 on T4 (no native bf16). quantize: null or '4bit' (bitsandbytes). attn: attention kernel passed to transformers (T4 has no flash-attention 2). batch_size: prompts generated together; halved automatically on out-of-memory.",
+  "generation": {
+    "max_new_tokens": 80,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.1,
+    "batch_size": 16
+  },
+  "models": {
+    "smollm2-1.7b": {
+      "hf_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "vendor": "Hugging Face",
+      "params_b": 1.7,
+      "context": 8192,
+      "licence": "Apache-2.0",
+      "modalities": [
+        "text"
+      ],
+      "dtype": "float16",
+      "quantize": null,
+      "attn": "sdpa",
+      "why": "Model family used in the course labs (PyLab, SmolLM2-360M); 1.7B is the largest size of that family."
+    },
+    "gemma4-e2b": {
+      "hf_id": "google/gemma-4-E2B-it",
+      "vendor": "Google",
+      "params_b": 5.1,
+      "context": 131072,
+      "licence": "Apache-2.0",
+      "modalities": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "dtype": "float16",
+      "quantize": null,
+      "attn": "eager",
+      "multimodal_class": true,
+      "why": "Colab-size member of the Gemma 4 family shown in the lecture (Gemma 4 26B-A4B in Google AI Studio); takes images, so it covers the multimodality test."
+    },
+    "qwen2.5-3b": {
+      "hf_id": "Qwen/Qwen2.5-3B-Instruct",
+      "vendor": "Alibaba (Qwen)",
+      "params_b": 3.1,
+      "context": 32768,
+      "licence": "Qwen Research",
+      "modalities": [
+        "text"
+      ],
+      "dtype": "float16",
+      "quantize": null,
+      "attn": "sdpa",
+      "why": "Strong small instruct model, multilingual, widely used for local assistants."
+    },
+    "phi4-mini": {
+      "hf_id": "microsoft/Phi-4-mini-instruct",
+      "vendor": "Microsoft",
+      "params_b": 3.8,
+      "context": 131072,
+      "licence": "MIT",
+      "modalities": [
+        "text"
+      ],
+      "dtype": "float16",
+      "quantize": null,
+      "attn": "eager",
+      "why": "Third vendor, MIT licence, 128K context for the long-context test, strong reasoning for its size."
+    }
+  },
+  "judge": {
+    "hf_id": "Qwen/Qwen2.5-7B-Instruct",
+    "quantize": "4bit",
+    "dtype": "float16",
+    "attn": "sdpa",
+    "why": "Larger local model used only to score answers with a fixed rubric; 10% of its scores are checked by a person."
+  }
+}

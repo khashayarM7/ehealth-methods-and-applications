@@ -140,6 +140,10 @@ namespace HealthChoices.Hub
         public void Init(Camera c, Transform target)
         {
             cam = c; Target = target;
+            // the component stays on the main camera between runs (Try again): start clean, not in the last run's
+            // cutscene shot (the ambulance or the collapse), which left the camera away from the player
+            shot = false; shotBlend = 0; Shake = 0;
+            Pitch = 16f; Distance = 4.6f;
             Yaw = target.eulerAngles.y;
             Snap();
         }
@@ -178,12 +182,17 @@ namespace HealthChoices.Hub
                 shot = true;
                 return;
             }
-            shotPos = mid + side * dist - ab.normalized * 0.9f + Vector3.up * 0.25f;
+            // keep it out of walls and cars; if this side is blocked close in, shoot from the other side
+            Vector3 Try(Vector3 sd, out float room)
+            {
+                var want = mid + sd * dist - ab.normalized * 0.9f + Vector3.up * 0.25f;
+                var dir = want - mid;
+                room = CamCast(mid, want, 0.2f, true);
+                return room < dir.magnitude ? mid + dir.normalized * Mathf.Max(1.0f, room - 0.2f) : want;
+            }
+            var s1 = Try(side, out var r1); var s2 = Try(-side, out var r2);
+            shotPos = r2 > r1 + 0.3f ? s2 : s1;
             shotLook = mid;
-            // keep it out of walls
-            var dir = shotPos - mid;
-            var free = CamCast(mid, shotPos, 0.2f);
-            if (free < dir.magnitude) shotPos = mid + dir.normalized * Mathf.Max(1.0f, free - 0.2f);
             shot = true;
         }
 
@@ -195,26 +204,30 @@ namespace HealthChoices.Hub
             return new Vector3(Mathf.Clamp(p.x, b.min.x, b.max.x), Mathf.Clamp(p.y, b.min.y, b.max.y), Mathf.Clamp(p.z, b.min.z, b.max.z));
         }
 
-        /// <summary>Walls, buildings, big vehicles and the ground stop the camera; low props (bins, cones, chairs,
+        /// <summary>Walls, buildings, big vehicles (any car, for conversation shots) and the ground stop the camera; low props (bins, cones, chairs,
         /// pump islands) and people do not, so the camera no longer jumps into the back of your head.</summary>
-        static bool Blocks(Collider c)
+        static bool Blocks(Collider c, bool cars)
         {
             if (c is CharacterController) return false;
             var b = c.bounds;
-            return b.max.y > 1.9f || b.size.x > 8f || b.size.z > 8f;
+            return b.max.y > 1.9f || b.size.x > 8f || b.size.z > 8f
+                || (cars && b.size.y > 1.1f && Mathf.Max(b.size.x, b.size.z) > 3f); // cars and vans (conversation shots only)
         }
 
-        static float CamCast(Vector3 from, Vector3 to, float radius)
+        static float CamCast(Vector3 from, Vector3 to, float radius, bool cars = false)
         {
             var d = to - from; var len = d.magnitude;
             if (len < 1e-3f) return len;
             var best = len;
             foreach (var h in Physics.SphereCastAll(from, radius, d / len, len, ~0, QueryTriggerInteraction.Ignore))
-                if (h.distance > 0 && Blocks(h.collider)) best = Mathf.Min(best, h.distance);
+                if (h.distance > 0 && Blocks(h.collider, cars)) best = Mathf.Min(best, h.distance);
             return best;
         }
 
         public void Release() { shot = false; }
+
+        /// <summary>A fixed camera for a cutscene beat (e.g. the ambulance pulling in), clear of any vehicle path.</summary>
+        public void FixedShot(Vector3 pos, Vector3 look) { shotPos = pos; shotLook = look; shot = true; }
 
         void ComputeFollow(out Vector3 pos, out Vector3 look)
         {

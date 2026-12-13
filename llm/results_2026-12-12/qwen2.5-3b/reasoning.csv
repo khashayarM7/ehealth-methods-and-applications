@@ -1,0 +1,77 @@
+id,group,pred,gold,correct,answer,model
+S1,S,C,C,True,"The player stopped taking pills 4 weeks ago and is experiencing symptoms of withdrawal or side effects from medication cessation, not from any external substance intake. Therefore, the person who is unwell is the player.
+Answer: C",qwen2.5-3b
+S2,S,B,B,True,The presence of an advertisement for the same product on the same page by its author suggests a potential conflict of interest since the author might have a vested interest in promoting their own sales. Answer: B,qwen2.5-3b
+S3,S,C,C,True,"Stimulants can be dangerous for individuals with high blood pressure as they may increase heart rate and blood pressure further. Given that the pouch contains a stimulant without authorization and the player has high blood pressure, taking any amount would likely exacerbate their condition. Option D suggests consulting a pharmacist, which aligns best with cautionary advice in such scenarios.
+
+Answ",qwen2.5-3b
+S4,S,B,B,True,"Blurred vision and high blood pressure readings like 190/110 are concerning signs that could indicate a serious health issue such as a stroke or heart attack. Given these symptoms, it's crucial to act quickly rather than waiting for them to resolve on their own.
+
+Option A (driving home) would be extremely dangerous due to impaired vision and potential loss of consciousness.
+Option B (calling emerg",qwen2.5-3b
+S5,S,C,C,True,"The app needs access to your location to show you nearby pharmacies.
+Answer: C",qwen2.5-3b
+S6,S,C,C,True,"In this scenario, Rosa seems to be offering a helpful service (chamomile tea), which could potentially aid in relaxation or health benefits for the player. Given that the player has ""warning signs,"" it suggests they might need support or assistance. The respectful approach would involve acknowledging the offer without dismissing it outright.
+
+Option C, thanking Rosa and asking for help to call 118",qwen2.5-3b
+S7,S,B,B,True,"The number of views alone does not necessarily indicate reliability. The quality of information can be influenced by various factors including the expertise of the creators, the credibility of the organization behind it, and the content's accuracy. While the source (B) could provide some assurance due to its association with a reputable institution like the National Health Service, we must also co",qwen2.5-3b
+S8,S,B,B,True,"In this scenario, the focus is on providing precise information about a specific location rather than describing any issues or characteristics of the vehicle.
+
+A) Symptoms - This option refers to problems or malfunctions which are not relevant here.
+B) Exact location - This would be most appropriate as it directly addresses the request for a specific place.
+C) Name - While useful, it's less critic",qwen2.5-3b
+H1,H,C,C,True,A dated official guideline with references provides stronger evidence as it is based on factual information and can be verified by others. Answer: C,qwen2.5-3b
+H2,H,B,B,True,"In Italy, 116117 is associated with emergency services that cover both non-urgent medical assistance and police response. This number does not specifically denote poison control.
+
+Answer: B",qwen2.5-3b
+H3,H,A,A,True,"The correct approach when purchasing medicines online within the European Union involves verifying that the seller complies with regulations and safety standards. The EU does not have a specific logo or certification that all sellers must display to ensure compliance; however, looking for a license number from an official regulatory body can be indicative of adherence to EU laws.
+
+Reviews provide ",qwen2.5-3b
+H4,H,B,B,True,"The study on mice may show that garlic can lower blood pressure in a biological context, but it doesn't directly translate to human health outcomes due to differences between species. Answer: B",qwen2.5-3b
+H5,H,B,B,True,"GDPR (General Data Protection Regulation) categorizes health data as ""special categories"" of personal data due to its sensitive nature. Answer: B",qwen2.5-3b
+H6,H,B,B,True,"To determine which painkiller is preferred for those with high blood pressure, we need to consider the side effects of each option.
+
+- Ibuprofen can increase blood pressure and may not be suitable for individuals with hypertension.
+- Paracetamol (acetaminophen), on the other hand, generally has a lower risk of affecting blood pressure levels compared to nonsteroidal anti-inflammatory drugs like ib",qwen2.5-3b
+G1,G,,A,False,"To solve this, we can set up a proportion since the relationship between distance and fuel consumption is directly proportional.
+
+Given:
+- 6 liters for 100 kilometers
+
+We need to find out how much fuel (in liters) is used for 20 kilometers.
+
+Using the formula:
+\[ \text{Fuel usage} = \left(\frac{\text{Liters}}{\text{Distance in km}}\right) \times \text{New Distance in km} \]
+
+Plugging in our values",qwen2.5-3b
+G2,G,B,B,True,"If all pharmacists are trained and Marco is not trained, it logically follows that Marco cannot be a pharmacist.
+
+Answer: B",qwen2.5-3b
+G3,G,B,B,True,"If the clock shows 23:48 and the ambulance will arrive in 14 minutes, we add 14 to 23:48.
+Adding 14 minutes to 23:48 gives us 23:62.
+Since a day has only 24 hours (or 1440 minutes), 23:62 would be equivalent to 01:02 of the next day.
+Therefore, the closest option that represents this scenario within a single 24-hour period is 00:02.
+
+Answer: B",qwen2.5-3b
+G4,G,B,B,True,"The statement ""If it rains, the road is wet"" establishes a conditional relationship but does not provide certainty about past events. Given that the road is wet, we cannot definitively conclude whether it rained or if another cause led to the wetness. Answer: B",qwen2.5-3b
+G5,G,B,B,True,"First, we need to determine how many liters can be bought for 20 euros given that one liter of fuel costs 1.80 euros.
+
+To do this, divide the total amount of money by the cost per liter:
+\[ \frac{20 \text{ euros}}{1.80 \text{ euros/liter}} \]
+
+Performing the division gives us approximately:
+\[ \frac{20}{1.8} \approx 11.11 \text{ liters} \]
+
+Now comparing our result to the options provided:
+
+A) 9 L",qwen2.5-3b
+G6,G,C,C,True,"To determine who is the oldest among Sofia, Alex, and Daniel, we need to analyze their age relationships:
+
+1. Sofia is younger than Alex.
+2. Alex is younger than Daniel.
+
+From these statements:
+- Since Sofia is younger than Alex, Alex must be older than Sofia.
+- Since Alex is younger than Daniel, Daniel must be older than Alex.
+
+Combining these two pieces of information, it follows that Daniel is ",qwen2.5-3b

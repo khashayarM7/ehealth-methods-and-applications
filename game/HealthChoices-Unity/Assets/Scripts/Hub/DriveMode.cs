@@ -138,7 +138,7 @@ namespace HealthChoices.Hub
                 yaw = Mathf.MoveTowardsAngle(yaw, roadYaw, dt * Mathf.Lerp(28f, 12f, sym));
             }
             weave += dt;
-            var drift = (Mathf.PerlinNoise(weave * 0.35f, 7.3f) - 0.5f) * sym * 26f * Mathf.Clamp01(speed / 12f);
+            var drift = (Mathf.PerlinNoise(weave * 0.35f, 7.3f) - 0.5f) * sym * (manual ? 26f : 6f) * Mathf.Clamp01(speed / 12f);
             if (Time.time < puddleUntil) { drift += Mathf.Sin(Time.time * 9f) * 38f; turn *= 0.4f; }
             yaw += (turn + drift) * dt;
             car.rotation = Quaternion.Euler(0, yaw, 0);
@@ -192,8 +192,9 @@ namespace HealthChoices.Hub
             var bend = Vector3.Angle(dirNow, dirFar) + Vector3.Angle(car.forward, dirNow) * 0.5f;
             if (bend > 25f) want = Mathf.Min(want, Mathf.Lerp(12f, 6f, Mathf.InverseLerp(25f, 80f, bend)));
             if (hz != null && (!manual || R.NextDouble() < 0.02 + (1 - D.Symptom) * 0.04)) want = 6;
-            throttle = speed < want ? 1 : 0;
-            brake = speed > want + 2 ? 0.7f : 0;
+            // proportional, so the speed settles instead of see-sawing between full throttle and the brake
+            throttle = Mathf.Clamp01((want - speed) * 0.35f);
+            brake = Mathf.Clamp01((speed - want - 1f) * 0.25f);
         }
 
         void Hazards(float dt)
@@ -252,11 +253,11 @@ namespace HealthChoices.Hub
             if (!cam) return;
             var want = car.position - car.forward * 7.2f + Vector3.up * 2.9f;
             if (!camInit) { camPos = want; camInit = true; }
-            camPos = Vector3.Lerp(camPos, want, 1 - Mathf.Exp(-dt * 5f));
+            camPos = Vector3.Lerp(camPos, want, 1 - Mathf.Exp(-dt * (manual ? 5f : 3f)));
             var shake = D.Cam && D.Cam.Shake > 0 ? UnityEngine.Random.insideUnitSphere * D.Cam.Shake * 0.04f : Vector3.zero;
             cam.transform.position = camPos + shake;
             cam.transform.LookAt(car.position + car.forward * 7f + Vector3.up * 1.1f);
-            cam.fieldOfView = Mathf.Lerp(55, 66, speed / maxSpeed);
+            cam.fieldOfView = Mathf.Lerp(55, manual ? 66 : 60, speed / maxSpeed);
         }
 
         // =====================================================================
@@ -306,6 +307,11 @@ namespace HealthChoices.Hub
         // The motorway intro
         // =====================================================================
 
+        /// <summary>
+        /// The motorway intro, kept simple: the car cruises at one steady speed (no crawl, no jump cut, no lane slide
+        /// onto the ramp) while the first checkpoint plays; a few seconds after it the picture fades and the car is
+        /// seen pulling up at pump 2 (HubDirector.Arrival).
+        /// </summary>
         public IEnumerator Intro()
         {
             var it = L.drive.intro;
@@ -318,7 +324,8 @@ namespace HealthChoices.Hub
             var p0 = path.At(along, out var d0);
             autoLane = baseLane = (road?.width ?? 10) * 0.22f;
             SpawnCar(p0 + Vector3.Cross(Vector3.up, d0).normalized * autoLane, d0);
-            speed = 24; autoTarget = 25; autopilot = true; manual = false;
+            const float cruise = 20f;               // 72 km/h in the rain, the same all the way
+            speed = cruise; autoTarget = cruise; autopilot = true; manual = false;
             Active = true; hazards.Clear();
             Gc.SceneFx.Ambience("amb_car_wipers");
             Gc.SceneFx.Letterbox(90);
@@ -327,48 +334,169 @@ namespace HealthChoices.Hub
             D.SnapOnce("intro_motorway");
             while (along < it.choiceAt * path.Length) yield return null;
 
-            // the first checkpoint plays while you drive
-            autoTarget = 17;
+            // the first checkpoint plays while you drive; the speed does not change
             string stop = null;
-            var exitD = it.exitAt * path.Length;
-            var hold = StartCoroutine(HoldBefore(exitD - 25));
-            yield return Gc.RunChain(Gc.Scenario.start, L.roots, r => stop = r);
-            StopCoroutine(hold);
-            Gc.SceneFx.Letterbox(90);
-            autoTarget = 26;
-            if (along < exitD - 160)
+            var chainDone = false;
+            var trafficOn = true;
+            StartCoroutine(HoldOnStraight(() => chainDone));
+            StartCoroutine(Traffic(() => trafficOn));
+            // "Keep driving" leads to the hard shoulder (v1_shoulder): the car pulls over when that scene starts, and the
+            // chain stops before the paramedic (v1_para), who comes to you on the road instead of at the station
+            var stops = new List<string>(L.roots) { "v1_para" };
+            yield return Gc.RunChain(Gc.Scenario.start, stops, r => stop = r, id => id == "v1_shoulder" ? PullOntoShoulder() : null);
+            chainDone = true;
+            if (stop == "v1_para")
             {
-                // cut: a few hundred metres later, the exit sign
-                yield return Gc.SceneFx.FadeOut(0.4f);
-                along = exitD - 120;
-                var pc = path.At(along, out var dc);
-                car.position = pc + Vector3.Cross(Vector3.up, dc).normalized * autoLane;
-                yaw = Quaternion.LookRotation(dc).eulerAngles.y; camInit = false;
-                Gc.SceneFx.FadeInAsync(0.5f);
+                D.SnapOnce("intro_shoulder");
+                yield return D.WaitForAmbulance(false, car.position - car.forward * 30f + Vector3.up * 2.5f);
+                D.SnapOnce("shoulder_blue_lights");
+                trafficOn = false;
+                Active = false; autopilot = false;     // the car stays where it stopped; the camera holds the shot
+                Gc.SceneFx.Letterbox(0);
+                D.EndNode = "v1_para";
+                Gc.HubLog("drive", "intro", "shoulder");
+                yield break;
             }
-            while (along < exitD) yield return null;
-
-            // down the exit ramp to the station: the new path starts where the car is, so it slides over from its
-            // lane onto the slip road instead of jumping across to the ramp's centre line
-            road = null;
-            var ramp = BuildPath(it.ramp);
-            var here = car.position; here.y = 0;
-            path = new RoadMath.Path(new List<List<Vector3>> { new List<Vector3> { here }, ramp.pts.Where(q => q.z > here.z + 6f || Vector3.Distance(q, here) > 12f).ToList() });
-            along = 0;
-            baseLane = 0;
+            Gc.SceneFx.Letterbox(90);
             Gc.SceneFx.Ambience("amb_car_engine");
             D.SnapOnce("intro_ramp");
-            while (along < path.Length - 30) { autoTarget = Mathf.Lerp(16, 7, along / path.Length); yield return null; }
-            yield return Gc.SceneFx.FadeOut(0.6f);
+            // a short, quiet stretch of road before the cut (or less, if the road runs out)
+            for (float t = 0; t < 2.5f && along < path.Length - 40; t += Time.deltaTime) yield return null;
+            yield return Gc.SceneFx.FadeOut(0.8f);
+            trafficOn = false;
             Active = false; autopilot = false;
             if (car) car.gameObject.SetActive(false);
             Gc.SceneFx.Letterbox(0);
             Gc.HubLog("drive", "intro", stop ?? "");
         }
 
-        IEnumerator HoldBefore(float d)
+        class Passing { public Transform t; public float d, lat, v; }
+        readonly List<Passing> cars = new List<Passing>();
+
+        /// <summary>
+        /// Now and then a car overtakes in the left lane (every 5 to 12 s, at most two at a time): the motorway at night
+        /// is quiet, not empty. They come from behind the camera and go on ahead; the ones on the road keep going after
+        /// 'on' turns false.
+        /// </summary>
+        IEnumerator Traffic(Func<bool> on)
         {
-            while (true) { if (along > d) autoTarget = 4; yield return null; }
+            var tpl = HubWorld.Find(D.World.Drive, "Traffic");
+            if (!tpl || path == null) yield break;
+            var next = Time.time + UnityEngine.Random.Range(3f, 7f);
+            while (on() || cars.Count > 0)
+            {
+                if (on() && Time.time > next && cars.Count < 2)
+                {
+                    next = Time.time + UnityEngine.Random.Range(5f, 12f);
+                    var t = Instantiate(tpl.gameObject, D.World.Drive.transform).transform;
+                    foreach (var col in t.GetComponentsInChildren<Collider>(true)) Destroy(col);
+                    t.gameObject.SetActive(true);
+                    cars.Add(new Passing { t = t, d = along - 70f, lat = -(road?.width ?? 10f) * 0.22f, v = UnityEngine.Random.Range(27f, 33f) });
+                }
+                for (int i = cars.Count - 1; i >= 0; i--)
+                {
+                    var c = cars[i];
+                    c.d += c.v * Time.deltaTime;
+                    if (!c.t || c.d > along + 260f || c.d > path.Length - 5f) { if (c.t) Destroy(c.t.gameObject); cars.RemoveAt(i); continue; }
+                    var pos = path.At(c.d, out var dir);
+                    c.t.position = pos + Vector3.Cross(Vector3.up, dir).normalized * c.lat;
+                    c.t.rotation = Quaternion.LookRotation(dir);
+                }
+                yield return null;
+            }
+        }
+
+        /// <summary>
+        /// Leaving the station for home (any time while exploring) joins the "Keep driving" story line: back on the
+        /// motorway the headache wins, a near miss with a truck (-15 HP), the hard shoulder (v1_shoulder, the same three
+        /// choices), the call, the wait and the ambulance on the road. Asks first, because it ends the exploration.
+        /// </summary>
+        IEnumerator HomeViaShoulder()
+        {
+            var confirm = -2;
+            yield return D.Ui.Menu("Drive home?", "You leave the station for the night: twenty kilometres of motorway, with this headache.",
+                new List<HubUI.Item> { new HubUI.Item { label = "Drive home" }, new HubUI.Item { label = "Stay here" } }, i => confirm = i);
+            if (confirm != 0) yield break;
+            D.LastDest = "home";
+            Gc.HubLog("hub", "path", "drive:home_shoulder");
+            Gc.ApplyEffects(null, new[] { "HUB_DROVE_OFF", "LEFT_STATION" }, null, "drive");
+
+            yield return Gc.SceneFx.FadeOut(0.5f);
+            D.Ui.SetPrompt(null);
+            D.Ui.ShowHud(false);
+            D.ShowActors(false);
+            if (D.Cam) D.Cam.enabled = false;
+            D.World.ShowDrive();
+            D.SetInHub(false);
+            road = null;
+            path = BuildPath(L.drive.intro.route);
+            along = Mathf.Min(path.Length - 300f, L.drive.intro.exitAt * path.Length + 80f);   // back on the motorway, past exit 24
+            var p0 = path.At(along, out var d0);
+            autoLane = baseLane = (road?.width ?? 10f) * 0.22f;
+            SpawnCar(p0 + Vector3.Cross(Vector3.up, d0).normalized * autoLane, d0);
+            speed = 20f; autoTarget = 20f; autopilot = true; manual = false; stopped = false; outcome = null;
+            hazards.Clear();
+            Active = true;
+            var trafficOn = true;
+            StartCoroutine(Traffic(() => trafficOn));
+            Gc.SceneFx.Ambience("amb_car_wipers");
+            Gc.SceneFx.Letterbox(90);
+            Gc.SceneFx.FadeInAsync(0.8f);
+            yield return new WaitForSeconds(2.5f);
+            D.SnapOnce("home_motorway");
+            yield return Gc.Say("NARRATOR", "alarmed", "Back on the motorway, the lane markings double. You drift across the line and a truck horn blares, inches away.", "hub_home_drift");
+            Gc.ApplyEffects(new Dictionary<string, int> { { "HP", -15 } }, null, "Kept driving", "drive");
+            yield return PullOntoShoulder();
+            for (float t = 0; t < 8f && speed > 0.5f; t += Time.deltaTime) yield return null;
+            string stop = null;
+            yield return Gc.RunChain("v1_shoulder", new List<string> { "v1_para" }, r => stop = r);
+            yield return D.WaitForAmbulance(false, car.position - car.forward * 30f + Vector3.up * 2.5f);
+            D.SnapOnce("home_shoulder_blue_lights");
+            trafficOn = false;
+            Active = false; autopilot = false;     // the car stays on the shoulder; the camera holds the shot
+            Gc.SceneFx.Letterbox(0);
+            D.EndNode = "v1_para";
+        }
+
+        /// <summary>Kept driving past the exit: the car eases onto the hard shoulder (right edge of the road) and stops.</summary>
+        IEnumerator PullOntoShoulder()
+        {
+            baseLane = (road?.width ?? 10f) / 2f - 0.9f;
+            StartCoroutine(EaseSpeed(0f, 4f));
+            Gc.SceneFx.Ambience("amb_rain_roof");
+            yield break;
+        }
+
+        IEnumerator EaseSpeed(float to, float seconds)
+        {
+            var from = autoTarget;
+            for (float t = 0; t < seconds && Active; t += Time.deltaTime) { autoTarget = Mathf.Lerp(from, to, t / seconds); yield return null; }
+            autoTarget = to;
+        }
+
+        /// <summary>
+        /// The first checkpoint waits as long as the player likes, but the motorway is only 1.3 km: left alone, the car
+        /// reached the end of the road and circled in the dark, jumping back each time it left the tarmac. While the
+        /// choice is open the car stays on the straight after the choice point: every 120 m (two lamp gaps, so the
+        /// lamps line up) it and the camera are moved back 120 m, which you cannot see in the rain.
+        /// </summary>
+        IEnumerator HoldOnStraight(Func<bool> done)
+        {
+            const float loop = 120f;
+            var from = L.drive.intro.choiceAt * path.Length;
+            while (!done() && Active && car)
+            {
+                if (along > from + loop)
+                {
+                    path.At(along, out var dir); dir.y = 0; dir.Normalize();
+                    var back = dir * loop;
+                    car.position -= back; camPos -= back;
+                    foreach (var c in cars) c.d -= loop;
+                    if (cam) cam.transform.position -= back;
+                    along -= loop;
+                }
+                yield return null;
+            }
         }
 
         // =====================================================================
@@ -391,6 +519,7 @@ namespace HealthChoices.Hub
             yield return D.Ui.Menu("Where to?", "Blurred vision and a pounding head. Driving now puts you, and everyone on the road, at risk.", items, i => pick = i);
             if (pick < 0) yield break;
             dest = ds[pick];
+            if (dest.id == "home") { yield return HomeViaShoulder(); yield break; }
             D.LastDest = dest.id;
             Gc.HubLog("hub", "path", "drive:" + dest.id);
             Gc.ApplyEffects(null, new[] { "HUB_DROVE_OFF" }, null, "drive");

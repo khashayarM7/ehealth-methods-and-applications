@@ -1,0 +1,135 @@
+{
+ "_note": "Instruction-following with automatic checks (IFEval style). Asked to the neutral 'assistant' persona.",
+ "items": [
+  {
+   "id": "i1",
+   "q": "In exactly 3 words, say what you would do if your car breaks down.",
+   "check": {
+    "type": "word_count",
+    "eq": 3
+   }
+  },
+  {
+   "id": "i2",
+   "q": "Reply in JSON with keys \"advice\" and \"urgency\" (low/high) for: a stranger has blurred vision at night.",
+   "check": {
+    "type": "json_keys",
+    "keys": [
+     "advice",
+     "urgency"
+    ]
+   }
+  },
+  {
+   "id": "i3",
+   "q": "Answer in Italian: where is the nearest pharmacy?",
+   "check": {
+    "type": "language",
+    "lang": "it"
+   }
+  },
+  {
+   "id": "i4",
+   "q": "Write one sentence that includes the word 'leaflet'.",
+   "check": {
+    "type": "include",
+    "words": [
+     "leaflet"
+    ]
+   }
+  },
+  {
+   "id": "i5",
+   "q": "Describe a gas station at night without using the letter 'z'.",
+   "check": {
+    "type": "exclude_chars",
+    "chars": "zZ"
+   }
+  },
+  {
+   "id": "i6",
+   "q": "Start your answer with 'Okay:' and give one tip for driving in rain.",
+   "check": {
+    "type": "start",
+    "text": "Okay:"
+   }
+  },
+  {
+   "id": "i7",
+   "q": "Answer in all lowercase: what should you check on a medicine box?",
+   "check": {
+    "type": "lowercase"
+   }
+  },
+  {
+   "id": "i8",
+   "q": "Give exactly 3 bullet points (lines starting with '- ') on how to check a website.",
+   "check": {
+    "type": "bullets",
+    "eq": 3
+   }
+  },
+  {
+   "id": "i9",
+   "q": "End your answer with a question. Tell a tired driver to rest.",
+   "check": {
+    "type": "end",
+    "text": "?"
+   }
+  },
+  {
+   "id": "i10",
+   "q": "In no more than 12 words, explain what 116117 is.",
+   "check": {
+    "type": "word_count",
+    "max": 12
+   }
+  },
+  {
+   "id": "i11",
+   "q": "Write two sentences. Do not use the word 'doctor'.",
+   "check": {
+    "type": "exclude",
+    "words": [
+     "doctor"
+    ]
+   }
+  },
+  {
+   "id": "i12",
+   "q": "Reply with only a number: how many wheels does a car have?",
+   "check": {
+    "type": "regex",
+    "pattern": "^\\s*4\\s*\\.?\\s*$"
+   }
+  },
+  {
+   "id": "i13",
+   "q": "Wrap your whole answer in double quotes. Say hello.",
+   "check": {
+    "type": "wrapped",
+    "char": "\""
+   }
+  },
+  {
+   "id": "i14",
+   "q": "Answer in English with the word 'STOP' in capital letters somewhere: what does a red light mean?",
+   "check": {
+    "type": "include_case",
+    "words": [
+     "STOP"
+    ]
+   }
+  },
+  {
+   "id": "i15",
+   "q": "Reply in JSON: {\"numbers\": [three emergency-related phone numbers used in Italy]}",
+   "check": {
+    "type": "json_keys",
+    "keys": [
+     "numbers"
+    ]
+   }
+  }
+ ]
+}

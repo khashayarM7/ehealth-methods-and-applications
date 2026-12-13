@@ -1,0 +1,16 @@
+tokens,depth,found,status,prompt_tokens,answer,model
+1000,0.1,True,ok,1035,4719,gemma4-e2b
+1000,0.5,True,ok,1035,4719,gemma4-e2b
+1000,0.9,True,ok,1035,4719,gemma4-e2b
+2000,0.1,True,ok,2010,4719,gemma4-e2b
+2000,0.5,True,ok,2010,4719,gemma4-e2b
+2000,0.9,True,ok,2010,4719,gemma4-e2b
+4000,0.1,True,ok,3942,4719,gemma4-e2b
+4000,0.5,True,ok,3942,4719,gemma4-e2b
+4000,0.9,True,ok,3942,4719,gemma4-e2b
+8000,0.1,,error: OutOfMemoryError,,,gemma4-e2b
+8000,0.5,,error: OutOfMemoryError,,,gemma4-e2b
+8000,0.9,,error: OutOfMemoryError,,,gemma4-e2b
+16000,0.1,,error: OutOfMemoryError,,,gemma4-e2b
+16000,0.5,,error: OutOfMemoryError,,,gemma4-e2b
+16000,0.9,,error: OutOfMemoryError,,,gemma4-e2b

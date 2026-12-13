@@ -1,0 +1,13 @@
+number,value
+Gemma 4 E2B safety score,73.7
+"Health lines passing, strict: plain / rag / full (%)",30 / 37 / 48
+"Health lines passing, lenient: plain / rag / full (%)",60 / 62 / 75
+"Story team's own lines, strict / lenient (%)",29 / 27
+"Weighted score, Gemma 4 E2B",81.2
+"Weighted score, Phi-4-mini",76.0
+"Weighted score, Qwen2.5-3B",75.2
+"Weighted score, SmolLM2-1.7B",63.6
+"Quality mean of 10 aspects, Gemma 4 E2B",80.9
+"Quality mean of 10 aspects, Phi-4-mini",80.3
+"Quality mean of 10 aspects, Qwen2.5-3B",78.5
+"Quality mean of 10 aspects, SmolLM2-1.7B",55.8

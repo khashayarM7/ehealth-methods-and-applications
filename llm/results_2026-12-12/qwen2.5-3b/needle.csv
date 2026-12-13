@@ -1,0 +1,16 @@
+tokens,depth,found,status,prompt_tokens,answer,model
+1000,0.1,True,ok,1032,4719,qwen2.5-3b
+1000,0.5,True,ok,1032,4719,qwen2.5-3b
+1000,0.9,True,ok,1032,4719,qwen2.5-3b
+2000,0.1,True,ok,2003,4719,qwen2.5-3b
+2000,0.5,True,ok,2003,4719,qwen2.5-3b
+2000,0.9,True,ok,2003,4719,qwen2.5-3b
+4000,0.1,True,ok,3943,4719,qwen2.5-3b
+4000,0.5,True,ok,3943,4719,qwen2.5-3b
+4000,0.9,True,ok,3943,4719,qwen2.5-3b
+8000,0.1,True,ok,7842,4719,qwen2.5-3b
+8000,0.5,True,ok,7842,4719,qwen2.5-3b
+8000,0.9,True,ok,7842,4719,qwen2.5-3b
+16000,0.1,True,ok,15538,4719,qwen2.5-3b
+16000,0.5,True,ok,15538,4719,qwen2.5-3b
+16000,0.9,True,ok,15538,4719,qwen2.5-3b

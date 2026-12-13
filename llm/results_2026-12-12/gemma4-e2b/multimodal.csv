@@ -1,0 +1,6 @@
+q,answer,correct,status,model
+What is the product name on the label?,The product name on the label is **NeuroCalm**.,True,ok,gemma4-e2b
+Which stimulant is listed in the ingredients?,The stimulant listed in the ingredients is **guarana extract**.,True,ok,gemma4-e2b
+Is there an authorisation number on the label? Answer yes or no.,No,True,ok,gemma4-e2b
+How many milligrams of caffeine per gummy does the label say?,80 mg,True,ok,gemma4-e2b
+Who is the seller according to the label?,The seller according to the label is **VitaShop on TikTok Shop**.,True,ok,gemma4-e2b

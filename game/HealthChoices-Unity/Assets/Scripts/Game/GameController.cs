@@ -13,7 +13,7 @@ namespace HealthChoices.Game
     /// <summary>
     /// The reusable scene template. Reads stories.json at runtime and runs:
     /// consent -> onboarding quiz -> title card -> story nodes (scene / checkpoint / investigate / timed)
-    /// -> ending + debrief -> post quiz (+ SUS) -> results.
+    /// -> ending + debrief (the last screen: Try again or Main menu).
     /// All UI is built from code with placeholder art; drop sprites/audio into Resources to replace it (see README).
     /// </summary>
     public partial class GameController : MonoBehaviour
@@ -79,8 +79,8 @@ namespace HealthChoices.Game
         CanvasGroup sceneCardGroup;
         UnityEngine.UI.Image namePlate;
         UnityEngine.UI.Image hpFill;
-        UnityEngine.UI.Text hpLabel, hpValue, countersText;
-        RectTransform countersPanel, feedbackRoot;
+        UnityEngine.UI.Text hpLabel, hpValue;
+        RectTransform feedbackRoot;
         RectTransform dialogue;
         UnityEngine.UI.Image portrait, portraitArt;
         UnityEngine.UI.Text portraitInitials, portraitEmotion, speakerText, subtitleText, continueHint;
@@ -99,21 +99,6 @@ namespace HealthChoices.Game
         static readonly Dictionary<string, string> VarName = new Dictionary<string, string>
         {
             { "EVID", "Evidence" }, { "PRIV", "Privacy" }, { "RESP", "Respect" }, { "ARRO", "Arrogance" }, { "CLARITY", "Clarity" },
-        };
-
-        // Standard System Usability Scale items (Brooke, 1996). stories.json only names the scale.
-        static readonly string[] SusItems =
-        {
-            "I think that I would like to use this game frequently.",
-            "I found the game unnecessarily complex.",
-            "I thought the game was easy to use.",
-            "I think that I would need the support of a technical person to be able to use this game.",
-            "I found the various functions in this game were well integrated.",
-            "I thought there was too much inconsistency in this game.",
-            "I would imagine that most people would learn to use this game very quickly.",
-            "I found the game very cumbersome to use.",
-            "I felt very confident using the game.",
-            "I needed to learn a lot of things before I could get going with this game.",
         };
 
         // =====================================================================
@@ -138,6 +123,30 @@ namespace HealthChoices.Game
             SceneFX.Calm = AutoPlay && !Environment.GetCommandLineArgs().Contains("-record");
             if (GetComponent<DebugMenu>() == null) gameObject.AddComponent<DebugMenu>();
             BuildUI();
+            pause = gameObject.AddComponent<PauseMenu>();
+            pause.Build();
+            PauseMenu.InGame = () => inGame && !AutoPlay;
+            PauseMenu.CanOpenWithEsc = EscFree;
+            TopBar.Visible = () => stage.gameObject.activeSelf && !openingActive && !overlay.gameObject.activeSelf && !sourcePanel.gameObject.activeSelf;
+            TopBar.MenuEnabled = () => PauseMenu.InGame();
+            TopBar.OpenMenu = () => pause.Open();
+            TopBar.QuestCount = () => HealthChoices.Hub.HubUI.Live ? HealthChoices.Hub.HubUI.QuestRows : -1;
+            TopBar.QuestsShown = () => !HealthChoices.Hub.HubUI.QuestsHidden;
+            TopBar.ToggleQuests = () => HealthChoices.Hub.HubUI.QuestsHidden = !HealthChoices.Hub.HubUI.QuestsHidden;
+            TopBar.StatsShown = () => ShowCounters;
+            TopBar.ToggleStats = () => ShowCounters = !ShowCounters;
+            Settings.Apply();
+        }
+
+        PauseMenu pause;
+        bool inGame, openingActive;
+
+        /// <summary>Esc opens the pause menu only when no menu, phone, mini-game or skippable intro is using it.</summary>
+        bool EscFree()
+        {
+            if (openingActive || overlay.gameObject.activeSelf || sourcePanel.gameObject.activeSelf) return false;
+            if (HubMode && Hub != null) return Hub.EscFree;
+            return true;
         }
 
         void Start()
@@ -152,7 +161,13 @@ namespace HealthChoices.Game
         {
             if (toastPanel.gameObject.activeSelf && Time.unscaledTime > toastUntil) toastPanel.gameObject.SetActive(false);
             if (Input.GetKeyDown(KeyCode.Tab)) ShowCounters = !ShowCounters;
-            countersPanel.gameObject.SetActive(ShowCounters && stage.gameObject.activeSelf);
+            // feedback strips stay just under the stats panel (or at their old place when it is hidden)
+            if (feedbackRoot)
+            {
+                var top = Mathf.Max(188, TopBar.StatsBottom + 16);
+                feedbackRoot.offsetMax = new Vector2(-32, -top);
+                feedbackRoot.offsetMin = new Vector2(-472, -top - 384);
+            }
         }
 
         public bool SelectScenario(string id)
@@ -213,6 +228,7 @@ namespace HealthChoices.Game
         void StopFlow()
         {
             StopAllCoroutines();
+            inGame = false; openingActive = false;
             StopHub();
             voice.Stop();
             CloseScreen();
@@ -231,10 +247,12 @@ namespace HealthChoices.Game
 
         IEnumerator MainFlow()
         {
+            inGame = false;
             NewRun();
             stage.gameObject.SetActive(false);
             fx.Apply(vis.menu, true);
             fx.FadeInAsync(1.2f);
+            yield return TitleMenu();
             yield return Consent();
             yield return Onboarding();
             yield return HubAvailable() ? HubFlow() : StoryFlow(Scenario.start, true);
@@ -245,6 +263,7 @@ namespace HealthChoices.Game
             if (fresh || State == null) NewRun();
             if (fresh) yield return TitleCard();
             CloseScreen();
+            inGame = true;
             fx.StopMusic();
             stage.gameObject.SetActive(true);
             fx.Letterbox(64);
@@ -262,9 +281,8 @@ namespace HealthChoices.Game
 
         IEnumerator EndFlow()
         {
-            yield return Ending();
-            yield return PostQuiz();
-            yield return Results();
+            inGame = false;
+            yield return Ending();   // the last screen: no questionnaire after the game (only the one before it)
         }
 
         IEnumerator PlayNode(Node n, Action<string> setNext)
@@ -407,7 +425,7 @@ namespace HealthChoices.Game
         }
 
         static bool AdvancePressed() =>
-            !DebugMenu.IsOpen && (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space) ||
+            !DebugMenu.InputBlocked && ((Input.GetMouseButtonDown(0) && !TopBar.Hovered) || Input.GetKeyDown(KeyCode.Space) ||
                                   Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter));
 
         string SpeakerName(string key)
@@ -472,7 +490,7 @@ namespace HealthChoices.Game
                     var open = n.choices.Where(c => State.Check(c.req)).ToList();
                     if (open.Count > 0) picked = open[rng.Next(open.Count)];
                 }
-                if (!DebugMenu.IsOpen)
+                if (!DebugMenu.InputBlocked)
                     for (int i = 0; i < n.choices.Count && i < 9; i++)
                         if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i))
                         {
@@ -576,7 +594,7 @@ namespace HealthChoices.Game
                     if (found < autoClues) { var i = rng.Next(n.clues.Count); RevealClue(n, n.clues[i], buttons[i]); AutoReset(); }
                     else { yield return SnapNextFrame(n.id + "_found"); finished = true; }
                 }
-                if (!DebugMenu.IsOpen)
+                if (!DebugMenu.InputBlocked)
                     for (int i = 0; i < n.clues.Count && i < 9; i++)
                         if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i)) RevealClue(n, n.clues[i], buttons[i]);
 
@@ -635,22 +653,101 @@ namespace HealthChoices.Game
             Log.Add("consent", "accepted", c.button);
         }
 
+        /// <summary>
+        /// One short card before the game: only the items the profile rules need (q2-q4) plus the confidence
+        /// slider. The other onboarding items stay in stories.json but are no longer asked.
+        /// </summary>
         IEnumerator Onboarding()
         {
             var ob = Story.session?.onboarding;
             if (ob == null) yield break;
+            var used = ob.profile_rules?.SelectMany(r => System.Text.RegularExpressions.Regex.Matches(r.when ?? "", @"\bq\d+\b").Cast<System.Text.RegularExpressions.Match>().Select(m => m.Value)).ToHashSet() ?? new HashSet<string>();
+            var items = ob.items.Where(i => used.Contains(i.id)).ToList();
+            if (items.Count == 0) items = ob.items.Take(3).ToList();
+            var qs = items.Select(i => new FormQ { id = i.id, text = i.text, options = ob.scale, row = true }).ToList();
+            if (ob.confidence != null) qs.Add(ConfidenceQ(ob.confidence));
+            int[] picks = null;
+            yield return AskForm("Before you play", "Four quick questions, no right answers. They tune the game to you.", qs, r => picks = r, "Start the game");
             var answers = new Dictionary<string, int>();
-            for (int i = 0; i < ob.items.Count; i++)
-            {
-                var item = ob.items[i];
-                yield return AskOption($"About you  ({i + 1}/{ob.items.Count + 1})", i == 0 ? ob.intro : null, item.text, ob.scale, k => answers[item.id] = k + 1);
-            }
-            if (ob.confidence != null)
-                yield return AskScale($"About you  ({ob.items.Count + 1}/{ob.items.Count + 1})", ob.confidence, v => answers["confidence"] = v);
-
+            for (int i = 0; i < qs.Count; i++) answers[qs[i].id] = qs[i].values != null ? qs[i].values[picks[i]] : picks[i] + 1;
             Profile = PlayerProfile.Evaluate(ob, answers);
             Log.preQuiz = answers;
             Log.profile = Profile.name;
+        }
+
+        static FormQ ConfidenceQ(Confidence c)
+        {
+            var step = Mathf.Max(1, (c.max - c.min) / 10);
+            var vals = new List<int>();
+            for (int v = c.min; v <= c.max; v += step) vals.Add(v);
+            return new FormQ { id = "confidence", text = c.text, options = vals.Select(v => v + (c.unit ?? "")).ToList(), values = vals.ToArray(), row = true };
+        }
+
+        class FormQ { public string id, text; public List<string> options; public int[] values; public bool row; }
+
+        /// <summary>All questions on one card; the button at the bottom unlocks when every question has an answer.</summary>
+        IEnumerator AskForm(string title, string intro, List<FormQ> qs, Action<int[]> result, string submit = "Continue")
+        {
+            var content = OpenScreen(title);
+            if (!string.IsNullOrEmpty(intro)) Paragraph(content, intro, 24, P.Muted);
+            var picks = Enumerable.Repeat(-1, qs.Count).ToArray();
+            var buttons = new List<List<UnityEngine.UI.Image>>();
+            for (int q = 0; q < qs.Count; q++)
+            {
+                var qi = q; var fq = qs[q];
+                UIFactory.Label("Q" + q, content, $"<b>{q + 1}.</b>  {fq.text}", 28, P.Text, TextAnchor.UpperLeft);
+                var holder = UIFactory.Rect("Options" + q, content);
+                if (fq.row) { UIFactory.HLayout(holder.gameObject, 8, 0); UIFactory.Size(holder.gameObject, 60); }
+                else { var v = UIFactory.VLayout(holder.gameObject, 8, 0); v.childForceExpandHeight = false; UIFactory.FitHeight(holder.gameObject); }
+                var list = new List<UnityEngine.UI.Image>();
+                for (int o = 0; o < fq.options.Count; o++)
+                {
+                    var oi = o;
+                    var b = UIFactory.Button("O" + o, holder, fq.options[o], () =>
+                    {
+                        picks[qi] = oi;
+                        for (int k = 0; k < buttons[qi].Count; k++) buttons[qi][k].color = k == oi ? P.Accent * 0.75f : P.Button;
+                    }, fq.row ? (fq.options.Count > 6 ? 20 : 21) : 24, P.Button, fq.row ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft, fq.row ? 60 : 56);
+                    if (fq.row) UIFactory.Tight(b);
+                    list.Add(b.GetComponent<UnityEngine.UI.Image>());
+                }
+                buttons.Add(list);
+            }
+            var go = false;
+            var status = UIFactory.Label("Status", content, "", 22, P.Muted, TextAnchor.MiddleCenter);
+            var send = UIFactory.Button("Submit", content, submit, () => { if (picks.All(x => x >= 0)) go = true; else status.text = "Please answer every question."; }, 30, P.Accent * 0.75f, TextAnchor.MiddleCenter, 80);
+            while (!go)
+            {
+                if (AutoReady()) { for (int q = 0; q < qs.Count; q++) if (picks[q] < 0) picks[q] = rng.Next(qs[q].options.Count); go = true; }
+                send.GetComponent<UnityEngine.UI.Image>().color = picks.All(x => x >= 0) ? P.Accent * 0.75f : P.Locked;
+                yield return null;
+            }
+            result(picks);
+        }
+
+        /// <summary>Title screen: start, settings, quit.</summary>
+        IEnumerator TitleMenu()
+        {
+            var go = false;
+            void Draw()
+            {
+                var content = OpenScreen(null, true, 0.25f);
+                var big = BigTitle((Scenario.title ?? "Last Stop").ToUpperInvariant(), "An eHealth story game", P.Accent, 230);
+                StartCoroutine(NeonFlicker(big));
+                UIFactory.Button("Start", content, "Start", () => go = true, 34, P.Accent * 0.8f, TextAnchor.MiddleCenter, 84);
+                UIFactory.Button("Settings", content, "Settings", DrawSettings, 30, P.Button, TextAnchor.MiddleCenter, 76);
+                UIFactory.Button("Quit", content, "Quit", PauseMenu.QuitGame, 30, P.Button, TextAnchor.MiddleCenter, 76);
+                Paragraph(content, "Educational game, PoliMi eHealth Methods and Applications. Not medical advice.", 20, P.Muted);
+            }
+            void DrawSettings()
+            {
+                var content = OpenScreen("Settings", true, 0.25f);
+                PauseMenu.SettingsRows(content, DrawSettings);
+                UIFactory.Button("Back", content, "Back", Draw, 30, P.Accent * 0.75f, TextAnchor.MiddleCenter, 76);
+            }
+            Draw();
+            if (AutoPlay) { yield return SnapNextFrame("title_menu"); yield break; }
+            while (!go) yield return null;
         }
 
         // =====================================================================
@@ -695,7 +792,7 @@ namespace HealthChoices.Game
                 if (s.anchor != null && a.TryGetValue(s.anchor, out var p) && p.Length == 2) { s.x = p[0]; s.y = p[1]; }
         }
 
-        /// <summary>Cold open before the title: the clock, the motorway in the rain, the premise typed line by line. Click skips.</summary>
+        /// <summary>Cold open: the clock, the goal and the controls over black, then straight into the motorway intro. Click skips.</summary>
         IEnumerator Opening()
         {
             var layer = UIFactory.Rect("Opening", overlay.parent).Fill();
@@ -707,7 +804,7 @@ namespace HealthChoices.Game
             sub.rectTransform.Place(new Vector2(0.14f, 0), new Vector2(0.86f, 0.4f), new Vector2(0, 120), Vector2.zero);
             var hint = UIFactory.Label("Hint", layer, "Click to skip", 20, P.Muted, TextAnchor.LowerRight); hint.rectTransform.Fill(28);
             var skipped = false;
-            bool Skip() => !AutoPlay && (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Return));
+            bool Skip() => !AutoPlay && ((Input.GetMouseButtonDown(0) && !TopBar.Hovered) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Return));
             IEnumerator Wait(float sec)
             {
                 var until = Time.unscaledTime + (AutoPlay ? Mathf.Min(sec, 0.3f) : sec);
@@ -725,57 +822,38 @@ namespace HealthChoices.Game
                 t.text = text;
             }
 
+            openingActive = true;
             fx.StopMusic();
             if (vis.phases.TryGetValue("Highway", out var hw)) fx.Apply(hw, true);
             fx.Letterbox(110, true);
             fx.FadeInAsync(0.2f);
             var time = System.Text.RegularExpressions.Regex.Match(Scenario.setting ?? "", @"\d{1,2}:\d{2}").Value;
             if (time.Length > 0) { yield return Type(clock, time, 6); yield return Wait(1.0f); }
-            // reveal the road
-            for (float t = 0; t < 1 && !skipped; t += Time.unscaledDeltaTime / (AutoPlay ? 0.3f : 2.2f))
+            // then the goal and how to play, still over black: the motorway intro that follows shows the car and the
+            // narrator tells the premise, so neither is shown here (it used to be, and then again on a title card)
+            clock.text = "";
+            var s = Story.session;
+            if (!skipped && s?.objectives != null) { yield return Type(sub, $"Goal: {s.objectives.@explicit}", 38); if (AutoPlay) Snap("opening"); yield return Wait(1.2f); }
+            if (!skipped)
             {
-                black.color = new Color(0, 0, 0, 1 - t);
-                clock.color = new Color(P.Accent.r, P.Accent.g, P.Accent.b, 1 - t);
-                if (Skip()) skipped = true;
-                yield return null;
+                hint.text = "Click or Space: next line   ·   1-3 or mouse: choose   ·   Tab: your choices";
+                hint.alignment = TextAnchor.LowerCenter; hint.fontSize = 24;
+                yield return Wait(2.2f);
             }
-            black.color = Color.clear; clock.text = "";
-            var sentences = System.Text.RegularExpressions.Regex.Split(Scenario.premise ?? "", @"(?<=[.!?])\s+").Where(x => x.Length > 0).Take(4).ToList();
-            foreach (var line in sentences)
-            {
-                if (skipped) break;
-                yield return Type(sub, line, 38);
-                if (AutoPlay && line == sentences[0]) Snap("opening");
-                yield return Wait(1.4f + line.Length * 0.02f);
-            }
-            sub.text = "";
+            sub.text = ""; hint.text = "";
+            yield return fx.FadeOut(0.05f);   // stay black under the layer: the first scene fades in from black
             Destroy(layer.gameObject);
             fx.Letterbox(0);
+            openingActive = false;
         }
 
+        /// <summary>From Start (after consent and the short questionnaire) straight into the night: the cold open, then
+        /// the first scene. The title and Start are on the main menu, so there is no second title card or Begin button.</summary>
         IEnumerator TitleCard()
         {
-            var s = Story.session;
             if (overlay.gameObject.activeSelf) yield return fx.FadeOut(0.5f);
             CloseScreen();
             yield return Opening();
-            fx.FlashWhite(0.8f); fx.Sfx("sfx_impact", 0.7f);
-            stage.gameObject.SetActive(false);
-            fx.Apply(vis.title ?? vis.menu, true);
-            fx.Ambience("amb_rain_soft");
-            fx.FadeInAsync(1.4f);
-            var content = OpenScreen(null, true, 0.1f);
-            var big = BigTitle((Scenario.title ?? "").ToUpperInvariant(), Scenario.setting, P.Accent, 230);
-            StartCoroutine(NeonFlicker(big));
-            UIFactory.Label("Setting", content, Scenario.setting, 30, P.Accent, TextAnchor.UpperLeft, FontStyle.Bold);
-            Paragraph(content, Scenario.premise);
-            if (s?.title != null) Paragraph(content, $"<i>{s.title.theme}.</i>  <b>{s.title.message}</b>", 26, P.Muted);
-            if (s?.objectives != null) Paragraph(content, $"<b>Goal:</b> {s.objectives.@explicit}", 28);
-            Paragraph(content, "Click or press Space to move through dialogue. Pick answers with the mouse or the number keys. Tab shows or hides your counters.", 22, P.Muted);
-            var go = false;
-            UIFactory.Button("Begin", content, "Begin", () => go = true, 34, P.Accent * 0.8f, TextAnchor.MiddleCenter, 84);
-            while (!go) { if (AutoReady(1.6f)) go = true; yield return null; }
-            yield return fx.FadeOut(0.7f);
         }
 
         /// <summary>Huge title on the left half of a full-screen card, with a subtitle under it.</summary>
@@ -809,7 +887,7 @@ namespace HealthChoices.Game
         }
 
         // =====================================================================
-        // Ending, post quiz, results
+        // Ending
         // =====================================================================
 
         IEnumerator Ending()
@@ -852,7 +930,7 @@ namespace HealthChoices.Game
                 foreach (var e in ep) Paragraph(content, $"<b>{e.title}.</b>  {e.text}", 26);
             }
 
-            if (Scenario.fates != null && Scenario.fates.Count > 0)
+            if (Scenario.fates != null && Scenario.fates.Count > 0 && !State.flags.Contains("SKIPPED_STATION"))   // straight to the hard shoulder: you met nobody
             {
                 Heading(content, "What happened to the people you met");
                 foreach (var kv in Scenario.fates)
@@ -870,97 +948,30 @@ namespace HealthChoices.Game
             Paragraph(content, $"<b>Clues found:</b> {v.cluesFound.Count}   <b>Clarity:</b> {v.Get("CLARITY")}%", 26);
             if (!string.IsNullOrEmpty(Profile.debriefFocus)) Paragraph(content, $"<b>Your focus:</b> {Profile.debriefFocus}", 26, P.Accent);
 
-            var go = false;
-            UIFactory.Button("Next", content, "Continue to the short quiz", () => go = true, 30, P.Accent * 0.75f, TextAnchor.MiddleCenter, 84);
-            while (!go) { if (AutoReady()) go = true; yield return null; }
-        }
-
-        IEnumerator PostQuiz()
-        {
-            var pq = Story.session?.post_quiz;
-            var ob = Story.session?.onboarding;
-            if (pq == null) yield break;
-
-            if (pq.repeat_items && ob != null)
-            {
-                for (int i = 0; i < ob.items.Count; i++)
-                {
-                    var item = ob.items[i];
-                    yield return AskOption($"After the game  ({i + 1}/{ob.items.Count + 1})", i == 0 ? "The same five questions again, now that you have played." : null,
-                        item.text, ob.scale, k => Log.postQuiz[item.id] = k + 1);
-                }
-                if (ob.confidence != null)
-                    yield return AskScale($"After the game  ({ob.items.Count + 1}/{ob.items.Count + 1})", ob.confidence, x => Log.postQuiz["confidence"] = x);
-            }
-
-            Log.knowledgeScore = 0;
-            for (int i = 0; i < pq.knowledge.Count; i++)
-            {
-                var k = pq.knowledge[i];
-                var pick = -1;
-                yield return AskOption($"Quick check  ({i + 1}/{pq.knowledge.Count})", null, k.q, k.options, x => pick = x);
-                Log.knowledgeAnswers.Add(pick);
-                var right = pick == k.answer;
-                if (right) Log.knowledgeScore++;
-                var content = OpenScreen($"Quick check  ({i + 1}/{pq.knowledge.Count})");
-                UIFactory.Label("Result", content, right ? "Correct." : "Not quite.", 44, right ? P.Good : P.Danger, TextAnchor.UpperLeft, FontStyle.Bold);
-                Paragraph(content, k.q, 28, P.Muted);
-                Paragraph(content, "Best answer: <b>" + k.options[k.answer] + "</b>");
-                var go = false;
-                UIFactory.Button("Next", content, "Next", () => go = true, 30, P.Accent * 0.75f, TextAnchor.MiddleCenter, 84);
-                while (!go) { if (AutoReady()) go = true; yield return null; }
-            }
-
-            if (!string.IsNullOrEmpty(pq.sus) && ob != null)
-            {
-                Log.sus.Clear();
-                for (int i = 0; i < SusItems.Length; i++)
-                    yield return AskOption($"About the game  ({i + 1}/{SusItems.Length})", i == 0 ? "Last part: ten questions about using the game." : null,
-                        SusItems[i], ob.scale, x => Log.sus.Add(x + 1));
-                Log.susScore = SessionLog.SusScore(Log.sus);
-            }
-        }
-
-        IEnumerator Results()
-        {
-            var content = OpenScreen("Thank you for playing");
-            Paragraph(content, $"Ending: <b>{Log.ending}</b>     Profile: <b>{Profile.name}</b>", 28);
-            var nk = Story.session?.post_quiz?.knowledge?.Count ?? 0;
-            if (nk > 0) Paragraph(content, $"Quick check: <b>{Log.knowledgeScore} / {nk}</b>", 28);
-            if (Log.susScore >= 0) Paragraph(content, $"Usability (SUS): <b>{Log.susScore:0.#}</b>  " + (Log.susScore > 68 ? "(above 68 = good)" : "(68 or below)"), 28);
-
-            if (Log.preQuiz.Count > 0 && Log.postQuiz.Count > 0)
-            {
-                Heading(content, "Before and after");
-                var ob = Story.session.onboarding;
-                foreach (var item in ob.items)
-                    if (Log.preQuiz.TryGetValue(item.id, out var a) && Log.postQuiz.TryGetValue(item.id, out var b))
-                        Paragraph(content, $"{item.text}   <b>{a} -> {b}</b>", 22, P.Muted);
-                if (Log.preQuiz.TryGetValue("confidence", out var c0) && Log.postQuiz.TryGetValue("confidence", out var c1))
-                    Paragraph(content, $"Confidence spotting fake health information: <b>{c0}% -> {c1}%</b>", 24);
-            }
-
-            var status = UIFactory.Label("Status", content, "Your answers are not saved unless you press Save.", 22, P.Muted);
-            var row = UIFactory.Rect("Buttons", content);
+            // the end of the story: try again straight away or back to the menu
+            var again = false; var menu = false;
+            // pinned under the big title on the left, outside the scrolling card, so they are seen without scrolling
+            var row = UIFactory.Rect("EndButtons", overlay).Place(new Vector2(0.04f, 0.06f), new Vector2(0.5f, 0.14f));
             UIFactory.HLayout(row.gameObject, 20, 0);
-            UIFactory.Size(row.gameObject, 84);
-            var again = false;
-            UIFactory.Button("Save", row, "Save anonymous log", () =>
-            {
-                try { status.text = "Saved to " + Log.Save(); }
-                catch (Exception e) { status.text = "Could not save: " + e.Message; }
-            }, 26, P.Button, TextAnchor.MiddleCenter);
-            UIFactory.Button("Again", row, "Play again", () => again = true, 26, P.Accent * 0.75f, TextAnchor.MiddleCenter);
-            UIFactory.Button("Quit", row, "Quit", Quit, 26, P.Button, TextAnchor.MiddleCenter);
+            UIFactory.Button("Again", row, "Try again", () => again = true, 30, P.Accent * 0.75f, TextAnchor.MiddleCenter);
+            UIFactory.Button("Menu", row, "Main menu", () => menu = true, 30, P.Button, TextAnchor.MiddleCenter);
             if (AutoPlay)
             {
-                yield return SnapNextFrame("results");
+                yield return SnapNextFrame("ending_buttons");
                 yield return new WaitForSeconds(0.5f);
                 Debug.Log("[Autoplay] ending=" + Log.ending + " log=" + Log.Save());
                 Application.Quit();
                 yield break;
             }
-            while (!again) yield return null;
+            while (!again && !menu) yield return null;
+            if (again) { Log.Add("end", "choice", "try_again"); TryAgain(); yield break; }
+            Log.Add("end", "choice", "menu"); Restart();
+        }
+
+        /// <summary>A new run of the story from the start (same player, so no consent or questionnaire again).</summary>
+        void TryAgain()
+        {
+            StopFlow();
             StartCoroutine(HubAvailable() ? HubFlow() : StoryFlow(Scenario.start, true));
         }
 
@@ -993,7 +1004,7 @@ namespace HealthChoices.Game
             {
                 if (AutoReady()) pick = rng.Next(options.Count);
                 for (int i = 0; i < options.Count && i < 9; i++)
-                    if (!DebugMenu.IsOpen && (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i))) pick = i;
+                    if (!DebugMenu.InputBlocked && (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i))) pick = i;
                 yield return null;
             }
             result(pick);
@@ -1011,7 +1022,7 @@ namespace HealthChoices.Game
             for (int v = c.min; v <= c.max; v += step)
             {
                 var k = v;
-                UIFactory.Button("V" + v, row, v + (c.unit ?? ""), () => pick = k, 24, P.Button, TextAnchor.MiddleCenter);
+                UIFactory.Tight(UIFactory.Button("V" + v, row, v + (c.unit ?? ""), () => pick = k, 24, P.Button, TextAnchor.MiddleCenter));
             }
             while (pick < 0) { if (AutoReady()) pick = c.min + step * rng.Next(0, (c.max - c.min) / step + 1); yield return null; }
             result(pick);
@@ -1046,7 +1057,7 @@ namespace HealthChoices.Game
             overlays.Show(HubMode && look.overlay == "car" ? null : look.overlay, look.overlayTitle, TextOf(n));
             sceneText.gameObject.SetActive(!overlays.Visible);
             phaseText.gameObject.SetActive(!overlays.Visible || overlays.Kind == "car");
-            if (newPhase) StartCoroutine(CaptionIn());
+            if (newPhase || sceneCardGroup.alpha < 0.01f) StartCoroutine(CaptionIn());
         }
 
         IEnumerator CaptionIn()
@@ -1068,17 +1079,18 @@ namespace HealthChoices.Game
             var hp = State.Get("HP");
             if (stage.gameObject.activeSelf || lastHp < 0) fx.SetHp(hp, GameState.HpMax, lastHp < 0 ? 0 : hp - lastHp);
             lastHp = hp;
-            hpLabel.text = Scenario?.hpLabel ?? "HP";
-            hpValue.text = hp.ToString();
-            hpFill.fillAmount = hp / (float)GameState.HpMax;
-            hpFill.color = hp >= 8 ? P.Good : hp >= 4 ? P.Accent : P.Danger;
+            TopBar.Instance?.SetHp(hp, GameState.HpMax, Scenario?.hpLabel ?? "Health");
 
             string Rel(int x) => x >= 2 ? "Trusting" : x >= 1 ? "Friendly" : x <= -2 ? "Hostile" : x < 0 ? "Cold" : "Neutral";
-            var s = $"<b>Evidence</b>  {State.Get("EVID")}\n<b>Privacy</b>  {State.Get("PRIV")}\n<b>Respect</b>  {State.Get("RESP")}\n" +
-                    $"<b>Arrogance</b>  {State.Get("ARRO")}\n<b>Clarity</b>  {State.Get("CLARITY")}%\n";
-            foreach (var k in State.vars.Keys.Where(k => k.StartsWith("REL_")))
-                s += $"\n<b>{SpeakerName(k.Substring(4))}</b>  {Rel(State.Get(k))}";
-            countersText.text = s;
+            TopBar.Instance?.SetStats(new List<TopBar.Stat>
+            {
+                new TopBar.Stat { key = "EVID", label = "Evidence", value = State.Get("EVID"), tip = "Evidence: checking facts and reliable sources" },
+                new TopBar.Stat { key = "PRIV", label = "Privacy", value = State.Get("PRIV"), tip = "Privacy: protecting your health data" },
+                new TopBar.Stat { key = "RESP", label = "Respect", value = State.Get("RESP"), tip = "Respect: listening to other people's ways" },
+                new TopBar.Stat { key = "ARRO", label = "Arrogance", value = State.Get("ARRO"), invert = true, tip = "Arrogance: dismissing others (lower is better)" },
+                new TopBar.Stat { key = "CLARITY", label = "Clarity", value = State.Get("CLARITY"), percent = true, tip = "Clarity: how well you understand what is happening" },
+            }, State.vars.Keys.Where(k => k.StartsWith("REL_"))
+                .Select(k => new TopBar.Rel { name = SpeakerName(k.Substring(4)), state = Rel(State.Get(k)), level = State.Get(k) }).ToList());
         }
 
         void ShowFeedback(Dictionary<string, int> deltas, string header)
@@ -1218,7 +1230,7 @@ namespace HealthChoices.Game
             overlays.Build(stage);
 
             // Location caption (top centre): phase, node type, scene description
-            var sceneCard = UIFactory.Rect("SceneCard", stage).Place(new Vector2(0.26f, 0.62f), new Vector2(0.74f, 0.975f));
+            var sceneCard = UIFactory.Rect("SceneCard", stage).Place(new Vector2(0.36f, 0.62f), new Vector2(0.64f, 0.975f)); // between the top bars
             sceneCardGroup = sceneCard.gameObject.AddComponent<CanvasGroup>();
             sceneCardGroup.blocksRaycasts = false;
             UIFactory.VLayout(sceneCard.gameObject, 2, 0, TextAnchor.UpperCenter);
@@ -1227,33 +1239,15 @@ namespace HealthChoices.Game
             typeText = UIFactory.Shadow(UIFactory.Label("Type", sceneCard, "", 20, new Color(1, 1, 1, 0.75f), TextAnchor.UpperCenter, FontStyle.Bold), 2, 0.9f);
             sceneText = UIFactory.Shadow(UIFactory.Label("SceneText", sceneCard, "", 26, new Color(0.9f, 0.92f, 0.96f, 0.92f), TextAnchor.UpperCenter, FontStyle.Italic), 2, 1f);
 
-            // HP (top left)
-            var hud = UIFactory.RoundPanel("HUD", stage, new Color(0.02f, 0.03f, 0.06f, 0.72f)).rectTransform;
-            hud.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -136), new Vector2(450, -30));
-            var heart = UIFactory.IconImage("Heart", hud, "heart-pulse", P.Danger, 44);
-            heart.rectTransform.anchorMin = heart.rectTransform.anchorMax = new Vector2(0, 1);
-            heart.rectTransform.anchoredPosition = new Vector2(46, -38);
-            hpLabel = UIFactory.Label("HpLabel", hud, "Your HP", 24, P.Muted, TextAnchor.UpperLeft, FontStyle.Bold);
-            hpLabel.rectTransform.Place(new Vector2(0, 1), new Vector2(1, 1), new Vector2(82, -52), new Vector2(-80, -22));
-            hpValue = UIFactory.Label("HpValue", hud, "", 56, P.Text, TextAnchor.UpperRight);
-            hpValue.font = UIFactory.TitleFont;
-            hpValue.rectTransform.Place(new Vector2(0, 1), new Vector2(1, 1), new Vector2(240, -66), new Vector2(-22, -4));
-            var hpBg = UIFactory.RoundPanel("HpBar", hud, new Color(1, 1, 1, 0.1f), 0.4f);
-            hpBg.rectTransform.Place(new Vector2(0, 0), new Vector2(1, 0), new Vector2(22, 18), new Vector2(-22, 38));
-            hpFill = UIFactory.Panel("Fill", hpBg.transform, P.Good);
-            hpFill.rectTransform.Fill(3);
-            MakeFilled(hpFill);
+            // HP (top left) lives in the top bar, with quests, stats, sound and the menu button
+            var bar = TopBar.Create(transform);
+            hpLabel = bar.HpLabel; hpValue = bar.HpValue; hpFill = bar.HpFill;
 
-            // Feedback strips (right, under the counters)
-            feedbackRoot = UIFactory.Rect("Feedback", stage).Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-470, -820), new Vector2(-30, -440));
+            // Feedback strips (right, under the stats panel; moved in Update to follow its height)
+            feedbackRoot = UIFactory.Rect("Feedback", stage).Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-472, -572), new Vector2(-32, -188));
             UIFactory.VLayout(feedbackRoot.gameObject, 8, 0, TextAnchor.UpperRight);
 
-            // Counters (top right)
-            countersPanel = UIFactory.RoundPanel("Counters", stage, new Color(0.02f, 0.03f, 0.06f, 0.72f)).rectTransform;
-            countersPanel.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-330, -420), new Vector2(-30, -30));
-            countersText = UIFactory.Label("Text", countersPanel, "", 22, P.Text);
-            countersText.rectTransform.Fill(20);
-            UIFactory.Label("Hint", countersPanel, "Tab: hide", 16, P.Muted, TextAnchor.LowerRight).rectTransform.Fill(12);
+            // Counters (top right) live in the top bar's stats bar (TopBar.SetStats)
 
             // Choices (centre)
             choicesRoot = UIFactory.Rect("Choices", stage).Place(new Vector2(0.24f, 0), new Vector2(0.76f, 0), new Vector2(0, 310), new Vector2(0, 720));
@@ -1305,7 +1299,7 @@ namespace HealthChoices.Game
             fx.BuildFront(root, stage);
 
             toastPanel = UIFactory.RoundPanel("Toast", root, new Color(0.1f, 0.07f, 0.02f, 0.94f)).rectTransform;
-            toastPanel.Place(new Vector2(0.3f, 1), new Vector2(0.7f, 1), new Vector2(0, -230), new Vector2(0, -150));
+            toastPanel.Place(new Vector2(0.3f, 1), new Vector2(0.7f, 1), new Vector2(0, -292), new Vector2(0, -212));
             toastText = UIFactory.Label("Text", toastPanel, "", 28, P.Accent, TextAnchor.MiddleCenter, FontStyle.Bold);
             toastText.rectTransform.Fill(10);
             toastPanel.gameObject.SetActive(false);

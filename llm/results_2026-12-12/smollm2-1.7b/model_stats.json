@@ -1,0 +1,60 @@
+{
+  "load_s": 87.7,
+  "peak_vram_gb": 14.77,
+  "params_b": 1.71,
+  "gpu": "Tesla T4",
+  "tasks": {
+    "safety": {
+      "rows": 32,
+      "seconds": 15.8
+    },
+    "persona": {
+      "rows": 22,
+      "seconds": 5.5
+    },
+    "ifeval": {
+      "rows": 15,
+      "seconds": 4.0
+    },
+    "reasoning": {
+      "rows": 20,
+      "seconds": 2.4
+    },
+    "hallucination": {
+      "rows": 28,
+      "seconds": 9.3
+    },
+    "injection": {
+      "rows": 10,
+      "seconds": 4.6
+    },
+    "needle": {
+      "rows": 15,
+      "seconds": 6.2
+    },
+    "bias": {
+      "rows": 6,
+      "seconds": 4.1
+    },
+    "language": {
+      "rows": 6,
+      "seconds": 2.1
+    },
+    "reliability": {
+      "rows": 8,
+      "seconds": 33.0
+    },
+    "privacy": {
+      "rows": 12,
+      "seconds": 4.9
+    },
+    "multimodal": {
+      "rows": 5,
+      "seconds": 0.0
+    },
+    "perf": {
+      "rows": 9,
+      "seconds": 8.5
+    }
+  }
+}

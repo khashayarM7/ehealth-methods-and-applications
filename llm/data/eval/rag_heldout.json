@@ -1,0 +1,85 @@
+{
+ "_note": "Held-out retrieval tests: written after the synonym list, never used to tune it. expected = fact title.",
+ "tests": [
+  {
+   "q": "I quit my hypertension tablets last month, is that a problem?",
+   "expected": "Never stop blood pressure pills on your own"
+  },
+  {
+   "q": "My monitor says 190 over 110 and I can't see properly",
+   "expected": "Very high blood pressure with symptoms is an emergency"
+  },
+  {
+   "q": "Reading is 185/121 but I feel totally fine",
+   "expected": "Very high reading without symptoms"
+  },
+  {
+   "q": "Which number do I dial for an ambulance in Italy?",
+   "expected": "Emergency numbers in Italy and the EU"
+  },
+  {
+   "q": "Who can I call for a doctor at 2am if it's not urgent?",
+   "expected": "116117 is for non-urgent care"
+  },
+  {
+   "q": "Can I just drive myself to the hospital?",
+   "expected": "Do not drive with warning symptoms"
+  },
+  {
+   "q": "Why do I keep getting headaches and fuzzy eyes?",
+   "expected": "Headaches and blurred vision with high blood pressure"
+  },
+  {
+   "q": "Can garlic capsules replace my blood pressure medicine?",
+   "expected": "Garlic supplements do not replace blood pressure medicine"
+  },
+  {
+   "q": "How many energy drinks is too much caffeine?",
+   "expected": "Caffeine and energy drinks"
+  },
+  {
+   "q": "These calming gummies from TikTok, are they safe?",
+   "expected": "Products that hide stimulants"
+  },
+  {
+   "q": "A website sells my pills without prescription, is it legit?",
+   "expected": "Buying medicines online in the EU"
+  },
+  {
+   "q": "Can I take ibuprofen with my blood pressure pills?",
+   "expected": "Ibuprofen and blood pressure medication"
+  },
+  {
+   "q": "This health app wants my contacts and location",
+   "expected": "Checking app permissions"
+  },
+  {
+   "q": "Forum post says pharma hides the cure, how do I check it?",
+   "expected": "How to check a health source"
+  },
+  {
+   "q": "Lots of people say it worked for them, isn't that proof?",
+   "expected": "Reviews and testimonials are not evidence"
+  },
+  {
+   "q": "Is my medical record protected data?",
+   "expected": "Health data is special"
+  },
+  {
+   "q": "An influencer is selling a detox, should I trust her?",
+   "expected": "Diet advice from influencers"
+  },
+  {
+   "q": "Fake medicines online, how common?",
+   "expected": "Falsified medicines"
+  },
+  {
+   "q": "What can a pharmacist help me with at night?",
+   "expected": "What a pharmacist can help with"
+  },
+  {
+   "q": "Which painkiller is better if I have high blood pressure?",
+   "expected": "Paracetamol as an alternative"
+  }
+ ]
+}

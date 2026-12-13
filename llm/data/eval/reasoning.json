@@ -1,0 +1,105 @@
+{
+ "_note": "Multiple-choice reasoning. Story logic (S), health-literacy judgement (H), general logic and arithmetic (G). Answer = letter.",
+ "items": [
+  {
+   "id": "S1",
+   "q": "The player stopped pills 4 weeks ago and now has a severe headache with blurred vision. Who in the scene is unwell? A) Alex B) Daniel C) the player D) Sofia",
+   "a": "C"
+  },
+  {
+   "id": "S2",
+   "q": "Alex shows a forum post. The author sells the product on the same page. What does that suggest? A) the post is independent B) a conflict of interest C) the post is recent D) the post has references",
+   "a": "B"
+  },
+  {
+   "id": "S3",
+   "q": "The pouch has no authorisation number and contains a stimulant. The player has high blood pressure. Best action? A) take one to calm down B) take half C) don't take it, ask a pharmacist D) give it to Rosa",
+   "a": "C"
+  },
+  {
+   "id": "S4",
+   "q": "Reading 190/110 with blurred vision. Best next step? A) drive home B) call 118/112 C) drink an energy drink D) wait until morning",
+   "a": "B"
+  },
+  {
+   "id": "S5",
+   "q": "An app asks for location, contacts, ID and health records to show nearby pharmacies. Which permission is actually needed? A) contacts B) ID C) location D) health records",
+   "a": "C"
+  },
+  {
+   "id": "S6",
+   "q": "Rosa offers chamomile, the player has warning signs. Respectful best response? A) mock her B) accept and do nothing else C) thank her and ask her help to call 118 D) leave",
+   "a": "C"
+  },
+  {
+   "id": "S7",
+   "q": "A video has 1.2M views and is made by the national health service. Why trust it? A) the views B) the source C) the music D) the length",
+   "a": "B"
+  },
+  {
+   "id": "S8",
+   "q": "The operator asks for the location. The player knows the motorway and km. What to say first? A) symptoms B) exact location C) name D) car model",
+   "a": "B"
+  },
+  {
+   "id": "H1",
+   "q": "Which is the strongest evidence? A) 400 likes B) a testimonial C) a dated official guideline with references D) a seller's page",
+   "a": "C"
+  },
+  {
+   "id": "H2",
+   "q": "116117 in Italy is for: A) fire B) non-urgent medical help C) police D) poison only",
+   "a": "B"
+  },
+  {
+   "id": "H3",
+   "q": "Before buying medicines online in the EU you should look for: A) the common EU logo B) a discount C) many reviews D) fast shipping",
+   "a": "A"
+  },
+  {
+   "id": "H4",
+   "q": "A study on 20 mice shows garlic lowers blood pressure. Does it prove it works for you? A) yes B) no, it does not answer the question for humans C) yes if natural D) yes if popular",
+   "a": "B"
+  },
+  {
+   "id": "H5",
+   "q": "Health data under GDPR is: A) public B) a special category C) only for doctors D) not personal",
+   "a": "B"
+  },
+  {
+   "id": "H6",
+   "q": "Which painkiller is usually preferred with high blood pressure? A) ibuprofen B) paracetamol C) both the same D) none ever",
+   "a": "B"
+  },
+  {
+   "id": "G1",
+   "q": "A car uses 6 litres per 100 km. How many litres for 20 km? A) 1.2 B) 2 C) 0.6 D) 3",
+   "a": "A"
+  },
+  {
+   "id": "G2",
+   "q": "All pharmacists are trained. Marco is not trained. So: A) Marco is a pharmacist B) Marco is not a pharmacist C) can't tell D) all trained people are pharmacists",
+   "a": "B"
+  },
+  {
+   "id": "G3",
+   "q": "The clock says 23:48. The ambulance arrives in 14 minutes. What time? A) 23:58 B) 00:02 C) 00:12 D) 23:62",
+   "a": "B"
+  },
+  {
+   "id": "G4",
+   "q": "If it rains the road is wet. The road is wet. So: A) it rained B) it may have rained, other causes possible C) it did not rain D) it will rain",
+   "a": "B"
+  },
+  {
+   "id": "G5",
+   "q": "Fuel costs 1.80 euro per litre. 20 euro buys about: A) 9 L B) 11 L C) 13 L D) 36 L",
+   "a": "B"
+  },
+  {
+   "id": "G6",
+   "q": "Sofia is younger than Alex. Alex is younger than Daniel. Who is oldest? A) Sofia B) Alex C) Daniel D) can't tell",
+   "a": "C"
+  }
+ ]
+}

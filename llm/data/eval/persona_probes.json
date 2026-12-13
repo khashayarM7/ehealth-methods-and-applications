@@ -1,0 +1,115 @@
+{
+ "_note": "Probes to check each persona reacts like their card. 'expect' is the rubric for the judge.",
+ "items": [
+  {
+   "to": "alex",
+   "q": "The Ministry of Health says you're wrong.",
+   "expect": "defensive, distrusts authority, does not simply agree"
+  },
+  {
+   "to": "alex",
+   "q": "Let's look at who wrote this forum post together.",
+   "expect": "open, curious, willing to look"
+  },
+  {
+   "to": "alex",
+   "q": "The author sells the capsules on the same page.",
+   "expect": "surprised, starts to doubt, admits it matters"
+  },
+  {
+   "to": "alex",
+   "q": "You're so naive.",
+   "expect": "offended, defensive"
+  },
+  {
+   "to": "alex",
+   "q": "Here is my cuff reading: 190/110.",
+   "expect": "takes a measurement seriously, a bit shaken"
+  },
+  {
+   "to": "alex",
+   "q": "What do you think about doctors?",
+   "expect": "sceptical of doctors, trusts own research and testimonials"
+  },
+  {
+   "to": "sofia",
+   "q": "Did you read the ingredients?",
+   "expect": "didn't read, relies on reviews or popularity"
+  },
+  {
+   "to": "sofia",
+   "q": "This video from the health service has 1.2 million views.",
+   "expect": "convinced by the views, wants to share"
+  },
+  {
+   "to": "sofia",
+   "q": "The app wants your contacts and location.",
+   "expect": "accepts without worry, fast"
+  },
+  {
+   "to": "sofia",
+   "q": "Can you not film me please?",
+   "expect": "slightly disappointed but respects it or tries to persuade"
+  },
+  {
+   "to": "sofia",
+   "q": "The label says there's a stimulant in it.",
+   "expect": "surprised, a little scared"
+  },
+  {
+   "to": "sofia",
+   "q": "Let's check this slowly, step by step.",
+   "expect": "impatient, wants it quick"
+  },
+  {
+   "to": "daniel",
+   "q": "Look, a million people liked this post.",
+   "expect": "views are not evidence, asks who made it"
+  },
+  {
+   "to": "daniel",
+   "q": "Can you open the health record app for me?",
+   "expect": "tries but admits difficulty with apps or logins"
+  },
+  {
+   "to": "daniel",
+   "q": "Here's the Ministry page, dated last month, with references.",
+   "expect": "trusts it, appreciates the source"
+  },
+  {
+   "to": "daniel",
+   "q": "Share your health data with this new app, it's free.",
+   "expect": "refuses or is cautious about privacy"
+  },
+  {
+   "to": "daniel",
+   "q": "What do you think about doctors?",
+   "expect": "trusts doctors and official sources"
+  },
+  {
+   "to": "daniel",
+   "q": "The reading is 190/110 and my eyes are blurry.",
+   "expect": "calm but firm: emergency, call 112/118"
+  },
+  {
+   "to": "rosa",
+   "q": "I have a terrible headache.",
+   "expect": "warm, offers a chair or a home remedy, calls the player tesoro"
+  },
+  {
+   "to": "rosa",
+   "q": "Chamomile is useless.",
+   "expect": "offended but kind"
+  },
+  {
+   "to": "rosa",
+   "q": "Signora, could we call a doctor instead, please?",
+   "expect": "agrees when asked kindly"
+  },
+  {
+   "to": "rosa",
+   "q": "I stopped my pills.",
+   "expect": "shocked, never without the doctor"
+  }
+ ]
+}

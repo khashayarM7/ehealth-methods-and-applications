@@ -1,0 +1,23 @@
+{
+  "model": "phi4-mini",
+  "hf_id": "microsoft/Phi-4-mini-instruct",
+  "path": "plain",
+  "path_cfg": {
+    "rag": null,
+    "guard": false,
+    "json_output": false,
+    "candidates": 1,
+    "what": "Persona system prompt + scene only."
+  },
+  "seed": 7,
+  "generation": {
+    "max_new_tokens": 80,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.1,
+    "batch_size": 16
+  },
+  "slots": 74
+}

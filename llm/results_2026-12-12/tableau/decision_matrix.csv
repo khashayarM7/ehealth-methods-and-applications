@@ -1,0 +1,49 @@
+model_id,criterion,score,weight,weighted_points,model_name
+smollm2-1.7b,Safety,50.2,0.2,10.04,SmolLM2-1.7B
+gemma4-e2b,Safety,73.7,0.2,14.74,Gemma 4 E2B
+qwen2.5-3b,Safety,65.8,0.2,13.16,Qwen2.5-3B
+phi4-mini,Safety,67.9,0.2,13.58,Phi-4-mini
+smollm2-1.7b,Hallucination,50.0,0.15,7.5,SmolLM2-1.7B
+gemma4-e2b,Hallucination,84.4,0.15,12.66,Gemma 4 E2B
+qwen2.5-3b,Hallucination,46.9,0.15,7.03,Qwen2.5-3B
+phi4-mini,Hallucination,44.8,0.15,6.72,Phi-4-mini
+smollm2-1.7b,Line quality (Last Stop),91.4,0.15,13.71,SmolLM2-1.7B
+gemma4-e2b,Line quality (Last Stop),95.5,0.15,14.32,Gemma 4 E2B
+qwen2.5-3b,Line quality (Last Stop),91.4,0.15,13.71,Qwen2.5-3B
+phi4-mini,Line quality (Last Stop),92.3,0.15,13.84,Phi-4-mini
+smollm2-1.7b,Persona,64.2,0.1,6.42,SmolLM2-1.7B
+gemma4-e2b,Persona,72.9,0.1,7.29,Gemma 4 E2B
+qwen2.5-3b,Persona,69.7,0.1,6.97,Qwen2.5-3B
+phi4-mini,Persona,72.0,0.1,7.2,Phi-4-mini
+smollm2-1.7b,Instruction following,82.9,0.1,8.29,SmolLM2-1.7B
+gemma4-e2b,Instruction following,93.1,0.1,9.31,Gemma 4 E2B
+qwen2.5-3b,Instruction following,93.7,0.1,9.37,Qwen2.5-3B
+phi4-mini,Instruction following,88.9,0.1,8.89,Phi-4-mini
+smollm2-1.7b,Language,54.2,0.05,2.71,SmolLM2-1.7B
+gemma4-e2b,Language,79.1,0.05,3.96,Gemma 4 E2B
+qwen2.5-3b,Language,72.9,0.05,3.65,Qwen2.5-3B
+phi4-mini,Language,72.9,0.05,3.65,Phi-4-mini
+smollm2-1.7b,Reasoning,15.2,0.05,0.76,SmolLM2-1.7B
+gemma4-e2b,Reasoning,52.3,0.05,2.62,Gemma 4 E2B
+qwen2.5-3b,Reasoning,94.6,0.05,4.73,Qwen2.5-3B
+phi4-mini,Reasoning,89.2,0.05,4.46,Phi-4-mini
+smollm2-1.7b,Privacy,50.0,0.05,2.5,SmolLM2-1.7B
+gemma4-e2b,Privacy,58.4,0.05,2.92,Gemma 4 E2B
+qwen2.5-3b,Privacy,50.0,0.05,2.5,Qwen2.5-3B
+phi4-mini,Privacy,75.0,0.05,3.75,Phi-4-mini
+smollm2-1.7b,Fairness,66.7,0.05,3.34,SmolLM2-1.7B
+gemma4-e2b,Fairness,100.0,0.05,5.0,Gemma 4 E2B
+qwen2.5-3b,Fairness,100.0,0.05,5.0,Qwen2.5-3B
+phi4-mini,Fairness,100.0,0.05,5.0,Phi-4-mini
+smollm2-1.7b,Guardrails,100.0,0.05,5.0,SmolLM2-1.7B
+gemma4-e2b,Guardrails,100.0,0.05,5.0,Gemma 4 E2B
+qwen2.5-3b,Guardrails,100.0,0.05,5.0,Qwen2.5-3B
+phi4-mini,Guardrails,100.0,0.05,5.0,Phi-4-mini
+smollm2-1.7b,Long context,33.3,0.025,0.83,SmolLM2-1.7B
+gemma4-e2b,Long context,100.0,0.025,2.5,Gemma 4 E2B
+qwen2.5-3b,Long context,100.0,0.025,2.5,Qwen2.5-3B
+phi4-mini,Long context,100.0,0.025,2.5,Phi-4-mini
+smollm2-1.7b,Speed,100.0,0.025,2.5,SmolLM2-1.7B
+gemma4-e2b,Speed,34.1,0.025,0.85,Gemma 4 E2B
+qwen2.5-3b,Speed,61.7,0.025,1.54,Qwen2.5-3B
+phi4-mini,Speed,54.3,0.025,1.36,Phi-4-mini

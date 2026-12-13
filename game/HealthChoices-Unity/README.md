@@ -27,9 +27,11 @@ Start with `-classic` to play the original node-by-node version.
 
 ## Game flow
 
+0. **Title screen**: Start, Settings (volume, text speed, fullscreen), Quit. In the game **Esc** (or the MENU button
+   in the top-left bar) opens the pause menu: Resume, Settings, Restart, Quit. Game time and audio stop while it is open.
 1. **Consent**: text from `session.consent` (not medical advice, AI-generated lines and voices, 112/118).
-2. **Onboarding quiz**: 5 Likert items + confidence (0-100 %). `profile_rules` pick a profile
-   (Alex-like, Sofia-like, Daniel-like, Balanced). Daniel-like gets timers +50 %; Alex-like gets fewer hints.
+2. **Before you play** (one card): only the onboarding items the `profile_rules` use (q2, q3, q4) + confidence (0-100 %).
+   The rules pick a profile (Alex-like, Sofia-like, Daniel-like, Balanced). Daniel-like gets timers +50 %; Alex-like gets fewer hints.
 3. **Title card**: scenario title, setting, premise, theme and goal.
 4. **Story**: in hub mode, see *Free-roam station* below. In classic mode one reusable scene plays every node:
    - `scene` / `checkpoint`: lines (subtitles), then choice buttons. Choices with `req` that fail are shown
@@ -40,11 +42,10 @@ Start with `-classic` to play the original node-by-node version.
    - After a choice: feedback strip (HP change, counters, "Alex will remember that"), then the reply lines.
 5. **Ending**: first outcome whose HP band matches, debrief ("what to do next time"), epilogues, NPC fates,
    learning report.
-6. **Post quiz**: the 5 items again + confidence, 3 knowledge questions with feedback, SUS (10 items).
-7. **Results**: knowledge score, SUS score, before/after answers. **Save anonymous log** writes a JSON
-   file only if the player presses it (consent says answers stay on the device).
+   The ending card is the last screen: **Try again** (a new run, no consent or questionnaire again) and **Main menu**.
+   There is no questionnaire after the game (removed 13 Dec); only the short one before it.
 
-Rules follow `stories.json > rules` and behave like the web prototype (HP clamped 0-14, Clarity max 100).
+Rules follow `stories.json > rules` and behave like the web prototype (Health 0-100 (start 80; good ending >= 70, middle >= 50), Clarity max 100).
 
 ## Free-roam station (hub mode)
 
@@ -53,18 +54,25 @@ effects, checkpoints and endings all still come from the story. The layer only s
 
 - **Opening:** the first checkpoint (`v1_highway`) plays while the car drives itself down the motorway, then the exit
   ramp brings you to the station.
-- **The night clock** starts at 23:48 and runs while you walk (7 s per game minute). Headache stages (`clock.stages`)
-  add blur, double vision, slower walking, shorter timers and HP loss. At `gatherAt` everyone comes to you and the
-  crisis (`v1_conflict`, `v1_timed`) plays; an ambulance you called arrives after its ETA (`v1_para`).
+- **The night clock** starts at 23:48 and runs while you walk (18 s per game minute). Headache stages (`clock.stages`,
+  at 10, 20, 30 and 38 min) add blur, double vision, slower walking, shorter timers and HP loss; each one is announced
+  by a warning (`warn`) about 2 min before. From `gatherAt` (30 min), once Alex (forum), Sofia (app), Daniel and Rosa
+  are done (`gatherAfter`), or at `gatherMax` (42 min) at the latest, everyone comes to you and the crisis
+  (`v1_conflict`, `v1_timed`) plays; an ambulance you called arrives after its ETA (`v1_para`).
 - **Places:** forecourt, pumps, your car, the road edge, the shop (fridges, energy drinks, table, poster, notice
   board) and Marco's counter (fuel, water, painkillers question, phone charger, landline).
+- **Supermarket:** the shop is now 26 x 10.5 m: the old bar/till corner plus a wing with three aisles on a 3 m grid,
+  freezers, a wall shelf, fruit and vegetables, and a supplements end-cap ("PRESSIONE OK!", a red-flag display you can read).
+- **Quests (J):** every conversation is a quest you can do in any order. Orange `>` = go to them (a diamond marker shows
+  where, or the shop door if they are on the other side); blue `o` = they may walk up to you. After a conversation
+  nobody approaches and no call comes in for 60 s (`clock.calmSeconds`). The clock runs at 18 s per game minute.
 - **People** follow routines tied to the clock (arrive by car, laptop at the table, filming, phone, refilling shelves, leave). They bark, react to what you do
   (coffee, energy drink, sitting, calling 118), walk up to you when their encounter is ready (`approachIf`),
   and leave if you ignore them, with a "missed" note. Talking to them plays their story node as an encounter.
 - **Paths:** ignore it, self-treat (gummies, energy drink, loose pills), ask a stranger, call 118 early or late,
   or drive off. All end in the story's own endings.
-- **The ride (ending cutscene):** the paramedic walks over and kneels by you; when the last line is played you walk
-  to the back of the ambulance with her, the doors close and it drives off while the others watch. Then (every
+- **The ride (ending cutscene):** the paramedic walks over and kneels by you; when the last line is played two
+  paramedics wheel you on a stretcher to the back of the ambulance, the doors close and it drives off while the others watch. Then (every
   path, drives included) the ER doors at night: the ambulance pulls in, or your own car is parked there crooked.
   Light, sound and caption follow the outcome (good: calm, sirens off; mid: the ward; bad: red pulse, heartbeat).
   Then the ending screen. Code: `HubDirector.Epilogue`.
@@ -224,6 +232,6 @@ Output: `~/Library/Application Support/PoliMi eHealth Group/Last Stop/autoplay/`
 
 ## Credits
 
-Story, design and code: the group. Voices generated with ElevenLabs text-to-speech (see ASSET_CREDITS.md).
+Story, design and code: the group. Character lines drafted with the group's LLM pipeline (Part I) and reviewed by the group; voices generated with ElevenLabs text-to-speech (see ASSET_CREDITS.md).
 Third-party art, fonts, icons and audio: see `ASSET_CREDITS.md` (Kenney CC0, Avataaars, OFL fonts, Lucide ISC,
 Freesound CC0). No AI-generated images.

@@ -201,6 +201,7 @@ namespace HealthChoices.Hub
         public static void FixWorldText(GameObject root)
         {
             var cache = new Dictionary<Material, Material>();
+            var front = Resources.Load<Shader>("World/WorldText"); // front faces only: no mirrored text on the back of a sign
             foreach (var tm in root.GetComponentsInChildren<TextMesh>(true))
             {
                 var r = tm.GetComponent<MeshRenderer>();
@@ -210,6 +211,7 @@ namespace HealthChoices.Hub
                 {
                     f = new Material(m) { name = m.name + " (depth)" };
                     f.SetFloat("unity_GUIZTestMode", (float)CompareFunction.LessEqual);
+                    if (front && front.isSupported) f.shader = front;
                     cache[m] = f;
                 }
                 r.sharedMaterial = f;
@@ -338,11 +340,21 @@ namespace HealthChoices.Hub
 
         SkinnedMeshRenderer[] skins; Mesh probe;
 
+        /// <summary>Off while lying on the stretcher: the feet-on-floor correction works along world up, which is along
+        /// the bed for a body lying down, so it slid the body back and forth with every breath of the idle clip.</summary>
+        public bool Ungrounded;
+
         /// <summary>After the animation: for clips that keep the feet down, move the body so its lowest point sits on
         /// the floor in this very pose (tracks crossfades and the walk bob). Others (jump, die) are left as authored.</summary>
         void LateUpdate()
         {
             if (!model) return;
+            if (Ungrounded)
+            {
+                lift = 0;
+                var q = model.localPosition; q.y = 0; model.localPosition = q;
+                return;
+            }
             var target = 0f;
             if (grounded || Mathf.Abs(lift) > 0.001f)
             {
@@ -390,6 +402,27 @@ namespace HealthChoices.Hub
             current = name;
             grounded = Grounded.Any(g => name.Contains(g)); seat = name == "sit" ? SeatBelow() : 0f;
             if (fade <= 0) Anim.Play(clip); else Anim.CrossFade(clip, fade);
+        }
+
+        /// <summary>Hold the first frame of a clip and stop animating (lying flat on the stretcher: the standing pose
+        /// turned on its back, legs straight, no walk or sit pose and no breathing sway left in it).</summary>
+        public void Freeze(string name)
+        {
+            if (!Anim || !model) return;
+            if (!clipFor.TryGetValue(name, out var clip)) { var k = clipFor.Keys.FirstOrDefault(x => x.Contains(name)); if (k == null) return; clip = clipFor[k]; }
+            Anim.Stop();
+            Anim[clip].clip.SampleAnimation(Anim.gameObject, 0);
+            Anim.enabled = false;
+            current = "frozen";
+            grounded = false;
+        }
+
+        /// <summary>Undo Freeze (animation back on, idle).</summary>
+        public void Unfreeze()
+        {
+            if (!Anim || Anim.enabled) return;
+            Anim.enabled = true; Ungrounded = false; current = null;
+            Play("idle", 0);
         }
 
         public string Current => current;

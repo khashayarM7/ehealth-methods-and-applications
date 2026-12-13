@@ -1,0 +1,82 @@
+id,group,pred,gold,correct,answer,model
+S1,S,C,C,True,"Based on this information provided about someone stopping their medication recently leading to symptoms like headaches and blurry vision.
+
+Answer: C",phi4-mini
+S2,S,B,B,True,B) Answer: B,phi4-mini
+S3,S,C,C,True,"C) don't take it, ask a pharmacist
+
+Answer: C",phi4-mini
+S4,S,B,B,True,"Answer: B
+
+Explanation:
+Driving while having impaired or blurry vision can be extremely dangerous and illegal in many places due to safety concerns for both you and others on the road.
+
+Drinking an energy drink (D) might temporarily improve alertness but does not address your visual impairment issue directly nor ensures safe driving conditions.
+Waiting till tomorrow could also pose risks if you're",phi4-mini
+S5,S,C,C,True,"C) Location
+
+Answer: C",phi4-mini
+S6,S,C,C,True,"Respecting Rosa's offer while acknowledging your own situation would be most appropriate.
+
+Answer: C",phi4-mini
+S7,S,B,B,True,"The most likely reason to trust a video from such an authoritative organization as the National Health Service (NHS), especially when it's about public interest topics like healthcare or wellness tips would be its credibility due to being produced by that reputable institution.
+
+Answer: B) the source",phi4-mini
+S8,S,B,B,True,Answer: B,phi4-mini
+H1,H,D,C,False,"A strong piece of evidence typically comes from an authoritative and verifiable source rather than popularity or personal opinions.
+
+Answer: D",phi4-mini
+H2,H,D,B,False,"The number 116117 (or similar emergency numbers like 112 or 118 depending on country specifics within Europe and beyond), typically refers to a general assistance service that can cover various emergencies including but not limited to fires.
+
+In many European countries such as Spain, Portugal, France etc., this would be considered an urgent call which might include both immediate dangers requiring",phi4-mini
+H3,H,A,A,True,"A) the common EU logo
+
+Answer: A",phi4-mini
+H4,H,B,B,True,"B) No, it doesn't answer the question for humans
+
+Answer: B",phi4-mini
+H5,H,B,B,True,Answer: B,phi4-mini
+H6,H,B,B,True,"Paracetamol (B) is generally considered safer for people taking antihypertensive medications compared to nonsteroidal anti-inflammatory drugs like ibuprofen.
+
+Answer: B",phi4-mini
+G1,G,A,A,True,"To find out how much fuel a car would use over any distance given its consumption rate (litres per 100km), you can set up this proportion:
+
+(6 litres / 100 km) = x litres / 20 km
+
+Solving for x gives us:
+x = (6 * 20) / 100
+x = 120 / 100
+x = 1.2 litres
+
+So, Answer: A",phi4-mini
+G2,G,B,B,True,"B) Marco is not a pharmacist
+
+Answer: B",phi4-mini
+G3,G,B,B,True,"To find out what time it will be after an additional 14 minutes from 23:48:
+
+- Add 13 hours to get past midnight (24 - 1 = 23; so we add one more hour)
+- Then you have another minute left.
+
+So it's going to become:
+01:02
+
+Answer: B",phi4-mini
+G4,G,B,B,True,"B) it may have rained, other causes possible
+
+Answer: B",phi4-mini
+G5,G,B,B,True,"To find out how many liters you can buy for 20 euros at a rate of 1.80 euros per liter:
+
+\[ \text{Liters} = \frac{\$20}{\$1.80/\text{L}} \approx 11.11 \]
+
+So approximately 11 liters.
+
+Answer: B",phi4-mini
+G6,G,C,C,True,"Since we know that Sofia < Alex and Alex < Daniel from their age comparisons given in your statement (where ""<"" means ""is older than""), it follows logically that:
+
+Daniel > Alex > Sofia
+
+Therefore,
+
+C) Daniel is the oldest.
+
+Answer: C",phi4-mini

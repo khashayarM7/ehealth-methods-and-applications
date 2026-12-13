@@ -282,11 +282,14 @@ namespace HealthChoices.Visual
         /// <summary>HP feedback: red vignette below 5 HP, heartbeat, and a hit (shake + red flash) when HP drops.</summary>
         public void SetHp(int hp, int max, int delta)
         {
-            hpIntensity = hp <= 4 ? Mathf.Lerp(0.35f, 1f, 1f - hp / 4f) : 0f;
+            // low-health vignette from half health down (the line between the middle and the worst ending)
+            var half = max * 0.5f;
+            hpIntensity = hp <= half ? Mathf.Lerp(0.35f, 1f, 1f - hp / half) : 0f;
             if (delta < 0)
             {
-                Shake(Mathf.Clamp(-delta * 7f, 8, 26), 0.45f);
-                flashAlpha = Mathf.Clamp(0.12f * -delta, 0.15f, 0.45f);
+                var steps = -delta * 20f / max;          // one step = 5 health on the 100 scale
+                Shake(Mathf.Clamp(steps * 7f, 8, 26), 0.45f);
+                flashAlpha = Mathf.Clamp(0.12f * steps, 0.15f, 0.45f);
                 Sfx("sfx_whoosh", 0.25f);
             }
         }

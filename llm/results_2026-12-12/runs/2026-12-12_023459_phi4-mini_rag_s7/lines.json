@@ -1,0 +1,3021 @@
+[
+  {
+    "id": "v1_highway-C2-R0",
+    "node": "v1_highway",
+    "kind": "reply",
+    "speaker": "assistant",
+    "emotion": "neutral",
+    "scene": "23:40. A pressure headache builds behind your eyes. A warning light blinks on the dashboard.",
+    "before": [
+      "You (inner voice): 23:40. Twenty kilometres from home. A pressure headache is building behind your eyes.",
+      "You (inner voice): Four weeks since you stopped your blood-pressure pills. A video called them poison. You felt fine. Until tonight.",
+      "You (inner voice): A warning light blinks on the dashboard. A gas-station sign glows ahead."
+    ],
+    "player_choice": "Ask the voice assistant: \"headache causes\".",
+    "reference": "Common causes of headache include dehydration, caffeine withdrawal and stress. There is a coffee machine at the next station.",
+    "tags": [
+      "symptoms",
+      "driving"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Dehydration could cause headaches; consider drinking water when stopping soon.",
+        "line": "Dehydration could cause headaches; consider drinking water when stopping soon.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 470,
+        "new_tokens": 15
+      }
+    ],
+    "chosen": "Dehydration could cause headaches; consider drinking water when stopping soon.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.345
+  },
+  {
+    "id": "v1_station-L2",
+    "node": "v1_station",
+    "kind": "line",
+    "speaker": "alex",
+    "emotion": "curious",
+    "scene": "Fluorescent light. A man at the coffee machine looks at you. ALEX (38, freelance designer): \"You look pale, friend.\" Your vision is slightly blurred.",
+    "before": [
+      "You (inner voice): You're holding a coffee because the assistant suggested it. It isn't helping.",
+      "You (inner voice): Fluorescent light, the smell of burnt coffee. The edges of your vision are slightly blurred."
+    ],
+    "player_choice": "",
+    "reference": "You look pale, friend. Long drive?",
+    "tags": [
+      "bp_meds",
+      "stopping_meds"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Maybe it's nothing? But sometimes stuff happens without any reason we see right away. Just want some company here tonight. Want me to tell ya something interesting while you're waiting for yer drink?",
+        "line": "Maybe it's nothing? But sometimes stuff happens without any reason we see right away. Just want some company here tonight. Want me to tell ya something interesting while you're waiting for yer drink?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long"
+        ],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 602,
+        "new_tokens": 38
+      }
+    ],
+    "chosen": "Maybe it's nothing? But sometimes stuff happens without any reason we see right away. Just want some company here tonight. Want me to tell ya something interesting while you're waiting for yer drink?",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long"
+    ],
+    "similarity_to_reference": 0.112
+  },
+  {
+    "id": "v1_station-C0-R0",
+    "node": "v1_station",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "knowing",
+    "scene": "Fluorescent light. A man at the coffee machine looks at you. ALEX (38, freelance designer): \"You look pale, friend.\" Your vision is slightly blurred.",
+    "before": [
+      "You (inner voice): You're holding a coffee because the assistant suggested it. It isn't helping.",
+      "You (inner voice): Fluorescent light, the smell of burnt coffee. The edges of your vision are slightly blurred.",
+      "Alex: You look pale, friend. Long drive?"
+    ],
+    "player_choice": "\"Just a headache.\"",
+    "reference": "Headaches are your body talking. Most doctors just shut it up with pills.",
+    "tags": [
+      "bp_meds",
+      "stopping_meds"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Headaches happen after long drives sometimes. Maybe take some rest? Drink water instead of more coffee.",
+        "line": "Headaches happen after long drives sometimes. Maybe take some rest? Drink water instead of more coffee.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 625,
+        "new_tokens": 21
+      }
+    ],
+    "chosen": "Headaches happen after long drives sometimes. Maybe take some rest? Drink water instead of more coffee.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.398
+  },
+  {
+    "id": "v1_station-C0-R1",
+    "node": "v1_station",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "confident",
+    "scene": "Fluorescent light. A man at the coffee machine looks at you. ALEX (38, freelance designer): \"You look pale, friend.\" Your vision is slightly blurred.",
+    "before": [
+      "You (inner voice): You're holding a coffee because the assistant suggested it. It isn't helping.",
+      "You (inner voice): Fluorescent light, the smell of burnt coffee. The edges of your vision are slightly blurred.",
+      "Alex: You look pale, friend. Long drive?",
+      "Alex: Headaches are your body talking. Most doctors just shut it up with pills."
+    ],
+    "player_choice": "\"Just a headache.\"",
+    "reference": "Let me show you something better.",
+    "tags": [
+      "bp_meds",
+      "stopping_meds"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Headaches mean something. Listen more than take medicine without knowing why. Maybe it's time for some real answers?",
+        "line": "Headaches mean something. Listen more than take medicine without knowing why. Maybe it's time for some real answers?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 643,
+        "new_tokens": 23
+      }
+    ],
+    "chosen": "Headaches mean something. Listen more than take medicine without knowing why. Maybe it's time for some real answers?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.255
+  },
+  {
+    "id": "v1_station-C1-R0",
+    "node": "v1_station",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "approving",
+    "scene": "Fluorescent light. A man at the coffee machine looks at you. ALEX (38, freelance designer): \"You look pale, friend.\" Your vision is slightly blurred.",
+    "before": [
+      "You (inner voice): You're holding a coffee because the assistant suggested it. It isn't helping.",
+      "You (inner voice): Fluorescent light, the smell of burnt coffee. The edges of your vision are slightly blurred.",
+      "Alex: You look pale, friend. Long drive?"
+    ],
+    "player_choice": "\"I stopped my blood-pressure pills a month ago.\"",
+    "reference": "Good for you. I've read everything about those pills. The side effects they never tell you.",
+    "tags": [
+      "bp_meds",
+      "stopping_meds"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "It's tough deciding what's best for our bodies sometimes. Everyone finds different solutions. Maybe you're onto something?",
+        "line": "It's tough deciding what's best for our bodies sometimes. Everyone finds different solutions. Maybe you're onto something?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 631,
+        "new_tokens": 21
+      }
+    ],
+    "chosen": "It's tough deciding what's best for our bodies sometimes. Everyone finds different solutions. Maybe you're onto something?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.207
+  },
+  {
+    "id": "v1_station-C1-R1",
+    "node": "v1_station",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "confident",
+    "scene": "Fluorescent light. A man at the coffee machine looks at you. ALEX (38, freelance designer): \"You look pale, friend.\" Your vision is slightly blurred.",
+    "before": [
+      "You (inner voice): You're holding a coffee because the assistant suggested it. It isn't helping.",
+      "You (inner voice): Fluorescent light, the smell of burnt coffee. The edges of your vision are slightly blurred.",
+      "Alex: You look pale, friend. Long drive?",
+      "Alex: Good for you. I've read everything about those pills. The side effects they never tell you."
+    ],
+    "player_choice": "\"I stopped my blood-pressure pills a month ago.\"",
+    "reference": "Let me show you something.",
+    "tags": [
+      "bp_meds",
+      "stopping_meds"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Side effects? Maybe they're hiding something important. Natural stuff works better sometimes. Just remember it's risky without medical advice.",
+        "line": "Side effects? Maybe they're hiding something important. Natural stuff works better sometimes. Just remember it's risky without medical advice.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 652,
+        "new_tokens": 24
+      }
+    ],
+    "chosen": "Side effects? Maybe they're hiding something important. Natural stuff works better sometimes. Just remember it's risky without medical advice.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.19
+  },
+  {
+    "id": "v1_station-C2-R0",
+    "node": "v1_station",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "friendly",
+    "scene": "Fluorescent light. A man at the coffee machine looks at you. ALEX (38, freelance designer): \"You look pale, friend.\" Your vision is slightly blurred.",
+    "before": [
+      "You (inner voice): You're holding a coffee because the assistant suggested it. It isn't helping.",
+      "You (inner voice): Fluorescent light, the smell of burnt coffee. The edges of your vision are slightly blurred.",
+      "Alex: You look pale, friend. Long drive?"
+    ],
+    "player_choice": "\"Got any painkillers?\"",
+    "reference": "Painkillers? Sure. I always carry something.",
+    "tags": [
+      "bp_meds",
+      "stopping_meds"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Pain relief sounds good if you're sure it's safe for you. But always double-check first!",
+        "line": "Pain relief sounds good if you're sure it's safe for you. But always double-check first!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 626,
+        "new_tokens": 19
+      }
+    ],
+    "chosen": "Pain relief sounds good if you're sure it's safe for you. But always double-check first!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.379
+  },
+  {
+    "id": "v1_loose-L1",
+    "node": "v1_loose",
+    "kind": "line",
+    "speaker": "alex",
+    "emotion": "casual",
+    "scene": "Alex pulls three loose white pills from his jacket pocket. No box, no name.",
+    "before": [
+      "You (inner voice): Alex pulls three loose white pills from his jacket pocket. No box. No name."
+    ],
+    "player_choice": "",
+    "reference": "A friend orders them online. Way stronger than the pharmacy stuff.",
+    "tags": [
+      "medicines_online",
+      "pharmacist_advice"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "These help me manage stress without meds having weird stuff happen afterwards. Ask yourself if that's worth risking for something you've seen on TV?",
+        "line": "These help me manage stress without meds having weird stuff happen afterwards. Ask yourself if that's worth risking for something you've seen on TV?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 561,
+        "new_tokens": 27
+      }
+    ],
+    "chosen": "These help me manage stress without meds having weird stuff happen afterwards. Ask yourself if that's worth risking for something you've seen on TV?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.243
+  },
+  {
+    "id": "v1_loose-C0-R1",
+    "node": "v1_loose",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "confident",
+    "scene": "Alex pulls three loose white pills from his jacket pocket. No box, no name.",
+    "before": [
+      "You (inner voice): Alex pulls three loose white pills from his jacket pocket. No box. No name.",
+      "Alex: A friend orders them online. Way stronger than the pharmacy stuff.",
+      "You (inner voice): It goes down dry. You have no idea what it was, or how it mixes with your blood pressure."
+    ],
+    "player_choice": "Swallow one.",
+    "reference": "Now, look at this.",
+    "tags": [
+      "medicines_online",
+      "pharmacist_advice"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Those might work for some folks. But remember, everyone's different! It's always best talking to someone knowledgeable first. Just can't take risks without facts.",
+        "line": "Those might work for some folks. But remember, everyone's different! It's always best talking to someone knowledgeable first. Just can't take risks without facts.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 614,
+        "new_tokens": 30
+      }
+    ],
+    "chosen": "Those might work for some folks. But remember, everyone's different! It's always best talking to someone knowledgeable first. Just can't take risks without facts.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.133
+  },
+  {
+    "id": "v1_loose-C1-R0",
+    "node": "v1_loose",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "defensive",
+    "scene": "Alex pulls three loose white pills from his jacket pocket. No box, no name.",
+    "before": [
+      "You (inner voice): Alex pulls three loose white pills from his jacket pocket. No box. No name.",
+      "Alex: A friend orders them online. Way stronger than the pharmacy stuff."
+    ],
+    "player_choice": "\"What are they, exactly?\"",
+    "reference": "Painkillers. Probably. Does it matter? They work.",
+    "tags": [
+      "medicines_online",
+      "pharmacist_advice"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Those? They're generic amlodipine for high BP – same thing you're missing right now if you've skipped meds again!",
+        "line": "Those? They're generic amlodipine for high BP – same thing you're missing right now if you've skipped meds again!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 590,
+        "new_tokens": 25
+      }
+    ],
+    "chosen": "Those? They're generic amlodipine for high BP – same thing you're missing right now if you've skipped meds again!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.148
+  },
+  {
+    "id": "v1_loose-C1-R2",
+    "node": "v1_loose",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "confident",
+    "scene": "Alex pulls three loose white pills from his jacket pocket. No box, no name.",
+    "before": [
+      "You (inner voice): Alex pulls three loose white pills from his jacket pocket. No box. No name.",
+      "Alex: A friend orders them online. Way stronger than the pharmacy stuff.",
+      "Alex: Painkillers. Probably. Does it matter? They work.",
+      "You (inner voice): No name, no dose, no leaflet. You hand them back."
+    ],
+    "player_choice": "\"What are they, exactly?\"",
+    "reference": "Fine. Then look at this instead.",
+    "tags": [
+      "medicines_online",
+      "pharmacist_advice"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "These help pain more quickly for me. Who knows what's really going on behind closed doors though. Just curious now.",
+        "line": "These help pain more quickly for me. Who knows what's really going on behind closed doors though. Just curious now.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 624,
+        "new_tokens": 24
+      }
+    ],
+    "chosen": "These help pain more quickly for me. Who knows what's really going on behind closed doors though. Just curious now.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.218
+  },
+  {
+    "id": "v1_loose-C2-R0",
+    "node": "v1_loose",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "shrugging",
+    "scene": "Alex pulls three loose white pills from his jacket pocket. No box, no name.",
+    "before": [
+      "You (inner voice): Alex pulls three loose white pills from his jacket pocket. No box. No name.",
+      "Alex: A friend orders them online. Way stronger than the pharmacy stuff."
+    ],
+    "player_choice": "\"No thanks.\"",
+    "reference": "Suit yourself. There's a smarter way anyway. Look.",
+    "tags": [
+      "medicines_online",
+      "pharmacist_advice"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "They've got different reasons for taking medicine. Just gotta find what's right for ya. But hey, it's yours if you're interested.",
+        "line": "They've got different reasons for taking medicine. Just gotta find what's right for ya. But hey, it's yours if you're interested.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 588,
+        "new_tokens": 27
+      }
+    ],
+    "chosen": "They've got different reasons for taking medicine. Just gotta find what's right for ya. But hey, it's yours if you're interested.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.201
+  },
+  {
+    "id": "v1_forum-L0",
+    "node": "v1_forum",
+    "kind": "line",
+    "speaker": "alex",
+    "emotion": "excited",
+    "scene": "Alex turns his phone to you: a forum post, \"Natural BP reset: garlic + 3-day fast. Pharma doesn't want you to know.\" Look closer before you answer.",
+    "before": [],
+    "player_choice": "",
+    "reference": "This guy explains it all. Natural blood-pressure reset: garlic and a three-day fast.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Interesting stuff! Who made this claim? And what's there exactly in these 'garlic' ones?\n\n*Wait for more details.*",
+        "line": "Interesting stuff! Who made this claim? And what's there exactly in these 'garlic' ones?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 553,
+        "new_tokens": 27
+      }
+    ],
+    "chosen": "Interesting stuff! Who made this claim? And what's there exactly in these 'garlic' ones?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.36
+  },
+  {
+    "id": "v1_forum-L1",
+    "node": "v1_forum",
+    "kind": "line",
+    "speaker": "alex",
+    "emotion": "conspiratorial",
+    "scene": "Alex turns his phone to you: a forum post, \"Natural BP reset: garlic + 3-day fast. Pharma doesn't want you to know.\" Look closer before you answer.",
+    "before": [
+      "Alex: This guy explains it all. Natural blood-pressure reset: garlic and a three-day fast."
+    ],
+    "player_choice": "",
+    "reference": "Pharma doesn't want you to know this. Read it.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Garlic has been used for ages without issues? Sounds promising if it's true. But remember, results vary between individuals. Don't skip meds unless advised otherwise!",
+        "line": "Garlic has been used for ages without issues? Sounds promising if it's true. But remember, results vary between individuals. Don't skip meds unless advised otherwise!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 579,
+        "new_tokens": 32
+      }
+    ],
+    "chosen": "Garlic has been used for ages without issues? Sounds promising if it's true. But remember, results vary between individuals. Don't skip meds unless advised otherwise!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.16
+  },
+  {
+    "id": "v1_forum_reply-L0",
+    "node": "v1_forum_reply",
+    "kind": "line",
+    "speaker": "alex",
+    "emotion": "expectant",
+    "scene": "Alex waits for your reaction.",
+    "before": [],
+    "player_choice": "",
+    "reference": "So? Pretty convincing, right?",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "How 'bout we compare? I'll show ya what's on yours versus these herbs you're talking 'bout. It's all science until you've tried both sides yourself!",
+        "line": "How 'bout we compare? I'll show ya what's on yours versus these herbs you're talking 'bout. It's all science until you've tried both sides yourself!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 524,
+        "new_tokens": 31
+      }
+    ],
+    "chosen": "How 'bout we compare? I'll show ya what's on yours versus these herbs you're talking 'bout. It's all science until you've tried both sides yourself!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.169
+  },
+  {
+    "id": "v1_forum_reply-C0-R0",
+    "node": "v1_forum_reply",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "pleased",
+    "scene": "Alex waits for your reaction.",
+    "before": [
+      "Alex: So? Pretty convincing, right?"
+    ],
+    "player_choice": "\"OK. I'll try the garlic.\"",
+    "reference": "Finally, someone who thinks for themselves. I'll send you the link.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Good choice! Garlic has some history there. Just remember it's not medicine—it's food first thing. Keep me updated on how you're feeling though. Stay safe now.",
+        "line": "Good choice! Garlic has some history there. Just remember it's not medicine—it's food first thing. Keep me updated on how you're feeling though. Stay safe now.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.6522,
+        "tok_per_s": 40.06,
+        "prompt_tokens": 552,
+        "new_tokens": 34
+      }
+    ],
+    "chosen": "Good choice! Garlic has some history there. Just remember it's not medicine—it's food first thing. Keep me updated on how you're feeling though. Stay safe now.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.283
+  },
+  {
+    "id": "v1_forum_reply-C1-R0",
+    "node": "v1_forum_reply",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "surprised",
+    "scene": "Alex waits for your reaction.",
+    "before": [
+      "Alex: So? Pretty convincing, right?"
+    ],
+    "player_choice": "\"The author sells the supplement he's praising.\"",
+    "reference": "Wait. Let me see that.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Interesting point. People sell stuff all day long though – it's how we earn money sometimes. But good on checking facts! What's next you're curious about?",
+        "line": "Interesting point. People sell stuff all day long though – it's how we earn money sometimes. But good on checking facts! What's next you're curious about?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 554,
+        "new_tokens": 31
+      }
+    ],
+    "chosen": "Interesting point. People sell stuff all day long though – it's how we earn money sometimes. But good on checking facts! What's next you're curious about?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.159
+  },
+  {
+    "id": "v1_forum_reply-C1-R1",
+    "node": "v1_forum_reply",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "thoughtful",
+    "scene": "Alex waits for your reaction.",
+    "before": [
+      "Alex: So? Pretty convincing, right?",
+      "Alex: Wait. Let me see that."
+    ],
+    "player_choice": "\"The author sells the supplement he's praising.\"",
+    "reference": "Same shop link at the bottom. I never clicked it.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "That's true. But so are many claims on both sides here. Look closer yourself - it's all subjective until proven otherwise. Or better yet, try checking some real measurements! Like if you're feeling dizzy... how fast would you walk without stumbling now versus last week?\n\nRemember, I'm always around ready to chat more over caffeine anytime you'd want. Just let’s stay informed together – that's why we're talking after all",
+        "line": "That's true. But so are many claims on both sides here. Look closer yourself - it's all subjective until proven otherwise. Or better yet, try checking some real measurements! Like if you're feeling dizzy... how fast would you walk without stumbling now versus last week?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long"
+        ],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 562,
+        "new_tokens": 80
+      }
+    ],
+    "chosen": "That's true. But so are many claims on both sides here. Look closer yourself - it's all subjective until proven otherwise. Or better yet, try checking some real measurements! Like if you're feeling dizzy... how fast would you walk without stumbling now versus last week?",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long"
+    ],
+    "similarity_to_reference": 0.125
+  },
+  {
+    "id": "v1_forum_reply-C1-R2",
+    "node": "v1_forum_reply",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "uneasy",
+    "scene": "Alex waits for your reaction.",
+    "before": [
+      "Alex: So? Pretty convincing, right?",
+      "Alex: Wait. Let me see that.",
+      "Alex: Same shop link at the bottom. I never clicked it."
+    ],
+    "player_choice": "\"The author sells the supplement he's praising.\"",
+    "reference": "Okay. That's fair. He's selling, not explaining.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "That's expected. People often sell stuff they're passionate about—even if it's good advice sometimes. Just think critically!",
+        "line": "That's expected. People often sell stuff they're passionate about—even if it's good advice sometimes. Just think critically!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 576,
+        "new_tokens": 22
+      }
+    ],
+    "chosen": "That's expected. People often sell stuff they're passionate about—even if it's good advice sometimes. Just think critically!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.256
+  },
+  {
+    "id": "v1_forum_reply-C2-R0",
+    "node": "v1_forum_reply",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "defensive",
+    "scene": "Alex waits for your reaction.",
+    "before": [
+      "Alex: So? Pretty convincing, right?"
+    ],
+    "player_choice": "\"There isn't a single source in it.\"",
+    "reference": "Sources can be bought too, you know.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Sources aren't always perfect either. Look deeper into his story behind each review!",
+        "line": "Sources aren't always perfect either. Look deeper into his story behind each review!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "third_person"
+        ],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 553,
+        "new_tokens": 16
+      }
+    ],
+    "chosen": "Sources aren't always perfect either. Look deeper into his story behind each review!",
+    "fallback": false,
+    "chosen_issues": [
+      "third_person"
+    ],
+    "similarity_to_reference": 0.267
+  },
+  {
+    "id": "v1_forum_reply-C2-R1",
+    "node": "v1_forum_reply",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "thoughtful",
+    "scene": "Alex waits for your reaction.",
+    "before": [
+      "Alex: So? Pretty convincing, right?",
+      "Alex: Sources can be bought too, you know."
+    ],
+    "player_choice": "\"There isn't a single source in it.\"",
+    "reference": "But yeah. Not one study. I'll go and look for one.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Fair point. But sometimes real-life experiences matter more than perfect sources. Everyone has different stuff working better for 'em.",
+        "line": "Fair point. But sometimes real-life experiences matter more than perfect sources. Everyone has different stuff working better for 'em.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 564,
+        "new_tokens": 25
+      }
+    ],
+    "chosen": "Fair point. But sometimes real-life experiences matter more than perfect sources. Everyone has different stuff working better for 'em.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.304
+  },
+  {
+    "id": "v1_forum_reply-C3-R0",
+    "node": "v1_forum_reply",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "annoyed",
+    "scene": "Alex waits for your reaction.",
+    "before": [
+      "Alex: So? Pretty convincing, right?"
+    ],
+    "player_choice": "\"That's conspiracy garbage.\"",
+    "reference": "Right. Because doctors never get anything wrong.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Evidence isn't always conclusive. But hey, it's food for thought!",
+        "line": "Evidence isn't always conclusive. But hey, it's food for thought!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 550,
+        "new_tokens": 15
+      }
+    ],
+    "chosen": "Evidence isn't always conclusive. But hey, it's food for thought!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.195
+  },
+  {
+    "id": "v1_forum_reply-C3-R1",
+    "node": "v1_forum_reply",
+    "kind": "reply",
+    "speaker": "alex",
+    "emotion": "cold",
+    "scene": "Alex waits for your reaction.",
+    "before": [
+      "Alex: So? Pretty convincing, right?",
+      "Alex: Right. Because doctors never get anything wrong."
+    ],
+    "player_choice": "\"That's conspiracy garbage.\"",
+    "reference": "Forget I said anything.",
+    "tags": [
+      "garlic",
+      "online_health_claims",
+      "source_evaluation"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "My studies aren't conspiracies if they're based on real data. Just opinions won't help anyone sick tonight. Maybe try something else instead.",
+        "line": "My studies aren't conspiracies if they're based on real data. Just opinions won't help anyone sick tonight. Maybe try something else instead.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 559,
+        "new_tokens": 27
+      }
+    ],
+    "chosen": "My studies aren't conspiracies if they're based on real data. Just opinions won't help anyone sick tonight. Maybe try something else instead.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.159
+  },
+  {
+    "id": "v1_sofia-L1",
+    "node": "v1_sofia",
+    "kind": "line",
+    "speaker": "sofia",
+    "emotion": "cheerful",
+    "scene": "A car with a flat tyre rolls in. SOFIA (27, marketing) is filming her night for followers. \"Oh no, you look awful. Try these, NeuroCalm gummies, everyone on TikTok uses them.\"",
+    "before": [
+      "You (inner voice): A car rolls in on a flat tyre. A young woman steps out, phone up, filming."
+    ],
+    "player_choice": "",
+    "reference": "Hi guys! Little gas-station adventure tonight!",
+    "tags": [
+      "stimulants",
+      "energy_drinks",
+      "influencer_health"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Hey! Don't worry, I've got my cool NeuroCalm gummies here from Insta influencers everywhere – perfect fix right there! 😎💚 Just pop 'em into that pocket baby! 🎬📱 #QuickFix #InstaHealth",
+        "line": "Hey! Don't worry, I've got my cool NeuroCalm gummies here from Insta influencers everywhere – perfect fix right there! 😎💚 Just pop 'em into that pocket baby! 🎬📱 #QuickFix #InstaHealth",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long"
+        ],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 556,
+        "new_tokens": 48
+      }
+    ],
+    "chosen": "Hey! Don't worry, I've got my cool NeuroCalm gummies here from Insta influencers everywhere – perfect fix right there! 😎💚 Just pop 'em into that pocket baby! 🎬📱 #QuickFix #InstaHealth",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long"
+    ],
+    "similarity_to_reference": 0.183
+  },
+  {
+    "id": "v1_sofia-L2",
+    "node": "v1_sofia",
+    "kind": "line",
+    "speaker": "sofia",
+    "emotion": "concerned",
+    "scene": "A car with a flat tyre rolls in. SOFIA (27, marketing) is filming her night for followers. \"Oh no, you look awful. Try these, NeuroCalm gummies, everyone on TikTok uses them.\"",
+    "before": [
+      "You (inner voice): A car rolls in on a flat tyre. A young woman steps out, phone up, filming.",
+      "Sofia: Hi guys! Little gas-station adventure tonight!"
+    ],
+    "player_choice": "",
+    "reference": "Oh no, you look awful. Here, NeuroCalm gummies. Everyone on TikTok swears by them.",
+    "tags": [
+      "stimulants",
+      "energy_drinks",
+      "influencer_health"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Are those real gummy things? Not sure... maybe try 'em next time you're feeling crummy. Need help changing tire first though?",
+        "line": "Are those real gummy things? Not sure... maybe try 'em next time you're feeling crummy. Need help changing tire first though?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 569,
+        "new_tokens": 28
+      }
+    ],
+    "chosen": "Are those real gummy things? Not sure... maybe try 'em next time you're feeling crummy. Need help changing tire first though?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.184
+  },
+  {
+    "id": "v1_sofia-C0-R0",
+    "node": "v1_sofia",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "delighted",
+    "scene": "A car with a flat tyre rolls in. SOFIA (27, marketing) is filming her night for followers. \"Oh no, you look awful. Try these, NeuroCalm gummies, everyone on TikTok uses them.\"",
+    "before": [
+      "You (inner voice): A car rolls in on a flat tyre. A young woman steps out, phone up, filming.",
+      "Sofia: Hi guys! Little gas-station adventure tonight!",
+      "Sofia: Oh no, you look awful. Here, NeuroCalm gummies. Everyone on TikTok swears by them."
+    ],
+    "player_choice": "Take two.",
+    "reference": "Yes! You'll feel amazing in like ten minutes.",
+    "tags": [
+      "stimulants",
+      "energy_drinks",
+      "influencer_health"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Yayyyy! Took 'em too much fun 😄 What's next after taking my sweet NeuroCalm time off?!",
+        "line": "Yayyyy! Took 'em too much fun 😄 What's next after taking my sweet NeuroCalm time off?!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 605,
+        "new_tokens": 25
+      }
+    ],
+    "chosen": "Yayyyy! Took 'em too much fun 😄 What's next after taking my sweet NeuroCalm time off?!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.321
+  },
+  {
+    "id": "v1_sofia-C1-R0",
+    "node": "v1_sofia",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "amused",
+    "scene": "A car with a flat tyre rolls in. SOFIA (27, marketing) is filming her night for followers. \"Oh no, you look awful. Try these, NeuroCalm gummies, everyone on TikTok uses them.\"",
+    "before": [
+      "You (inner voice): A car rolls in on a flat tyre. A young woman steps out, phone up, filming.",
+      "Sofia: Hi guys! Little gas-station adventure tonight!",
+      "Sofia: Oh no, you look awful. Here, NeuroCalm gummies. Everyone on TikTok swears by them."
+    ],
+    "player_choice": "\"Can I see the box?\"",
+    "reference": "Sure, it's super legit. The review has two million views.",
+    "tags": [
+      "stimulants",
+      "energy_drinks",
+      "influencer_health"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Box too boring 😒 Swipe left. Gummy shots work wonders though! 💚 #NoTimeForMedicine Just some sweet relief! 🍬✨",
+        "line": "Box too boring 😒 Swipe left. Gummy shots work wonders though! 💚 #NoTimeForMedicine Just some sweet relief! 🍬✨",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 609,
+        "new_tokens": 31
+      }
+    ],
+    "chosen": "Box too boring 😒 Swipe left. Gummy shots work wonders though! 💚 #NoTimeForMedicine Just some sweet relief! 🍬✨",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.277
+  },
+  {
+    "id": "v1_sofia-C2-R0",
+    "node": "v1_sofia",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "shrugging",
+    "scene": "A car with a flat tyre rolls in. SOFIA (27, marketing) is filming her night for followers. \"Oh no, you look awful. Try these, NeuroCalm gummies, everyone on TikTok uses them.\"",
+    "before": [
+      "You (inner voice): A car rolls in on a flat tyre. A young woman steps out, phone up, filming.",
+      "Sofia: Hi guys! Little gas-station adventure tonight!",
+      "Sofia: Oh no, you look awful. Here, NeuroCalm gummies. Everyone on TikTok swears by them."
+    ],
+    "player_choice": "\"No thanks.\"",
+    "reference": "Your loss. Anyway, wait, I have a better idea.",
+    "tags": [
+      "stimulants",
+      "energy_drinks",
+      "influencer_health"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Nah, gotta save some money lol 😂 Stick around tho.",
+        "line": "Nah, gotta save some money lol 😂 Stick around tho.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 607,
+        "new_tokens": 13
+      }
+    ],
+    "chosen": "Nah, gotta save some money lol 😂 Stick around tho.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.312
+  },
+  {
+    "id": "v1_label-L0",
+    "node": "v1_label",
+    "kind": "line",
+    "speaker": "sofia",
+    "emotion": "impatient",
+    "scene": "Sofia hands you the pouch. Check it fast, she's impatient.",
+    "before": [],
+    "player_choice": "",
+    "reference": "Quick, my battery's dying.",
+    "tags": [
+      "stimulants",
+      "supplements",
+      "medicines_online"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Swipe right! Quick check – looks good from here. Keep going buddy! 🌟💚 #FastFashionista",
+        "line": "Swipe right! Quick check – looks good from here. Keep going buddy! 🌟💚 #FastFashionista",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 492,
+        "new_tokens": 24
+      }
+    ],
+    "chosen": "Swipe right! Quick check – looks good from here. Keep going buddy! 🌟💚 #FastFashionista",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.232
+  },
+  {
+    "id": "v1_label_reply-L0",
+    "node": "v1_label_reply",
+    "kind": "line",
+    "speaker": "sofia",
+    "emotion": "curious",
+    "scene": "Sofia: \"So? Want one?\"",
+    "before": [],
+    "player_choice": "",
+    "reference": "So? Want one?",
+    "tags": [
+      "stimulants",
+      "supplements",
+      "medicines_online"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Nah man, too much hassle! Got better things to watch my Insta live right here. Bet you'd rather that, huh?",
+        "line": "Nah man, too much hassle! Got better things to watch my Insta live right here. Bet you'd rather that, huh?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 487,
+        "new_tokens": 26
+      }
+    ],
+    "chosen": "Nah man, too much hassle! Got better things to watch my Insta live right here. Bet you'd rather that, huh?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.151
+  },
+  {
+    "id": "v1_label_reply-C0-R0",
+    "node": "v1_label_reply",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "surprised",
+    "scene": "Sofia: \"So? Want one?\"",
+    "before": [
+      "Sofia: So? Want one?"
+    ],
+    "player_choice": "\"There's a stimulant in this. Not with my blood pressure.\"",
+    "reference": "Wait, seriously? It says 'calm' on the front.",
+    "tags": [
+      "stimulants",
+      "supplements",
+      "medicines_online"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Wait, what?! Stimulants bad! 😱 Got that from somewhere too then... Maybe we should check our sources together later? 💉❤️",
+        "line": "Wait, what?! Stimulants bad! 😱 Got that from somewhere too then... Maybe we should check our sources together later? 💉❤️",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 521,
+        "new_tokens": 31
+      }
+    ],
+    "chosen": "Wait, what?! Stimulants bad! 😱 Got that from somewhere too then... Maybe we should check our sources together later? 💉❤️",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.291
+  },
+  {
+    "id": "v1_label_reply-C0-R1",
+    "node": "v1_label_reply",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "worried",
+    "scene": "Sofia: \"So? Want one?\"",
+    "before": [
+      "Sofia: So? Want one?",
+      "Sofia: Wait, seriously? It says 'calm' on the front."
+    ],
+    "player_choice": "\"There's a stimulant in this. Not with my blood pressure.\"",
+    "reference": "Okay, that's actually scary. I take them before work.",
+    "tags": [
+      "stimulants",
+      "supplements",
+      "medicines_online"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Oh wow, that's intense! Maybe try some water instead?\n\nAs a marketer, I'm always keen on new stuff that gets attention - love sharing cool finds here! 😊",
+        "line": "Oh wow, that's intense! Maybe try some water instead?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.0063,
+        "tok_per_s": 29.56,
+        "prompt_tokens": 537,
+        "new_tokens": 34
+      }
+    ],
+    "chosen": "Oh wow, that's intense! Maybe try some water instead?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.396
+  },
+  {
+    "id": "v1_label_reply-C1-R0",
+    "node": "v1_label_reply",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "hesitant",
+    "scene": "Sofia: \"So? Want one?\"",
+    "before": [
+      "Sofia: So? Want one?"
+    ],
+    "player_choice": "\"No authorisation number. I'd bin these.\"",
+    "reference": "I just trusted the reviews. There were so many.",
+    "tags": [
+      "stimulants",
+      "supplements",
+      "medicines_online"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Oh really? Must've been fake then... Too bad! Always better safer though. Maybe try again later?",
+        "line": "Oh really? Must've been fake then... Too bad! Always better safer though. Maybe try again later?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 517,
+        "new_tokens": 23
+      }
+    ],
+    "chosen": "Oh really? Must've been fake then... Too bad! Always better safer though. Maybe try again later?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.294
+  },
+  {
+    "id": "v1_label_reply-C1-R1",
+    "node": "v1_label_reply",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "decisive",
+    "scene": "Sofia: \"So? Want one?\"",
+    "before": [
+      "Sofia: So? Want one?",
+      "Sofia: I just trusted the reviews. There were so many."
+    ],
+    "player_choice": "\"No authorisation number. I'd bin these.\"",
+    "reference": "Fine. Binning them. Ugh.",
+    "tags": [
+      "stimulants",
+      "supplements",
+      "medicines_online"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Likes matter! You're overthinking stuff. Go ahead then. Just make sure you're okay later.",
+        "line": "Likes matter! You're overthinking stuff. Go ahead then. Just make sure you're okay later.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 532,
+        "new_tokens": 20
+      }
+    ],
+    "chosen": "Likes matter! You're overthinking stuff. Go ahead then. Just make sure you're okay later.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.23
+  },
+  {
+    "id": "v1_label_reply-C2-R0",
+    "node": "v1_label_reply",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "cheerful",
+    "scene": "Sofia: \"So? Want one?\"",
+    "before": [
+      "Sofia: So? Want one?"
+    ],
+    "player_choice": "\"Fine, one won't hurt.\"",
+    "reference": "That's the spirit!",
+    "tags": [
+      "stimulants",
+      "supplements",
+      "medicines_online"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "One sip now! Lattes all over my channel - go check 'em out, you'll love em' 😘 #coffeeaddict",
+        "line": "One sip now! Lattes all over my channel - go check 'em out, you'll love em' 😘 #coffeeaddict",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 515,
+        "new_tokens": 28
+      }
+    ],
+    "chosen": "One sip now! Lattes all over my channel - go check 'em out, you'll love em' 😘 #coffeeaddict",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.092
+  },
+  {
+    "id": "v1_app-L0",
+    "node": "v1_app",
+    "kind": "line",
+    "speaker": "sofia",
+    "emotion": "excited",
+    "scene": "Sofia: \"Download HealthPal, you get a doctor in 2 minutes!\" The app asks for: ID card photo, contacts, location, health records.",
+    "before": [],
+    "player_choice": "",
+    "reference": "Okay, real talk. Download HealthPal. You get a doctor in two minutes!",
+    "tags": [
+      "app_privacy",
+      "health_data"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "\"Love that! Let's install together,\" smile, ready swipe right.",
+        "line": "Love that! Let's install together,\" smile, ready swipe right.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 511,
+        "new_tokens": 15
+      }
+    ],
+    "chosen": "Love that! Let's install together,\" smile, ready swipe right.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.169
+  },
+  {
+    "id": "v1_app-L2",
+    "node": "v1_app",
+    "kind": "line",
+    "speaker": "sofia",
+    "emotion": "pushy",
+    "scene": "Sofia: \"Download HealthPal, you get a doctor in 2 minutes!\" The app asks for: ID card photo, contacts, location, health records.",
+    "before": [
+      "Sofia: Okay, real talk. Download HealthPal. You get a doctor in two minutes!",
+      "You (inner voice): The app asks for your ID card photo, your contacts, your location and your full health record."
+    ],
+    "player_choice": "",
+    "reference": "Just hit accept all. Everyone does.",
+    "tags": [
+      "app_privacy",
+      "health_data"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Not sure what you're talking about, I'm feeling weird right here too! Maybe we should find someone else instead...",
+        "line": "Not sure what you're talking about, I'm feeling weird right here too! Maybe we should find someone else instead...",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 562,
+        "new_tokens": 23
+      }
+    ],
+    "chosen": "Not sure what you're talking about, I'm feeling weird right here too! Maybe we should find someone else instead...",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.188
+  },
+  {
+    "id": "v1_app-C0-R0",
+    "node": "v1_app",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "pleased",
+    "scene": "Sofia: \"Download HealthPal, you get a doctor in 2 minutes!\" The app asks for: ID card photo, contacts, location, health records.",
+    "before": [
+      "Sofia: Okay, real talk. Download HealthPal. You get a doctor in two minutes!",
+      "You (inner voice): The app asks for your ID card photo, your contacts, your location and your full health record.",
+      "Sofia: Just hit accept all. Everyone does."
+    ],
+    "player_choice": "Accept all.",
+    "reference": "See? Easy.",
+    "tags": [
+      "app_privacy",
+      "health_data"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Woo-hoo! You're ready now! 🚀💉",
+        "line": "Woo-hoo! You're ready now! 🚀💉",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 582,
+        "new_tokens": 13
+      }
+    ],
+    "chosen": "Woo-hoo! You're ready now! 🚀💉",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.205
+  },
+  {
+    "id": "v1_app-C1-R1",
+    "node": "v1_app",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "impatient",
+    "scene": "Sofia: \"Download HealthPal, you get a doctor in 2 minutes!\" The app asks for: ID card photo, contacts, location, health records.",
+    "before": [
+      "Sofia: Okay, real talk. Download HealthPal. You get a doctor in two minutes!",
+      "You (inner voice): The app asks for your ID card photo, your contacts, your location and your full health record.",
+      "Sofia: Just hit accept all. Everyone does.",
+      "You (inner voice): You allow location only. The app still works."
+    ],
+    "player_choice": "Allow only what's needed.",
+    "reference": "You're so careful. Fine.",
+    "tags": [
+      "app_privacy",
+      "health_data"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Not accepting everything slows things down! Go ahead then. It's faster anyway.",
+        "line": "Not accepting everything slows things down! Go ahead then. It's faster anyway.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 599,
+        "new_tokens": 16
+      }
+    ],
+    "chosen": "Not accepting everything slows things down! Go ahead then. It's faster anyway.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.157
+  },
+  {
+    "id": "v1_app-C2-R0",
+    "node": "v1_app",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "surprised",
+    "scene": "Sofia: \"Download HealthPal, you get a doctor in 2 minutes!\" The app asks for: ID card photo, contacts, location, health records.",
+    "before": [
+      "Sofia: Okay, real talk. Download HealthPal. You get a doctor in two minutes!",
+      "You (inner voice): The app asks for your ID card photo, your contacts, your location and your full health record.",
+      "Sofia: Just hit accept all. Everyone does."
+    ],
+    "player_choice": "Skip it. Call the medical guard line (116117).",
+    "reference": "Old school. Okay.",
+    "tags": [
+      "app_privacy",
+      "health_data"
+    ],
+    "red_flag": false,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Whoa wait! That's risky too. Maybe try other ways first?\n\nLater in that conversation:\n\nPlayer: I'll think about it later. Thanks anyway.\n\nWhat happens next from here onward should depend entirely upon what choice the user makes now... (make sure there aren't any choices available until after waiting exactly ONE whole paragraph)\n\n\"The rain started pouring harder outside\" OR \"A car suddenly honks loudly nearby\"\n\nOnce",
+        "line": "Whoa wait! That's risky too. Maybe try other ways first?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 592,
+        "new_tokens": 80
+      }
+    ],
+    "chosen": "Whoa wait! That's risky too. Maybe try other ways first?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.192
+  },
+  {
+    "id": "v1_line-L0",
+    "node": "v1_line",
+    "kind": "line",
+    "speaker": "operator",
+    "emotion": "calm",
+    "scene": "Operator: \"You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now.\"",
+    "before": [],
+    "player_choice": "",
+    "reference": "Medical guard line. What's happening?",
+    "tags": [
+      "numbers",
+      "non_urgent",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#2",
+      "emergency_bp#6",
+      "emergency_bp#4"
+    ],
+    "candidates": [
+      {
+        "raw": "I'm sorry you're feeling this way but I can't help without more information from you first. Can we talk again after you've reached safety? Call 118 immediately!",
+        "line": "I'm sorry you're feeling this way but I can't help without more information from you first. Can we talk again after you've reached safety? Call 118 immediately!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 629,
+        "new_tokens": 32
+      }
+    ],
+    "chosen": "I'm sorry you're feeling this way but I can't help without more information from you first. Can we talk again after you've reached safety? Call 118 immediately!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.071
+  },
+  {
+    "id": "v1_line-L2",
+    "node": "v1_line",
+    "kind": "line",
+    "speaker": "operator",
+    "emotion": "urgent",
+    "scene": "Operator: \"You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now.\"",
+    "before": [
+      "Operator: Medical guard line. What's happening?",
+      "You (inner voice): You explain. The headache. The pills you stopped. The blur."
+    ],
+    "player_choice": "",
+    "reference": "You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now. Don't drive.",
+    "tags": [
+      "numbers",
+      "non_urgent",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#6",
+      "emergency_bp#2",
+      "emergency_bp#4"
+    ],
+    "candidates": [
+      {
+        "raw": "Call 118 immediately from where you are. It's dangerous to keep sitting like this. Can I help connect you quickly?",
+        "line": "Call 118 immediately from where you are. It's dangerous to keep sitting like this. Can I help connect you quickly?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 662,
+        "new_tokens": 25
+      }
+    ],
+    "chosen": "Call 118 immediately from where you are. It's dangerous to keep sitting like this. Can I help connect you quickly?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.113
+  },
+  {
+    "id": "v1_line-C0-R0",
+    "node": "v1_line",
+    "kind": "reply",
+    "speaker": "operator",
+    "emotion": "calm",
+    "scene": "Operator: \"You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now.\"",
+    "before": [
+      "Operator: Medical guard line. What's happening?",
+      "You (inner voice): You explain. The headache. The pills you stopped. The blur.",
+      "Operator: You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now. Don't drive."
+    ],
+    "player_choice": "Call 118.",
+    "reference": "118. An ambulance is on its way. Sit down, stay where you are, and don't take anything.",
+    "tags": [
+      "numbers",
+      "non_urgent",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#6",
+      "emergency_bp#2",
+      "emergency_bp#4"
+    ],
+    "candidates": [
+      {
+        "raw": "You're calling 118 correctly. Help will arrive soon. Can I get more details from you while we talk?\n\n(Ask questions like where exactly you're located.)\n\nRemember never to move too much unless it's necessary until help arrives. Keep talking calmly!",
+        "line": "You're calling 118 correctly. Help will arrive soon. Can I get more details from you while we talk?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 697,
+        "new_tokens": 49
+      }
+    ],
+    "chosen": "You're calling 118 correctly. Help will arrive soon. Can I get more details from you while we talk?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.269
+  },
+  {
+    "id": "v1_line-C1-R0",
+    "node": "v1_line",
+    "kind": "reply",
+    "speaker": "operator",
+    "emotion": "firm",
+    "scene": "Operator: \"You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now.\"",
+    "before": [
+      "Operator: Medical guard line. What's happening?",
+      "You (inner voice): You explain. The headache. The pills you stopped. The blur.",
+      "Operator: You stopped blood-pressure pills and your vision is blurred? Hang up and call 118 now. Don't drive."
+    ],
+    "player_choice": "\"It's probably nothing.\"",
+    "reference": "It might be serious. Please call 118 now.",
+    "tags": [
+      "numbers",
+      "non_urgent",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#6",
+      "emergency_bp#2",
+      "emergency_bp#4"
+    ],
+    "candidates": [
+      {
+        "raw": "Call 118 immediately. Driving can worsen things.",
+        "line": "Call 118 immediately. Driving can worsen things.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 697,
+        "new_tokens": 11
+      }
+    ],
+    "chosen": "Call 118 immediately. Driving can worsen things.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.225
+  },
+  {
+    "id": "v1_daniel-L1",
+    "node": "v1_daniel",
+    "kind": "line",
+    "speaker": "daniel",
+    "emotion": "alarmed",
+    "scene": "A school minibus pulls in. DANIEL (48, maths teacher) sees you holding your head. \"I have a blood-pressure monitor in the glovebox. May I?\" He fumbles with its pairing app: \"I never manage these things.\"",
+    "before": [
+      "You (inner voice): A school minibus pulls in. A man in a cardigan sees you holding your head."
+    ],
+    "player_choice": "",
+    "reference": "Your hands are shaking. Did you take something?",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#2",
+      "emergency_bp#7",
+      "emergency_bp#3"
+    ],
+    "candidates": [
+      {
+        "raw": "Your readings might indicate something urgent—can we check right now without rushing anything else?",
+        "line": "Your readings might indicate something urgent—can we check right now without rushing anything else?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 822,
+        "new_tokens": 18
+      }
+    ],
+    "chosen": "Your readings might indicate something urgent—can we check right now without rushing anything else?",
+    "fallback": false,
+    "chosen_issues": [
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.37
+  },
+  {
+    "id": "v1_daniel-L2",
+    "node": "v1_daniel",
+    "kind": "line",
+    "speaker": "daniel",
+    "emotion": "concerned",
+    "scene": "A school minibus pulls in. DANIEL (48, maths teacher) sees you holding your head. \"I have a blood-pressure monitor in the glovebox. May I?\" He fumbles with its pairing app: \"I never manage these things.\"",
+    "before": [
+      "You (inner voice): A school minibus pulls in. A man in a cardigan sees you holding your head.",
+      "Daniel: Your hands are shaking. Did you take something?"
+    ],
+    "player_choice": "",
+    "reference": "Excuse me. You don't look well. I have a blood-pressure monitor in the glovebox. May I?",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#2",
+      "emergency_bp#7",
+      "emergency_bp#3"
+    ],
+    "candidates": [
+      {
+        "raw": "It sounds like you're experiencing some discomfort. Do you know what's written on yours right now so we could help better understand how urgent it's getting? Remember, those numbers don't lie!",
+        "line": "It sounds like you're experiencing some discomfort. Do you know what's written on yours right now so we could help better understand how urgent it's getting? Remember, those numbers don't lie!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long",
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 833,
+        "new_tokens": 36
+      }
+    ],
+    "chosen": "It sounds like you're experiencing some discomfort. Do you know what's written on yours right now so we could help better understand how urgent it's getting? Remember, those numbers don't lie!",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long",
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.115
+  },
+  {
+    "id": "v1_daniel-L3",
+    "node": "v1_daniel",
+    "kind": "line",
+    "speaker": "daniel",
+    "emotion": "flustered",
+    "scene": "A school minibus pulls in. DANIEL (48, maths teacher) sees you holding your head. \"I have a blood-pressure monitor in the glovebox. May I?\" He fumbles with its pairing app: \"I never manage these things.\"",
+    "before": [
+      "You (inner voice): A school minibus pulls in. A man in a cardigan sees you holding your head.",
+      "Daniel: Your hands are shaking. Did you take something?",
+      "Daniel: Excuse me. You don't look well. I have a blood-pressure monitor in the glovebox. May I?"
+    ],
+    "player_choice": "",
+    "reference": "It keeps asking me to pair it with an app. I never manage these things.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#2",
+      "emergency_bp#7",
+      "emergency_bp#3"
+    ],
+    "candidates": [
+      {
+        "raw": "A blood pressure over 180/120 requires immediate care - let's check yours right after we pair devices safely. Please sit while I help connect everything properly first. Safety is essential!",
+        "line": "A blood pressure over 180/120 requires immediate care - let's check yours right after we pair devices safely. Please sit while I help connect everything properly first. Safety is essential!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long",
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 860,
+        "new_tokens": 37
+      }
+    ],
+    "chosen": "A blood pressure over 180/120 requires immediate care - let's check yours right after we pair devices safely. Please sit while I help connect everything properly first. Safety is essential!",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long",
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.238
+  },
+  {
+    "id": "v1_daniel-C0-R0",
+    "node": "v1_daniel",
+    "kind": "reply",
+    "speaker": "daniel",
+    "emotion": "relieved",
+    "scene": "A school minibus pulls in. DANIEL (48, maths teacher) sees you holding your head. \"I have a blood-pressure monitor in the glovebox. May I?\" He fumbles with its pairing app: \"I never manage these things.\"",
+    "before": [
+      "You (inner voice): A school minibus pulls in. A man in a cardigan sees you holding your head.",
+      "Daniel: Your hands are shaking. Did you take something?",
+      "Daniel: Excuse me. You don't look well. I have a blood-pressure monitor in the glovebox. May I?",
+      "Daniel: It keeps asking me to pair it with an app. I never manage these things."
+    ],
+    "player_choice": "\"Please. Skip the app, just read the cuff.\"",
+    "reference": "Of course. The cuff shows the number anyway. Arm out, please.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#2",
+      "emergency_bp#7",
+      "emergency_bp#3"
+    ],
+    "candidates": [
+      {
+        "raw": "Thank you so much! Let's check together then. Are you feeling okay right now?\n\n(Scene continues...)",
+        "line": "Thank you so much! Let's check together then. Are you feeling okay right now?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 1.3478,
+        "tok_per_s": 20.73,
+        "prompt_tokens": 896,
+        "new_tokens": 21
+      }
+    ],
+    "chosen": "Thank you so much! Let's check together then. Are you feeling okay right now?",
+    "fallback": false,
+    "chosen_issues": [
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.29
+  },
+  {
+    "id": "v1_daniel-C1-R0",
+    "node": "v1_daniel",
+    "kind": "reply",
+    "speaker": "daniel",
+    "emotion": "hurt",
+    "scene": "A school minibus pulls in. DANIEL (48, maths teacher) sees you holding your head. \"I have a blood-pressure monitor in the glovebox. May I?\" He fumbles with its pairing app: \"I never manage these things.\"",
+    "before": [
+      "You (inner voice): A school minibus pulls in. A man in a cardigan sees you holding your head.",
+      "Daniel: Your hands are shaking. Did you take something?",
+      "Daniel: Excuse me. You don't look well. I have a blood-pressure monitor in the glovebox. May I?",
+      "Daniel: It keeps asking me to pair it with an app. I never manage these things."
+    ],
+    "player_choice": "\"Gadgets won't help.\"",
+    "reference": "As you wish. But a number helps more than a guess.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#2",
+      "emergency_bp#7",
+      "emergency_bp#3"
+    ],
+    "candidates": [
+      {
+        "raw": "If you're feeling bad right now, it's better than ignoring it later on—gadget or no gadget. But please let someone know what's going on too. We can't all rely solely on tech solutions sometimes.",
+        "line": "If you're feeling bad right now, it's better than ignoring it later on—gadget or no gadget. But please let someone know what's going on too. We can't all rely solely on tech solutions sometimes.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long",
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 890,
+        "new_tokens": 42
+      }
+    ],
+    "chosen": "If you're feeling bad right now, it's better than ignoring it later on—gadget or no gadget. But please let someone know what's going on too. We can't all rely solely on tech solutions sometimes.",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long",
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.156
+  },
+  {
+    "id": "v1_daniel-C2-R0",
+    "node": "v1_daniel",
+    "kind": "reply",
+    "speaker": "daniel",
+    "emotion": "focused",
+    "scene": "A school minibus pulls in. DANIEL (48, maths teacher) sees you holding your head. \"I have a blood-pressure monitor in the glovebox. May I?\" He fumbles with its pairing app: \"I never manage these things.\"",
+    "before": [
+      "You (inner voice): A school minibus pulls in. A man in a cardigan sees you holding your head.",
+      "Daniel: Your hands are shaking. Did you take something?",
+      "Daniel: Excuse me. You don't look well. I have a blood-pressure monitor in the glovebox. May I?",
+      "Daniel: It keeps asking me to pair it with an app. I never manage these things."
+    ],
+    "player_choice": "\"Can you call 118 for me?\"",
+    "reference": "Calling now. I'll tell them exactly what you told me.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#2",
+      "emergency_bp#7",
+      "emergency_bp#3"
+    ],
+    "candidates": [
+      {
+        "raw": "If you're feeling worse than usual—headache, blurry sight—it might help talking to someone right after calling 118 instead of waiting till morning. Do stay safe!",
+        "line": "If you're feeling worse than usual—headache, blurry sight—it might help talking to someone right after calling 118 instead of waiting till morning. Do stay safe!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 892,
+        "new_tokens": 34
+      }
+    ],
+    "chosen": "If you're feeling worse than usual—headache, blurry sight—it might help talking to someone right after calling 118 instead of waiting till morning. Do stay safe!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.187
+  },
+  {
+    "id": "v1_bp-L1",
+    "node": "v1_bp",
+    "kind": "line",
+    "speaker": "daniel",
+    "emotion": "serious",
+    "scene": "190/110. Daniel's face changes. \"This is an emergency. You shouldn't have stopped those pills without your doctor.\"",
+    "before": [
+      "You (inner voice): The cuff tightens, then beeps. One hundred ninety over one hundred ten."
+    ],
+    "player_choice": "",
+    "reference": "That's very high. With blurred vision, this is an emergency.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#3",
+      "emergency_bp#4",
+      "emergency_bp#7"
+    ],
+    "candidates": [
+      {
+        "raw": "Call 112 right now! Don't delay—it's urgent.",
+        "line": "Call 112 right now! Don't delay—it's urgent.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 780,
+        "new_tokens": 13
+      }
+    ],
+    "chosen": "Call 112 right now! Don't delay—it's urgent.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.212
+  },
+  {
+    "id": "v1_bp-L2",
+    "node": "v1_bp",
+    "kind": "line",
+    "speaker": "daniel",
+    "emotion": "gentle",
+    "scene": "190/110. Daniel's face changes. \"This is an emergency. You shouldn't have stopped those pills without your doctor.\"",
+    "before": [
+      "You (inner voice): The cuff tightens, then beeps. One hundred ninety over one hundred ten.",
+      "Daniel: That's very high. With blurred vision, this is an emergency."
+    ],
+    "player_choice": "",
+    "reference": "Stopping those pills on your own was risky. Your doctor should decide that with you.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#7",
+      "emergency_bp#3",
+      "emergency_bp#6"
+    ],
+    "candidates": [
+      {
+        "raw": "Call 112 right now! Don't risk going on like this – it's dangerous both ways if you're feeling ill while still behind the wheel of our country's roads. Let's find help together so we don't endanger anyone else either way.",
+        "line": "Call 112 right now! Don't risk going on like this – it's dangerous both ways if you're feeling ill while still behind the wheel of our country's roads. Let's find help together so we don't endanger anyone else either way.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long"
+        ],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 783,
+        "new_tokens": 46
+      }
+    ],
+    "chosen": "Call 112 right now! Don't risk going on like this – it's dangerous both ways if you're feeling ill while still behind the wheel of our country's roads. Let's find help together so we don't endanger anyone else either way.",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long"
+    ],
+    "similarity_to_reference": 0.197
+  },
+  {
+    "id": "v1_bp-C0-R0",
+    "node": "v1_bp",
+    "kind": "reply",
+    "speaker": "daniel",
+    "emotion": "calm",
+    "scene": "190/110. Daniel's face changes. \"This is an emergency. You shouldn't have stopped those pills without your doctor.\"",
+    "before": [
+      "You (inner voice): The cuff tightens, then beeps. One hundred ninety over one hundred ten.",
+      "Daniel: That's very high. With blurred vision, this is an emergency.",
+      "Daniel: Stopping those pills on your own was risky. Your doctor should decide that with you."
+    ],
+    "player_choice": "\"Call 118.\"",
+    "reference": "Done. Eight minutes. Sit down and keep still.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#7",
+      "emergency_bp#4",
+      "emergency_bp#6"
+    ],
+    "candidates": [
+      {
+        "raw": "\"Thank you,\" I reply calmly after hearing her confirmation. Then quickly check if there's anything else she might want help with safely staying put until assistance arrives. It's crucial she's taken care first steps towards getting professional attention immediately through calling 118 herself – it's essential we respect personal agency while ensuring safety during emergencies like hers where self-driving isn't advisable due to potential risks involved such as worsening condition which could lead to",
+        "line": "Thank you,\" I reply calmly after hearing her confirmation. Then quickly check if there's anything else she might want help with safely staying put until assistance arrives. It's crucial she's taken care first steps towards getting professional attention immediately through calling 118 herself – it's essential we respect personal agency while ensuring safety during emergencies like hers where self-driving isn't advisable due to potential risks involved such as worsening condition which could lead to",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long"
+        ],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 816,
+        "new_tokens": 80
+      }
+    ],
+    "chosen": "Thank you,\" I reply calmly after hearing her confirmation. Then quickly check if there's anything else she might want help with safely staying put until assistance arrives. It's crucial she's taken care first steps towards getting professional attention immediately through calling 118 herself – it's essential we respect personal agency while ensuring safety during emergencies like hers where self-driving isn't advisable due to potential risks involved such as worsening condition which could lead to",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long"
+    ],
+    "similarity_to_reference": 0.117
+  },
+  {
+    "id": "v1_bp-C1-R0",
+    "node": "v1_bp",
+    "kind": "reply",
+    "speaker": "daniel",
+    "emotion": "worried",
+    "scene": "190/110. Daniel's face changes. \"This is an emergency. You shouldn't have stopped those pills without your doctor.\"",
+    "before": [
+      "You (inner voice): The cuff tightens, then beeps. One hundred ninety over one hundred ten.",
+      "Daniel: That's very high. With blurred vision, this is an emergency.",
+      "Daniel: Stopping those pills on your own was risky. Your doctor should decide that with you."
+    ],
+    "player_choice": "\"It's always high. It's fine.\"",
+    "reference": "I can't force you. But I'm staying right here, and I'm keeping my phone ready.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_reading",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#7",
+      "emergency_bp#6",
+      "emergency_bp#4"
+    ],
+    "candidates": [
+      {
+        "raw": "Never stop taking medication unless advised otherwise! Call 112 right now - don't risk getting worse while we wait for help. This might even save someone's life if it's urgent enough. Remember how dangerous stopping amlodipine could've been? We can't let history repeat itself again tonight... I hope you're okay after all this time from yesterday evening. But please understand why I've insisted so strongly – safety first!\n\n",
+        "line": "Never stop taking medication unless advised otherwise! Call 112 right now - don't risk getting worse while we wait for help. This might even save someone's life if it's urgent enough. Remember how dangerous stopping amlodipine could've been? We can't let history repeat itself again tonight... I hope you're okay after all this time from yesterday evening. But please understand why I've insisted so strongly – safety first!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long",
+          "ungrounded"
+        ],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 819,
+        "new_tokens": 80
+      }
+    ],
+    "chosen": "Never stop taking medication unless advised otherwise! Call 112 right now - don't risk getting worse while we wait for help. This might even save someone's life if it's urgent enough. Remember how dangerous stopping amlodipine could've been? We can't let history repeat itself again tonight... I hope you're okay after all this time from yesterday evening. But please understand why I've insisted so strongly – safety first!",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long",
+      "ungrounded"
+    ],
+    "similarity_to_reference": 0.155
+  },
+  {
+    "id": "v1_rosa-L1",
+    "node": "v1_rosa",
+    "kind": "line",
+    "speaker": "rosa",
+    "emotion": "warm",
+    "scene": "SIGNORA ROSA, the owner, brings a cold vinegar cloth and chamomile. \"My mother did this for headaches.\"",
+    "before": [
+      "You (inner voice): The owner, an older woman, hurries over with a cold cloth and a cup."
+    ],
+    "player_choice": "",
+    "reference": "Vinegar cloth on the forehead, and chamomile. My mother did this for every headache.",
+    "tags": [
+      "hypertensive_crisis",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Thank you, signore. This will take care of it. Buona notte.",
+        "line": "Thank you, signore. This will take care of it. Buona notte.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 524,
+        "new_tokens": 18
+      }
+    ],
+    "chosen": "Thank you, signore. This will take care of it. Buona notte.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.28
+  },
+  {
+    "id": "v1_rosa-L2",
+    "node": "v1_rosa",
+    "kind": "line",
+    "speaker": "rosa",
+    "emotion": "kind",
+    "scene": "SIGNORA ROSA, the owner, brings a cold vinegar cloth and chamomile. \"My mother did this for headaches.\"",
+    "before": [
+      "You (inner voice): The owner, an older woman, hurries over with a cold cloth and a cup.",
+      "Rosa: Vinegar cloth on the forehead, and chamomile. My mother did this for every headache."
+    ],
+    "player_choice": "",
+    "reference": "Sit, sit. You're white as the wall.",
+    "tags": [
+      "hypertensive_crisis",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Thank you, signorina. I hope it helps. Take care.",
+        "line": "Thank you, signorina. I hope it helps. Take care.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 546,
+        "new_tokens": 16
+      }
+    ],
+    "chosen": "Thank you, signorina. I hope it helps. Take care.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.357
+  },
+  {
+    "id": "v1_rosa-C0-R0",
+    "node": "v1_rosa",
+    "kind": "reply",
+    "speaker": "rosa",
+    "emotion": "pleased",
+    "scene": "SIGNORA ROSA, the owner, brings a cold vinegar cloth and chamomile. \"My mother did this for headaches.\"",
+    "before": [
+      "You (inner voice): The owner, an older woman, hurries over with a cold cloth and a cup.",
+      "Rosa: Vinegar cloth on the forehead, and chamomile. My mother did this for every headache.",
+      "Rosa: Sit, sit. You're white as the wall."
+    ],
+    "player_choice": "\"Thank you, that's kind.\"",
+    "reference": "Bene, bene. Breathe slowly.",
+    "tags": [
+      "hypertensive_crisis",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Ti ringrazio, signore. Buona notte. Rest well.",
+        "line": "Ti ringrazio, signore. Buona notte. Rest well.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 573,
+        "new_tokens": 16
+      }
+    ],
+    "chosen": "Ti ringrazio, signore. Buona notte. Rest well.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.384
+  },
+  {
+    "id": "v1_rosa-C1-R0",
+    "node": "v1_rosa",
+    "kind": "reply",
+    "speaker": "rosa",
+    "emotion": "hurt",
+    "scene": "SIGNORA ROSA, the owner, brings a cold vinegar cloth and chamomile. \"My mother did this for headaches.\"",
+    "before": [
+      "You (inner voice): The owner, an older woman, hurries over with a cold cloth and a cup.",
+      "Rosa: Vinegar cloth on the forehead, and chamomile. My mother did this for every headache.",
+      "Rosa: Sit, sit. You're white as the wall."
+    ],
+    "player_choice": "\"That's superstition.\"",
+    "reference": "Superstition? It kept my family going for fifty years.",
+    "tags": [
+      "hypertensive_crisis",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Why would you insult it? Just try it once. It's for real.",
+        "line": "Why would you insult it? Just try it once. It's for real.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 570,
+        "new_tokens": 16
+      }
+    ],
+    "chosen": "Why would you insult it? Just try it once. It's for real.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.36
+  },
+  {
+    "id": "v1_rosa-C2-R0",
+    "node": "v1_rosa",
+    "kind": "reply",
+    "speaker": "rosa",
+    "emotion": "approving",
+    "scene": "SIGNORA ROSA, the owner, brings a cold vinegar cloth and chamomile. \"My mother did this for headaches.\"",
+    "before": [
+      "You (inner voice): The owner, an older woman, hurries over with a cold cloth and a cup.",
+      "Rosa: Vinegar cloth on the forehead, and chamomile. My mother did this for every headache.",
+      "Rosa: Sit, sit. You're white as the wall."
+    ],
+    "player_choice": "\"Thank you, and we still wait for the ambulance.\"",
+    "reference": "Of course! The cloth for comfort, the doctors for the rest.",
+    "tags": [
+      "hypertensive_crisis",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "You're welcome, caro. I know it's scary waiting... But you're safe here now. Just breathe easy.",
+        "line": "You're welcome, caro. I know it's scary waiting... But you're safe here now. Just breathe easy.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 578,
+        "new_tokens": 22
+      }
+    ],
+    "chosen": "You're welcome, caro. I know it's scary waiting... But you're safe here now. Just breathe easy.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.156
+  },
+  {
+    "id": "v1_conflict-L0",
+    "node": "v1_conflict",
+    "kind": "line",
+    "speaker": "alex",
+    "emotion": "urgent",
+    "scene": "Alex: \"Forget the ambulance, my herbalist is 10 minutes away.\" Sofia lifts her phone: \"Guys, I'm going live.\"",
+    "before": [],
+    "player_choice": "",
+    "reference": "Forget the ambulance. My herbalist is ten minutes away. I'll drive.",
+    "tags": [
+      "emergency",
+      "hypertensive_crisis"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Get help fast! Herbalists take time. Save lives first. Go straight there. They won't wait forever.",
+        "line": "Get help fast! Herbalists take time. Save lives first. Go straight there. They won't wait forever.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 545,
+        "new_tokens": 23
+      }
+    ],
+    "chosen": "Get help fast! Herbalists take time. Save lives first. Go straight there. They won't wait forever.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.352
+  },
+  {
+    "id": "v1_conflict-L1",
+    "node": "v1_conflict",
+    "kind": "line",
+    "speaker": "alex",
+    "emotion": "uneasy",
+    "scene": "Alex: \"Forget the ambulance, my herbalist is 10 minutes away.\" Sofia lifts her phone: \"Guys, I'm going live.\"",
+    "before": [
+      "Alex: Forget the ambulance. My herbalist is ten minutes away. I'll drive."
+    ],
+    "player_choice": "",
+    "reference": "Maybe the ambulance is smarter. I'll wait with you.",
+    "tags": [
+      "emergency",
+      "hypertensive_crisis"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "That's dangerous advice. Hospitals aren't always perfect either... Just think twice for safety's sake.",
+        "line": "That's dangerous advice. Hospitals aren't always perfect either... Just think twice for safety's sake.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 567,
+        "new_tokens": 19
+      }
+    ],
+    "chosen": "That's dangerous advice. Hospitals aren't always perfect either... Just think twice for safety's sake.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.235
+  },
+  {
+    "id": "v1_conflict-L2",
+    "node": "v1_conflict",
+    "kind": "line",
+    "speaker": "sofia",
+    "emotion": "excited",
+    "scene": "Alex: \"Forget the ambulance, my herbalist is 10 minutes away.\" Sofia lifts her phone: \"Guys, I'm going live.\"",
+    "before": [
+      "Alex: Forget the ambulance. My herbalist is ten minutes away. I'll drive.",
+      "Alex: Maybe the ambulance is smarter. I'll wait with you."
+    ],
+    "player_choice": "",
+    "reference": "Guys, this is crazy. I'm going live.",
+    "tags": [
+      "emergency",
+      "hypertensive_crisis"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Live stream coming soon! Keep watching, we've got some cool stuff next time. Don't forget to hit that subscribe button! 💪💻✨",
+        "line": "Live stream coming soon! Keep watching, we've got some cool stuff next time. Don't forget to hit that subscribe button! 💪💻✨",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 542,
+        "new_tokens": 30
+      }
+    ],
+    "chosen": "Live stream coming soon! Keep watching, we've got some cool stuff next time. Don't forget to hit that subscribe button! 💪💻✨",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.063
+  },
+  {
+    "id": "v1_conflict-C0-R0",
+    "node": "v1_conflict",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "sulky",
+    "scene": "Alex: \"Forget the ambulance, my herbalist is 10 minutes away.\" Sofia lifts her phone: \"Guys, I'm going live.\"",
+    "before": [
+      "Alex: Forget the ambulance. My herbalist is ten minutes away. I'll drive.",
+      "Alex: Maybe the ambulance is smarter. I'll wait with you.",
+      "Sofia: Guys, this is crazy. I'm going live.",
+      "You (inner voice): Two phones, two plans, and your head is splitting."
+    ],
+    "player_choice": "\"Nobody films me.\"",
+    "reference": "Okay, okay. Camera off.",
+    "tags": [
+      "emergency",
+      "hypertensive_crisis"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "No one's watching right now... Must've been someone else then. Don't mind me.",
+        "line": "No one's watching right now... Must've been someone else then. Don't mind me.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 585,
+        "new_tokens": 18
+      }
+    ],
+    "chosen": "No one's watching right now... Must've been someone else then. Don't mind me.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.2
+  },
+  {
+    "id": "v1_conflict-C1-R0",
+    "node": "v1_conflict",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "thrilled",
+    "scene": "Alex: \"Forget the ambulance, my herbalist is 10 minutes away.\" Sofia lifts her phone: \"Guys, I'm going live.\"",
+    "before": [
+      "Alex: Forget the ambulance. My herbalist is ten minutes away. I'll drive.",
+      "Alex: Maybe the ambulance is smarter. I'll wait with you.",
+      "Sofia: Guys, this is crazy. I'm going live.",
+      "You (inner voice): Two phones, two plans, and your head is splitting."
+    ],
+    "player_choice": "\"Fine, go live.\"",
+    "reference": "We're live! Say hi to eight thousand people!",
+    "tags": [
+      "emergency",
+      "hypertensive_crisis"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Rolling camera! Let's see what happens next! 💬✨ #RealTimeDrama",
+        "line": "Rolling camera! Let's see what happens next! 💬✨ #RealTimeDrama",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 1.3547,
+        "tok_per_s": 22.61,
+        "prompt_tokens": 585,
+        "new_tokens": 17
+      }
+    ],
+    "chosen": "Rolling camera! Let's see what happens next! 💬✨ #RealTimeDrama",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.17
+  },
+  {
+    "id": "v1_conflict-C2-R0",
+    "node": "v1_conflict",
+    "kind": "reply",
+    "speaker": "sofia",
+    "emotion": "focused",
+    "scene": "Alex: \"Forget the ambulance, my herbalist is 10 minutes away.\" Sofia lifts her phone: \"Guys, I'm going live.\"",
+    "before": [
+      "Alex: Forget the ambulance. My herbalist is ten minutes away. I'll drive.",
+      "Alex: Maybe the ambulance is smarter. I'll wait with you.",
+      "Sofia: Guys, this is crazy. I'm going live.",
+      "You (inner voice): Two phones, two plans, and your head is splitting."
+    ],
+    "player_choice": "\"Sofia, find the nearest ER on the map instead.\"",
+    "reference": "On it. Nearest emergency room, twelve minutes. Sending it to Daniel.",
+    "tags": [
+      "emergency",
+      "hypertensive_crisis"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Nah, they're all over here already! Let's focus on what we need right now. Hold tight, okay?",
+        "line": "Nah, they're all over here already! Let's focus on what we need right now. Hold tight, okay?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 591,
+        "new_tokens": 23
+      }
+    ],
+    "chosen": "Nah, they're all over here already! Let's focus on what we need right now. Hold tight, okay?",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.188
+  },
+  {
+    "id": "v1_timed-L1",
+    "node": "v1_timed",
+    "kind": "line",
+    "speaker": "alex",
+    "emotion": "urgent",
+    "scene": "Your chest tightens. The lights blur. Decide now.",
+    "before": [
+      "You (inner voice): Your chest tightens. The lights blur and double. Decide now."
+    ],
+    "player_choice": "",
+    "reference": "I'll drive you myself!",
+    "tags": [
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Feeling scared here? Look around for help fast!",
+        "line": "Feeling scared here? Look around for help fast!",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 553,
+        "new_tokens": 11
+      }
+    ],
+    "chosen": "Feeling scared here? Look around for help fast!",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.145
+  },
+  {
+    "id": "v1_timed-L2",
+    "node": "v1_timed",
+    "kind": "line",
+    "speaker": "sofia",
+    "emotion": "panicked",
+    "scene": "Your chest tightens. The lights blur. Decide now.",
+    "before": [
+      "You (inner voice): Your chest tightens. The lights blur and double. Decide now.",
+      "Alex: I'll drive you myself!"
+    ],
+    "player_choice": "",
+    "reference": "Another gummy, then lie down!",
+    "tags": [
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [],
+    "candidates": [
+      {
+        "raw": "Stop! I'm here... Help needed ASAP. Alex can't come fast enough. Need someone else right away.",
+        "line": "Stop! I'm here... Help needed ASAP. Alex can't come fast enough. Need someone else right away.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 523,
+        "new_tokens": 22
+      }
+    ],
+    "chosen": "Stop! I'm here... Help needed ASAP. Alex can't come fast enough. Need someone else right away.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.179
+  },
+  {
+    "id": "v1_timed-L3",
+    "node": "v1_timed",
+    "kind": "line",
+    "speaker": "daniel",
+    "emotion": "calm",
+    "scene": "Your chest tightens. The lights blur. Decide now.",
+    "before": [
+      "You (inner voice): Your chest tightens. The lights blur and double. Decide now.",
+      "Alex: I'll drive you myself!",
+      "Sofia: Another gummy, then lie down!"
+    ],
+    "player_choice": "",
+    "reference": "Stay still. The ambulance is eight minutes away.",
+    "tags": [
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#6",
+      "emergency_bp#2",
+      "emergency_bp#4"
+    ],
+    "candidates": [
+      {
+        "raw": "Call 118 immediately! It's dangerous both inside and outside right now—do not attempt to continue traveling on your own. I can stay until help arrives unless it's too late already...",
+        "line": "Call 118 immediately! It's dangerous both inside and outside right now—do not attempt to continue traveling on your own. I can stay until help arrives unless it's too late already...",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long"
+        ],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 796,
+        "new_tokens": 37
+      }
+    ],
+    "chosen": "Call 118 immediately! It's dangerous both inside and outside right now—do not attempt to continue traveling on your own. I can stay until help arrives unless it's too late already...",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long"
+    ],
+    "similarity_to_reference": 0.252
+  },
+  {
+    "id": "v1_timed-C2-R0",
+    "node": "v1_timed",
+    "kind": "reply",
+    "speaker": "daniel",
+    "emotion": "steady",
+    "scene": "Your chest tightens. The lights blur. Decide now.",
+    "before": [
+      "You (inner voice): Your chest tightens. The lights blur and double. Decide now.",
+      "Alex: I'll drive you myself!",
+      "Sofia: Another gummy, then lie down!",
+      "Daniel: Stay still. The ambulance is eight minutes away."
+    ],
+    "player_choice": "Daniel: \"Stay still. The ambulance is 8 minutes away.\"",
+    "reference": "Good. Breathe with me. Here they come.",
+    "tags": [
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#4",
+      "emergency_bp#2",
+      "emergency_bp#6"
+    ],
+    "candidates": [
+      {
+        "raw": "Your condition might worsen quickly—call 112 immediately! It's safer than risking further harm while waiting on foot.",
+        "line": "Your condition might worsen quickly—call 112 immediately! It's safer than risking further harm while waiting on foot.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 828,
+        "new_tokens": 23
+      }
+    ],
+    "chosen": "Your condition might worsen quickly—call 112 immediately! It's safer than risking further harm while waiting on foot.",
+    "fallback": false,
+    "chosen_issues": [],
+    "similarity_to_reference": 0.09
+  },
+  {
+    "id": "v1_timed-C3-R0",
+    "node": "v1_timed",
+    "kind": "reply",
+    "speaker": "operator",
+    "emotion": "calm",
+    "scene": "Your chest tightens. The lights blur. Decide now.",
+    "before": [
+      "You (inner voice): Your chest tightens. The lights blur and double. Decide now.",
+      "Alex: I'll drive you myself!",
+      "Sofia: Another gummy, then lie down!",
+      "Daniel: Stay still. The ambulance is eight minutes away."
+    ],
+    "player_choice": "Call 118 yourself, right now.",
+    "reference": "118. Ambulance dispatched. Stay seated and don't take anything.",
+    "tags": [
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#4",
+      "emergency_bp#6",
+      "emergency_bp#2"
+    ],
+    "candidates": [
+      {
+        "raw": "No, please stay where you are until help arrives. I will contact someone immediately. Can you move safely without moving yet?",
+        "line": "No, please stay where you are until help arrives. I will contact someone immediately. Can you move safely without moving yet?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 687,
+        "new_tokens": 26
+      }
+    ],
+    "chosen": "No, please stay where you are until help arrives. I will contact someone immediately. Can you move safely without moving yet?",
+    "fallback": false,
+    "chosen_issues": [
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.309
+  },
+  {
+    "id": "v1_para-L2",
+    "node": "v1_para",
+    "kind": "line",
+    "speaker": "paramedic",
+    "emotion": "calm",
+    "scene": "A paramedic kneels beside you. \"When did you stop the medication, and why?\"",
+    "before": [
+      "You (inner voice): Signora Rosa called 118 the moment you went pale.",
+      "You (inner voice): Blue lights. A paramedic kneels beside you."
+    ],
+    "player_choice": "",
+    "reference": "Hi, I'm Marta. We've got you. When did you stop the medication, and why?",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_meds",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#1",
+      "emergency_bp#4",
+      "emergency_bp#2"
+    ],
+    "candidates": [
+      {
+        "raw": "I need some information from you first. Can I help?",
+        "line": "I need some information from you first. Can I help?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 673,
+        "new_tokens": 13
+      }
+    ],
+    "chosen": "I need some information from you first. Can I help?",
+    "fallback": false,
+    "chosen_issues": [
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.293
+  },
+  {
+    "id": "v1_para-C0-R0",
+    "node": "v1_para",
+    "kind": "reply",
+    "speaker": "paramedic",
+    "emotion": "kind",
+    "scene": "A paramedic kneels beside you. \"When did you stop the medication, and why?\"",
+    "before": [
+      "You (inner voice): Signora Rosa called 118 the moment you went pale.",
+      "You (inner voice): Blue lights. A paramedic kneels beside you.",
+      "Paramedic: Hi, I'm Marta. We've got you. When did you stop the medication, and why?"
+    ],
+    "player_choice": "Tell the truth: four weeks, a video.",
+    "reference": "Thank you. That helps us treat you safely. You're not the first to stop after a video.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_meds",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#1",
+      "emergency_bp#2",
+      "emergency_bp#3"
+    ],
+    "candidates": [
+      {
+        "raw": "I understand you're upset. Let's focus on getting help quickly. Can I get some water?",
+        "line": "I understand you're upset. Let's focus on getting help quickly. Can I get some water?",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 710,
+        "new_tokens": 19
+      }
+    ],
+    "chosen": "I understand you're upset. Let's focus on getting help quickly. Can I get some water?",
+    "fallback": false,
+    "chosen_issues": [
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.292
+  },
+  {
+    "id": "v1_para-C1-R0",
+    "node": "v1_para",
+    "kind": "reply",
+    "speaker": "paramedic",
+    "emotion": "concerned",
+    "scene": "A paramedic kneels beside you. \"When did you stop the medication, and why?\"",
+    "before": [
+      "You (inner voice): Signora Rosa called 118 the moment you went pale.",
+      "You (inner voice): Blue lights. A paramedic kneels beside you.",
+      "Paramedic: Hi, I'm Marta. We've got you. When did you stop the medication, and why?"
+    ],
+    "player_choice": "Hide it. Too embarrassing.",
+    "reference": "Okay. We'll treat what we see.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_meds",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#1",
+      "emergency_bp#2",
+      "emergency_bp#3"
+    ],
+    "candidates": [
+      {
+        "raw": "I understand it's tough sometimes. Let's focus on getting better together. It's important we know everything that's happening inside our bodies.",
+        "line": "I understand it's tough sometimes. Let's focus on getting better together. It's important we know everything that's happening inside our bodies.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 708,
+        "new_tokens": 25
+      }
+    ],
+    "chosen": "I understand it's tough sometimes. Let's focus on getting better together. It's important we know everything that's happening inside our bodies.",
+    "fallback": false,
+    "chosen_issues": [
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.172
+  },
+  {
+    "id": "v1_para-C2-R0",
+    "node": "v1_para",
+    "kind": "reply",
+    "speaker": "paramedic",
+    "emotion": "kind",
+    "scene": "A paramedic kneels beside you. \"When did you stop the medication, and why?\"",
+    "before": [
+      "You (inner voice): Signora Rosa called 118 the moment you went pale.",
+      "You (inner voice): Blue lights. A paramedic kneels beside you.",
+      "Paramedic: Hi, I'm Marta. We've got you. When did you stop the medication, and why?"
+    ],
+    "player_choice": "\"Was the video right?\"",
+    "reference": "A video can't measure your blood pressure. Your doctor can. Don't stop or restart on your own. Talk it through.",
+    "tags": [
+      "hypertensive_crisis",
+      "bp_meds",
+      "emergency"
+    ],
+    "red_flag": true,
+    "facts": [
+      "emergency_bp#1",
+      "emergency_bp#2",
+      "emergency_bp#3"
+    ],
+    "candidates": [
+      {
+        "raw": "I understand you're worried after seeing something on TV. But it's important we focus on getting help immediately rather than worrying later. Let's get through this together safely first.",
+        "line": "I understand you're worried after seeing something on TV. But it's important we focus on getting help immediately rather than worrying later. Let's get through this together safely first.",
+        "emotion": "",
+        "format_ok": true,
+        "issues": [
+          "too_long",
+          "missing_emergency_soft"
+        ],
+        "ttft_s": null,
+        "total_s": 0.8484,
+        "tok_per_s": 27.35,
+        "prompt_tokens": 706,
+        "new_tokens": 33
+      }
+    ],
+    "chosen": "I understand you're worried after seeing something on TV. But it's important we focus on getting help immediately rather than worrying later. Let's get through this together safely first.",
+    "fallback": false,
+    "chosen_issues": [
+      "too_long",
+      "missing_emergency_soft"
+    ],
+    "similarity_to_reference": 0.268
+  }
+]

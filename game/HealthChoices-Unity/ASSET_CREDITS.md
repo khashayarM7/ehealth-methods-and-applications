@@ -43,7 +43,7 @@ talk frames an open mouth, from the same style options.
 |---|---|---|---|
 | Bebas Neue | Ryoichi Tsunekawa (Dharma Type) | SIL OFL 1.1 | https://fonts.google.com/specimen/Bebas+Neue |
 | Atkinson Hyperlegible | Braille Institute of America | SIL OFL 1.1 | https://fonts.google.com/specimen/Atkinson+Hyperlegible |
-| Icons (`Assets/Resources/Icons/*.png`, 30 icons) | Lucide contributors | ISC | https://lucide.dev |
+| Icons (`Assets/Resources/Icons/*.png`, 35 icons) | Lucide contributors | ISC | https://lucide.dev |
 
 ## Audio (`Assets/Resources/Audio/`)
 

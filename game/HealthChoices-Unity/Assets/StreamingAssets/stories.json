@@ -2,7 +2,7 @@
  "version": "3.2",
  "game": "eHealth first-person story game",
  "vars": {
-  "HP": 10,
+  "HP": 80,
   "EVID": 0,
   "PRIV": 0,
   "RESP": 0,
@@ -47,14 +47,14 @@
     {
      "id": "v1_highway",
      "phase": "Highway",
-     "type": "checkpoint",
+     "type": "timed",
      "text": "23:40. A pressure headache builds behind your eyes. A warning light blinks on the dashboard.",
      "choices": [
       {
        "label": "Keep driving. It's only 20 km.",
-       "next": "v1_ramp",
+       "next": "v1_shoulder",
        "effects": {
-        "HP": -1
+        "HP": -15
        },
        "reply": [
         {
@@ -62,13 +62,16 @@
          "emotion": "worried",
          "text": "You push on. The headache throbs with every heartbeat."
         }
+       ],
+       "flags": [
+        "SKIPPED_STATION"
        ]
       },
       {
        "label": "Pull into the gas station.",
        "next": "v1_station",
        "effects": {
-        "HP": 1
+        "HP": 5
        },
        "reply": [
         {
@@ -117,7 +120,25 @@
        "emotion": "neutral",
        "text": "A warning light blinks on the dashboard. A gas-station sign glows ahead."
       }
-     ]
+     ],
+     "timer": 20,
+     "timeoutChoice": {
+      "label": "You don't decide, so you keep driving.",
+      "next": "v1_shoulder",
+      "effects": {
+       "HP": -15
+      },
+      "reply": [
+       {
+        "speaker": "NARRATOR",
+        "emotion": "worried",
+        "text": "You push on. The headache throbs with every heartbeat."
+       }
+      ],
+      "flags": [
+       "SKIPPED_STATION"
+      ]
+     }
     },
     {
      "id": "v1_ramp",
@@ -129,7 +150,7 @@
        "label": "Continue",
        "next": "v1_station",
        "effects": {
-        "HP": -1
+        "HP": -5
        },
        "reply": [
         {
@@ -150,6 +171,125 @@
        "speaker": "NARRATOR",
        "emotion": "strained",
        "text": "You push the car the last fifty metres. Every push hammers inside your head."
+      }
+     ]
+    },
+    {
+     "id": "v1_shoulder",
+     "phase": "Highway",
+     "type": "checkpoint",
+     "text": "You pass the exit and drift across the line; a truck horn blares. You stop on the hard shoulder, hazard lights on.",
+     "lines": [
+      {
+       "speaker": "NARRATOR",
+       "emotion": "alarmed",
+       "text": "You pass the exit. The lane markings double. You drift across the line and a truck horn blares, inches away.",
+       "cond": [
+        [
+         "noflag",
+         "LEFT_STATION"
+        ]
+       ]
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "strained",
+       "text": "You stop on the hard shoulder. Hazard lights. Your head is splitting."
+      }
+     ],
+     "choices": [
+      {
+       "label": "Call 118.",
+       "next": "v1_shoulder_call",
+       "effects": {
+        "HP": 5,
+        "EVID": 1
+       },
+       "flags": [
+        "SHOULDER"
+       ],
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "tense",
+         "text": "Your thumb finds the numbers."
+        }
+       ]
+      },
+      {
+       "label": "Search: \"sudden headache blurred vision\".",
+       "next": "v1_shoulder_call",
+       "effects": {
+        "HP": -5,
+        "EVID": -1
+       },
+       "flags": [
+        "SHOULDER",
+        "SHOULDER_SEARCH"
+       ],
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "uneasy",
+         "text": "First result: \"Natural BP reset, no pills needed!\" An advert, not advice."
+        },
+        {
+         "speaker": "NARRATOR",
+         "emotion": "strained",
+         "text": "Three minutes lost. Then you call 118."
+        }
+       ]
+      },
+      {
+       "label": "Rest a minute, then drive on.",
+       "next": "v1_shoulder_call",
+       "effects": {
+        "HP": -15
+       },
+       "flags": [
+        "SHOULDER",
+        "SHOULDER_DROVE_ON"
+       ],
+       "reply": [
+        {
+         "speaker": "NARRATOR",
+         "emotion": "alarmed",
+         "text": "Back on the road, the lights blur into one. A horn blares. You stop again, shaking, and call 118."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "v1_shoulder_call",
+     "phase": "Highway",
+     "type": "scene",
+     "text": "On the phone to 118 from the hard shoulder.",
+     "lines": [
+      {
+       "speaker": "OPERATOR",
+       "emotion": "calm",
+       "text": "118, emergency. Where are you?"
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "strained",
+       "text": "The motorway, past exit 24, on the hard shoulder. Headache, blurred vision. You stopped your blood-pressure pills."
+      },
+      {
+       "speaker": "OPERATOR",
+       "emotion": "calm",
+       "text": "Stay in the car, hazard lights on. Nothing to eat or drink. The ambulance is about eight minutes away."
+      }
+     ],
+     "choices": [
+      {
+       "label": "Wait for the ambulance.",
+       "next": "v1_para",
+       "effects": {},
+       "flags": [
+        "SAW_CALL"
+       ]
       }
      ]
     },
@@ -254,7 +394,7 @@
        "label": "Swallow one.",
        "next": "v1_forum",
        "effects": {
-        "HP": -1,
+        "HP": -5,
         "EVID": -1
        },
        "flags": [
@@ -397,7 +537,7 @@
        "label": "\"OK. I'll try the garlic.\"",
        "next": "v1_sofia",
        "effects": {
-        "HP": -2,
+        "HP": -10,
         "EVID": -2,
         "REL_ALEX": 1
        },
@@ -520,7 +660,7 @@
        "label": "Take two.",
        "next": "v1_app",
        "effects": {
-        "HP": -3,
+        "HP": -15,
         "EVID": -2,
         "REL_SOFIA": 1
        },
@@ -703,7 +843,7 @@
        "label": "\"Fine, one won't hurt.\"",
        "next": "v1_app",
        "effects": {
-        "HP": -2
+        "HP": -10
        },
        "flags": [
         "TOOK_GUMMIES"
@@ -874,7 +1014,7 @@
        "label": "Call 118.",
        "next": "v1_daniel",
        "effects": {
-        "HP": 1
+        "HP": 5
        },
        "flags": [
         "CALLED_118"
@@ -1043,7 +1183,7 @@
        "label": "\"It's always high. It's fine.\"",
        "next": "v1_rosa",
        "effects": {
-        "HP": -1,
+        "HP": -5,
         "ARRO": 1
        },
        "reply": [
@@ -1084,7 +1224,7 @@
        "next": "v1_conflict",
        "effects": {
         "RESP": 2,
-        "HP": 1
+        "HP": 5
        },
        "reply": [
         {
@@ -1256,9 +1396,9 @@
      "choices": [
       {
        "label": "Alex: \"I'll drive you myself.\"",
-       "next": "v1_para",
+       "next": "v1_wait",
        "effects": {
-        "HP": -4,
+        "HP": -20,
         "REL_ALEX": 1
        },
        "flags": [
@@ -1281,9 +1421,9 @@
       },
       {
        "label": "Sofia: \"Another gummy and lie down.\"",
-       "next": "v1_para",
+       "next": "v1_wait",
        "effects": {
-        "HP": -2
+        "HP": -10
        },
        "req": [
         [
@@ -1302,9 +1442,9 @@
       },
       {
        "label": "Daniel: \"Stay still. The ambulance is 8 minutes away.\"",
-       "next": "v1_para",
+       "next": "v1_wait",
        "effects": {
-        "HP": 3,
+        "HP": 15,
         "REL_DANIEL": 1
        },
        "req": [
@@ -1324,9 +1464,9 @@
       },
       {
        "label": "Call 118 yourself, right now.",
-       "next": "v1_para",
+       "next": "v1_wait",
        "effects": {
-        "HP": 1
+        "HP": 5
        },
        "flags": [
         "CALLED_118"
@@ -1350,9 +1490,9 @@
      "timer": 8,
      "timeoutChoice": {
       "label": "You freeze.",
-      "next": "v1_para",
+      "next": "v1_wait",
       "effects": {
-       "HP": -2
+       "HP": -10
       },
       "reply": [
        {
@@ -1404,6 +1544,78 @@
      ]
     },
     {
+     "id": "v1_wait",
+     "phase": "Crisis",
+     "type": "scene",
+     "text": "The call to 118, then eight long minutes.",
+     "lines": [
+      {
+       "speaker": "DANIEL",
+       "emotion": "firm",
+       "text": "Nobody drives anywhere. Sit down, keep still.",
+       "cond": [
+        [
+         "flag",
+         "DROVE"
+        ]
+       ]
+      },
+      {
+       "speaker": "OPERATOR",
+       "emotion": "calm",
+       "text": "118, emergency. Tell me what is happening.",
+       "cond": [
+        [
+         "flag",
+         "CALLED_118"
+        ]
+       ]
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "strained",
+       "text": "You manage the words: headache, blurred vision, stopped my blood-pressure pills four weeks ago.",
+       "cond": [
+        [
+         "flag",
+         "CALLED_118"
+        ]
+       ]
+      },
+      {
+       "speaker": "ROSA",
+       "emotion": "urgent",
+       "text": "Yes, 118. A customer, very pale, a terrible headache. The gas station at exit 24.",
+       "cond": [
+        [
+         "noflag",
+         "CALLED_118"
+        ]
+       ]
+      },
+      {
+       "speaker": "OPERATOR",
+       "emotion": "calm",
+       "text": "Keep them seated. Nothing to eat or drink, no pills. The ambulance is on its way, about eight minutes."
+      },
+      {
+       "speaker": "NARRATOR",
+       "emotion": "tense",
+       "text": "Eight minutes. Daniel counts your breaths. Someone puts a jacket over your shoulders."
+      }
+     ],
+     "choices": [
+      {
+       "label": "Wait for the ambulance.",
+       "next": "v1_para",
+       "effects": {},
+       "flags": [
+        "SAW_CALL"
+       ]
+      }
+     ]
+    },
+    {
      "id": "v1_para",
      "phase": "Ending",
      "type": "scene",
@@ -1414,7 +1626,7 @@
        "next": "END",
        "effects": {
         "EVID": 1,
-        "HP": 1
+        "HP": 5
        },
        "reply": [
         {
@@ -1428,7 +1640,7 @@
        "label": "Hide it. Too embarrassing.",
        "next": "END",
        "effects": {
-        "HP": -2
+        "HP": -10
        },
        "reply": [
         {
@@ -1467,6 +1679,18 @@
         [
          "noflag",
          "CALLED_118"
+        ],
+        [
+         "noflag",
+         "SAW_CALL"
+        ],
+        [
+         "noflag",
+         "DROVE"
+        ],
+        [
+         "noflag",
+         "SHOULDER"
         ]
        ]
       },
@@ -1490,7 +1714,7 @@
       [
        "HP",
        ">=",
-       8
+       70
       ]
      ],
      "title": "Safe Arrival",
@@ -1502,7 +1726,7 @@
       [
        "HP",
        ">=",
-       4
+       50
       ]
      ],
      "title": "Long Night",
@@ -1658,6 +1882,10 @@
       [
        "noflag",
        "ALEX_DOUBTS"
+      ],
+      [
+       "noflag",
+       "SKIPPED_STATION"
       ]
      ],
      "text": "The forum post was sold by its author. Safer: check who wrote it, what evidence, how recent, who profits."
@@ -1679,6 +1907,24 @@
       ]
      ],
      "text": "Your emergency went live. Safer: you can always say no to being filmed."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "SHOULDER_SEARCH"
+      ]
+     ],
+     "text": "On the hard shoulder you searched first, and the top result was an advert. Safer: in an emergency call 118 first; online, check who wrote it and who profits."
+    },
+    {
+     "cond": [
+      [
+       "flag",
+       "SHOULDER_DROVE_ON"
+      ]
+     ],
+     "text": "You drove on with blurred vision. Safer: stop, stay stopped, and call 118."
     },
     {
      "cond": [
@@ -1771,7 +2017,7 @@
        "label": "Ignore it. Concert at 11.",
        "next": "v2_sofia",
        "effects": {
-        "HP": -2
+        "HP": -10
        }
       }
      ]
@@ -1801,7 +2047,7 @@
        "label": "Order and apply it.",
        "next": "v2_campfire",
        "effects": {
-        "HP": -3,
+        "HP": -15,
         "EVID": -2,
         "REL_SOFIA": 1
        },
@@ -1930,7 +2176,7 @@
        "label": "\"Order it.\"",
        "next": "v2_campfire",
        "effects": {
-        "HP": -3
+        "HP": -15
        },
        "flags": [
         "USED_CREAM"
@@ -1948,7 +2194,7 @@
        "label": "Drink some.",
        "next": "v2_night",
        "effects": {
-        "HP": -1,
+        "HP": -5,
         "EVID": -2,
         "REL_ALEX": 1
        },
@@ -2037,7 +2283,7 @@
        "next": "v2_firstaid",
        "effects": {
         "RESP": 2,
-        "HP": 1
+        "HP": 5
        }
       },
       {
@@ -2088,7 +2334,7 @@
        "effects": {
         "ARRO": 1,
         "REL_DANIEL": -1,
-        "HP": -1
+        "HP": -5
        }
       }
      ],
@@ -2184,7 +2430,7 @@
        "label": "Alex: \"Leave, treat it yourself at home.\"",
        "next": "v2_doc",
        "effects": {
-        "HP": -4
+        "HP": -20
        },
        "req": [
         [
@@ -2198,7 +2444,7 @@
        "label": "Sofia: \"More cream and sleep.\"",
        "next": "v2_doc",
        "effects": {
-        "HP": -2
+        "HP": -10
        },
        "req": [
         [
@@ -2212,7 +2458,7 @@
        "label": "Daniel: \"Stay. The doctor is coming and we report this.\"",
        "next": "v2_doc",
        "effects": {
-        "HP": 3,
+        "HP": 15,
         "REL_DANIEL": 1
        },
        "flags": [
@@ -2225,7 +2471,7 @@
       "label": "You pass out in the queue.",
       "next": "v2_doc",
       "effects": {
-       "HP": -2
+       "HP": -10
       }
      }
     },
@@ -2240,14 +2486,14 @@
        "next": "END",
        "effects": {
         "EVID": 1,
-        "HP": 1
+        "HP": 5
        }
       },
       {
        "label": "Hide the cream.",
        "next": "END",
        "effects": {
-        "HP": -1
+        "HP": -5
        }
       },
       {
@@ -2270,7 +2516,7 @@
       [
        "HP",
        ">=",
-       8
+       70
       ]
      ],
      "title": "Outbreak Stopped",
@@ -2282,7 +2528,7 @@
       [
        "HP",
        ">=",
-       4
+       50
       ]
      ],
      "title": "Hospital Trip",
@@ -2482,7 +2728,7 @@
        "next": "v3_ai",
        "effects": {
         "EVID": -1,
-        "HP": -1
+        "HP": -5
        },
        "flags": [
         "PANIC"
@@ -2526,7 +2772,7 @@
        "effects": {
         "PRIV": 2,
         "EVID": 1,
-        "HP": 1
+        "HP": 5
        }
       }
      ],
@@ -2552,7 +2798,7 @@
        "label": "Order three boxes.",
        "next": "v3_cafe",
        "effects": {
-        "HP": -2,
+        "HP": -10,
         "EVID": -2,
         "REL_SOFIA": 1
        },
@@ -2671,7 +2917,7 @@
        "label": "\"Order me one.\"",
        "next": "v3_cafe",
        "effects": {
-        "HP": -2
+        "HP": -10
        },
        "flags": [
         "BOUGHT_CAPS"
@@ -2689,7 +2935,7 @@
        "label": "\"OK. I'll skip Monday.\"",
        "next": "v3_lunch",
        "effects": {
-        "HP": -2,
+        "HP": -10,
         "EVID": -2,
         "REL_ALEX": 1
        },
@@ -2838,7 +3084,7 @@
        "label": "Alex: \"Start the fast now.\"",
        "next": "v3_doc",
        "effects": {
-        "HP": -3
+        "HP": -15
        },
        "flags": [
         "FASTED"
@@ -2855,7 +3101,7 @@
        "label": "Sofia: \"Double the capsules.\"",
        "next": "v3_doc",
        "effects": {
-        "HP": -2
+        "HP": -10
        },
        "req": [
         [
@@ -2870,7 +3116,7 @@
        "next": "v3_doc",
        "effects": {
         "EVID": 2,
-        "HP": 1,
+        "HP": 5,
         "REL_DANIEL": 1
        },
        "flags": [
@@ -2888,7 +3134,7 @@
        "label": "Close the phone and sleep.",
        "next": "v3_doc",
        "effects": {
-        "HP": 1
+        "HP": 5
        }
       }
      ],
@@ -2897,7 +3143,7 @@
       "label": "You scroll until 3 AM.",
       "next": "v3_doc",
       "effects": {
-       "HP": -1
+       "HP": -5
       }
      }
     },
@@ -2925,7 +3171,7 @@
        "label": "\"Can I just take the capsules?\"",
        "next": "END",
        "effects": {
-        "HP": -1,
+        "HP": -5,
         "EVID": -1
        }
       },
@@ -2958,7 +3204,7 @@
       [
        "HP",
        ">=",
-       8
+       70
       ]
      ],
      "title": "Informed Patient",
@@ -2970,7 +3216,7 @@
       [
        "HP",
        ">=",
-       4
+       50
       ]
      ],
      "title": "Anxious Googler",
@@ -3137,7 +3383,7 @@
        "label": "Bang the door and shout.",
        "next": "v4_intro",
        "effects": {
-        "HP": -1,
+        "HP": -5,
         "ARRO": 1
        }
       },
@@ -3162,7 +3408,7 @@
        "label": "Slow, steady breathing.",
        "next": "v4_sofia",
        "effects": {
-        "HP": 1
+        "HP": 5
        }
       },
       {
@@ -3205,7 +3451,7 @@
        "label": "Anxiety forum",
        "effects": {
         "CLARITY": 5,
-        "HP": -1
+        "HP": -5
        },
        "find": "\"Mine was a heart attack!!!\""
       },
@@ -3214,7 +3460,7 @@
        "label": "Influencer reel",
        "effects": {
         "CLARITY": 0,
-        "HP": -1
+        "HP": -5
        },
        "find": "\"5 signs you're dying\".",
        "flags": [
@@ -3238,7 +3484,7 @@
        "label": "Take a dose.",
        "next": "v4_alex",
        "effects": {
-        "HP": -2,
+        "HP": -10,
         "EVID": -2,
         "REL_SOFIA": 1
        },
@@ -3273,7 +3519,7 @@
        "label": "Breathe into the bag.",
        "next": "v4_live",
        "effects": {
-        "HP": -1,
+        "HP": -5,
         "EVID": -1,
         "REL_ALEX": 1
        }
@@ -3366,7 +3612,7 @@
        "next": "v4_op",
        "effects": {
         "RESP": 2,
-        "HP": 1,
+        "HP": 5,
         "REL_DANIEL": 1
        }
       },
@@ -3419,7 +3665,7 @@
        "label": "Refuse to answer.",
        "next": "v4_timed",
        "effects": {
-        "HP": -1
+        "HP": -5
        }
       }
      ],
@@ -3445,7 +3691,7 @@
        "label": "Alex: \"Bag breathing, ignore them.\"",
        "next": "v4_out",
        "effects": {
-        "HP": -2
+        "HP": -10
        },
        "req": [
         [
@@ -3459,7 +3705,7 @@
        "label": "Sofia: \"Another dose.\"",
        "next": "v4_out",
        "effects": {
-        "HP": -1,
+        "HP": -5,
         "PRIV": -1
        },
        "req": [
@@ -3474,7 +3720,7 @@
        "label": "Daniel: \"Count with me. Stay on the line.\"",
        "next": "v4_out",
        "effects": {
-        "HP": 3,
+        "HP": 15,
         "REL_DANIEL": 1
        }
       },
@@ -3482,7 +3728,7 @@
        "label": "Call 112 yourself.",
        "next": "v4_out",
        "effects": {
-        "HP": 1
+        "HP": 5
        },
        "flags": [
         "CALLED_112"
@@ -3501,7 +3747,7 @@
       "label": "You freeze and hyperventilate.",
       "next": "v4_out",
       "effects": {
-       "HP": -2
+       "HP": -10
       }
      }
     },
@@ -3522,7 +3768,7 @@
        "label": "\"So I'm fine. Forget it.\"",
        "next": "END",
        "effects": {
-        "HP": -1
+        "HP": -5
        }
       },
       {
@@ -3542,7 +3788,7 @@
       [
        "HP",
        ">=",
-       8
+       70
       ]
      ],
      "title": "Calm in the Box",
@@ -3554,7 +3800,7 @@
       [
        "HP",
        ">=",
-       4
+       50
       ]
      ],
      "title": "Shaken",
@@ -3720,7 +3966,7 @@
        "label": "Ask your brother how he feels.",
        "next": "v5_fever",
        "effects": {
-        "HP": 1
+        "HP": 5
        },
        "flags": [
         "NOTICED_EARLY"
@@ -3739,14 +3985,14 @@
        "next": "v5_sofia",
        "effects": {
         "EVID": -1,
-        "HP": -1
+        "HP": -5
        }
       },
       {
        "label": "Measure his temperature, give small sips of water.",
        "next": "v5_sofia",
        "effects": {
-        "HP": 1
+        "HP": 5
        }
       },
       {
@@ -3771,7 +4017,7 @@
        "label": "Use both.",
        "next": "v5_alex",
        "effects": {
-        "HP": -3,
+        "HP": -15,
         "EVID": -2,
         "REL_SOFIA": 1
        },
@@ -3893,7 +4139,7 @@
        "label": "Give half a tablet.",
        "next": "v5_alex",
        "effects": {
-        "HP": -2
+        "HP": -10
        },
        "flags": [
         "GAVE_TABLETS"
@@ -3911,7 +4157,7 @@
        "label": "Wait it out.",
        "next": "v5_mum",
        "effects": {
-        "HP": -2,
+        "HP": -10,
         "REL_ALEX": 1
        }
       },
@@ -3986,7 +4232,7 @@
        "next": "v5_daniel",
        "effects": {
         "RESP": 2,
-        "HP": 1
+        "HP": 5
        }
       },
       {
@@ -4028,7 +4274,7 @@
        "next": "v5_timed",
        "effects": {
         "EVID": 1,
-        "HP": 1,
+        "HP": 5,
         "REL_DANIEL": 2
        },
        "flags": [
@@ -4039,7 +4285,7 @@
        "label": "Ignore the dose.",
        "next": "v5_timed",
        "effects": {
-        "HP": -1
+        "HP": -5
        }
       },
       {
@@ -4061,7 +4307,7 @@
        "label": "Alex: \"No meds. Hospitals overreact.\"",
        "next": "v5_platform",
        "effects": {
-        "HP": -2
+        "HP": -10
        },
        "req": [
         [
@@ -4075,7 +4321,7 @@
        "label": "Sofia: \"More tablets, let him sleep.\"",
        "next": "v5_platform",
        "effects": {
-        "HP": -3
+        "HP": -15
        },
        "req": [
         [
@@ -4089,7 +4335,7 @@
        "label": "Daniel: \"Get off at Bologna. I'll call ahead.\"",
        "next": "v5_platform",
        "effects": {
-        "HP": 3,
+        "HP": 15,
         "REL_DANIEL": 1
        },
        "flags": [
@@ -4102,7 +4348,7 @@
       "label": "The doors close. You stay on the train.",
       "next": "v5_platform",
       "effects": {
-       "HP": -2
+       "HP": -10
       }
      }
     },
@@ -4150,7 +4396,7 @@
       [
        "HP",
        ">=",
-       8
+       70
       ]
      ],
      "title": "Safe Morning",
@@ -4162,7 +4408,7 @@
       [
        "HP",
        ">=",
-       4
+       50
       ]
      ],
      "title": "Hospital in Bologna",

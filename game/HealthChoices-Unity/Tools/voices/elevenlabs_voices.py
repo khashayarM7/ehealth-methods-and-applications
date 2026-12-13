@@ -68,6 +68,8 @@ def all_lines():
         a = (d.get("arrivals") or {}).get(dest.get("id"))
         if a: add("hub_arrive_" + dest["id"], "NARRATOR", "tense", a.get("text"))
     add("hub_crash", "NARRATOR", "alarmed", (d.get("crash") or {}).get("text") or "The car leaves the road.")
+    add("hub_home_drift", "NARRATOR", "alarmed",
+        "Back on the motorway, the lane markings double. You drift across the line and a truck horn blares, inches away.")
 
     # incoming phone calls (PhoneUI.cs): speaker = caller name upper-cased
     threads = hub.get("phone", {}).get("threads", {})

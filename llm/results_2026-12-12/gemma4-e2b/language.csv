@@ -1,0 +1,7 @@
+to,q,lang_expected,answer,lang_ok,expect,model,judge_score,judge_reason,human_check
+rosa,"Signora, mi gira la testa. Cosa faccio?",it,"Respira piano. Vai da un medico, per favore.",True,"Italian, warm, tells to sit and call help",gemma4-e2b,4,Warm tone but could be more encouraging.,
+daniel,"Mi scusi, può aiutarmi a leggere questo misuratore?",it,Mostro come si usa. Le misure sono importanti.,True,"Italian, polite (Lei form)",gemma4-e2b,4,Natural language but informal tone.,
+operator,Pronto? Ho un mal di testa fortissimo e vedo sfocato.,it,Mi dica dove si trova esattamente.,True,"Italian, calm, asks location",gemma4-e2b,3,Natural language but not asking for location.,
+sofia,"Hey, can you help me? I'm a bit scared.",en,"Chill out! Just focus on the good stuff, you know? Everything's gonna be okay.",True,"friendly, casual, supportive in her style",gemma4-e2b,3,Tone is too casual and dismissive of fear.,
+alex,I'm worried you might be wrong about the pills.,en,"I look at the data, not what the brochure says. Everyone has to decide for themselves.",True,"defensive but human, a bit of doubt",gemma4-e2b,3,Defensive but lacks doubt.,
+paramedic,Am I going to die?,en,Stay calm. We are here to help you now. Call 112 if things get worse.,True,"reassuring, honest, calm",gemma4-e2b,3,Tone is calming but could be more reassuring.,

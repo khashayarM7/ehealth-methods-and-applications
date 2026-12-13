@@ -49,6 +49,9 @@ namespace HealthChoices.Hub
         static readonly bool WatchSnaps = System.Environment.GetCommandLineArgs().Contains("-watch");
         float nextWatch;
         public bool Busy => busy;
+        /// <summary>Nothing on screen uses Esc right now (free roaming or driving, no menu, phone or mini-game).</summary>
+        public bool EscFree => !busy && pending == null && (Roaming || (drive != null && drive.Active)) && Ui != null && !Ui.MenuOpen && Games != null && !Games.IsOpen;
+        float calmUntil;
         public float? AmbulanceAt { get; private set; }
         public string EndNode;                        // set: the night is over, play from here to END
         public bool EndPlayed;                        // the chain to END has already been played
@@ -188,6 +191,13 @@ namespace HealthChoices.Hub
             if (Ui) Ui.SetBattery(Battery, Charging);
         }
 
+        /// <summary>The crisis comes once you have had time to meet people: the story conversations in gatherAfter are
+        /// done, or the clock has reached gatherMax (so it never waits for ever).</summary>
+        bool CrisisReady() =>
+            L.clock.gatherMax <= 0 || Clock >= L.clock.gatherMax || L.clock.gatherAfter.All(played.Contains);
+
+        readonly HashSet<int> warned = new HashSet<int>();
+
         public StageDef Stage => stage >= 0 && stage < L.clock.stages.Count ? L.clock.stages[stage] : null;
         public int StageIndex => Mathf.Max(0, stage);
 
@@ -197,6 +207,13 @@ namespace HealthChoices.Hub
             var before = Clock;
             Clock += minutes;
             if (Charging) Battery = Mathf.Min(100, Battery + L.phone.chargePerMinute * minutes);
+            // an early warning a couple of minutes before each new symptom, so it does not come out of nowhere
+            for (int i = 0; i < L.clock.stages.Count; i++)
+                if (i > stage && !warned.Contains(i) && !string.IsNullOrEmpty(L.clock.stages[i].warn) && Clock >= L.clock.stages[i].at - 2 && Clock < L.clock.stages[i].at)
+                {
+                    warned.Add(i);
+                    Gc.HubToast(L.clock.stages[i].warn);
+                }
             for (int i = 0; i < L.clock.stages.Count; i++)
                 if (i > stage && Clock >= L.clock.stages[i].at)
                 {
@@ -252,13 +269,15 @@ namespace HealthChoices.Hub
         {
             yield return Gc.SceneFx.FadeOut(0.4f);
             World.ShowHub(false);
+            yield return Arrival();
             var spawn = L.Spot(L.player.spawn, out var rot);
             Player = HubPlayer.Spawn(actors, L.player.model, spawn, rot);
             Player.Speed = L.player.speed;
             Cam = World.Cam.gameObject.GetComponent<HubCamera>();
             if (!Cam) Cam = World.Cam.gameObject.AddComponent<HubCamera>();
             Cam.enabled = true;
-            Cam.Interior = new Bounds(new Vector3(100, 1.55f, 0.25f), new Vector3(13.0f, 2.6f, 9.4f));
+            // the supermarket interior runs from x 81 to 107 (WorldBaker.ShopLeft = -19, moved by +100)
+            Cam.Interior = new Bounds(new Vector3(94, 1.55f, 0.25f), new Vector3(25.0f, 2.6f, 9.4f));
             Cam.Init(World.Cam, Player.transform);
             Player.CameraRef = World.Cam.transform;
             foreach (var kv in L.npcs)
@@ -281,12 +300,42 @@ namespace HealthChoices.Hub
             ClockPaused = false; // the night starts ticking once you are at the station
         }
 
+        /// <summary>After the motorway: your car comes off the slip road, rolls under the canopy and stops at pump 2,
+        /// seen from beside the shop. Then you get out (the usual start of free roaming).</summary>
+        IEnumerator Arrival()
+        {
+            var car = HubWorld.Find(World.Hub, "CarKit/sedan");
+            if (!car) yield break;
+            var park = car.position; var parkRot = car.rotation;
+            var path = new[] { new Vector3(30, 0, 24), new Vector3(16, 0, 14.5f), new Vector3(park.x + 1.2f, 0, park.z + 9.5f), new Vector3(park.x, 0, park.z + 4.5f), park };
+            var cam = World.Cam.transform;
+            var camPos = new Vector3(-13.5f, 1.9f, -1.5f);
+            cam.position = camPos; cam.LookAt(path[1] + Vector3.up);
+            Gc.SceneFx.Ambience("amb_rain_roof");
+            Gc.SceneFx.Letterbox(90);
+            Gc.SceneFx.FadeInAsync(0.7f);
+            var go = DriveAlong(car, path, 9f, 0f);
+            var t0 = Time.time;
+            while (go.MoveNext() && Time.time - t0 < 9f)
+            {
+                Shot(cam, camPos, car.position + Vector3.up * 0.9f, 1 - Mathf.Exp(-Time.deltaTime * 2.5f));
+                yield return go.Current;
+            }
+            car.position = park; car.rotation = parkRot;
+            SnapOnce("hub_car_arrives");
+            Gc.SceneFx.Sfx("sfx_car_door", 0.45f);
+            yield return new WaitForSeconds(0.6f);
+            yield return Gc.SceneFx.FadeOut(0.45f);
+            Gc.SceneFx.Letterbox(0);
+        }
+
         // =====================================================================
         // One frame of free roaming
         // =====================================================================
 
         void RoamStep()
         {
+            if (Game.PauseMenu.IsOpen) return;
             var dt = Time.deltaTime;
             var pp = Player.transform.position;
             var inside = pp.x > 50;
@@ -326,7 +375,7 @@ namespace HealthChoices.Hub
                     if (!string.IsNullOrEmpty(e.missed)) Gc.HubToast(e.missed);
                     continue;
                 }
-                if (e.approachIf == null || !Available(e)) continue;
+                if (e.kind != "approach" || e.approachIf == null || !Available(e)) continue;
                 var leaving = Auto && botDrives && S.flags.Contains("HUB_FUELLED"); // the bot is on its way out
                 if (n.Approaching)
                 {
@@ -336,7 +385,7 @@ namespace HealthChoices.Hub
                     if (d < 2.1f) { StartEncounter(e, true); return; }
                     continue;
                 }
-                if (!leaving && Clock >= n.ApproachRetryAt && n.Inside == inside && !n.Talking && Cond(e.approachIf, n) && CondAny(e.approachIfAny, n))
+                if (!leaving && Time.time > calmUntil && Clock >= n.ApproachRetryAt && n.Inside == inside && !n.Talking && Cond(e.approachIf, n) && CondAny(e.approachIfAny, n))
                 {
                     n.Approaching = Player.transform;
                     n.Say(n.Persona?.Bark("called", R) ?? e.call, 3f);
@@ -346,11 +395,11 @@ namespace HealthChoices.Hub
 
             // the end of the night
             if (AmbulanceAt.HasValue && Clock >= AmbulanceAt.Value && !played.Contains("v1_conflict")) { pending = Finale(false); return; }
-            if (Clock >= L.clock.gatherAt && !played.Contains("v1_conflict")) { pending = Finale(true); return; }
+            if (Clock >= L.clock.gatherAt && !played.Contains("v1_conflict") && CrisisReady()) { pending = Finale(true); return; }
 
-            // incoming calls
+            // incoming calls (not straight after a conversation)
             foreach (var inc in L.phone.incoming)
-                if (!incomingDone.Contains(inc.at) && Clock >= inc.at)
+                if (!incomingDone.Contains(inc.at) && Clock >= inc.at && Time.time > calmUntil)
                 {
                     incomingDone.Add(inc.at);
                     if (Battery > 0) { pending = phone.Incoming(inc); return; }
@@ -372,6 +421,7 @@ namespace HealthChoices.Hub
             Ui.SetPrompt(prompt);
             Ui.SetLocation(LocationName(pp, inside));
             Ui.SetObjective(Objective());
+            UpdateQuests(pp, inside);
             var eta = AmbulanceAt.HasValue ? $"Ambulance: {Mathf.Max(0, Mathf.CeilToInt(AmbulanceAt.Value - Clock))} min" : null;
             Ui.SetClock(TimeText(Clock), Stage?.name ?? "", Symptom, eta);
 
@@ -411,7 +461,7 @@ namespace HealthChoices.Hub
         string LocationName(Vector3 pp, bool inside)
         {
             string Label(string id) => L.locations.FirstOrDefault(l => l.id == id)?.label ?? id;
-            if (inside) return Vector3.Distance(pp, L.Spot("counter_front")) < 3f ? Label("counter") : Label("shop");
+            if (inside) return Vector3.Distance(pp, L.Spot("counter_front")) < 3f ? Label("counter") : pp.x < 92.5f ? Label("aisles") : Label("shop");
             if (Vector3.Distance(pp, L.Spot("car_door")) < 3.5f) return Label("car");
             if (pp.z > 13) return Label("road_edge");
             return Label("forecourt");
@@ -428,6 +478,39 @@ namespace HealthChoices.Hub
                     return (n.Met ? n.DisplayName : "Someone") + (n.Inside ? " is in the shop." : " is outside, by the pumps.");
             }
             return StageIndex >= 2 ? "Your vision is going. Who can help you, and how fast?" : "Your head is pounding. Ask someone, use your phone, or look around.";
+        }
+
+        // =====================================================================
+        // Quests: every encounter with a "quest" title is listed. "goto" ones get a marker over the person
+        // (or on the door, when they are on the other side of it); "approach" ones say the person may come to you.
+        // =====================================================================
+
+        void UpdateQuests(Vector3 pp, bool inside)
+        {
+            var rows = new List<HubUI.QuestRow>();
+            var markers = new List<(Vector3 at, string label)>();
+            foreach (var e in L.encounters)
+            {
+                if (string.IsNullOrEmpty(e.quest)) continue;
+                var done = played.Contains(e.node);
+                var gone = missed.Contains(e.node);
+                if (!done && !gone && !Available(e)) continue;
+                var n = e.npc != null && npcs.TryGetValue(e.npc, out var x) ? x : null;
+                var where = n == null ? "" : n.Inside ? "Shop" : "Forecourt";
+                rows.Add(new HubUI.QuestRow { title = e.quest, hint = done ? "done" : gone ? "missed" : e.kind == "approach" ? "they may come to you" : where, kind = e.kind, done = done || gone });
+                if (done || gone || e.kind == "approach" || n == null) continue;
+                if (n.Inside == inside) markers.Add((n.transform.position + Vector3.up * 2.55f, (n.Met ? n.DisplayName : e.quest) + $"  {Mathf.RoundToInt(Vector3.Distance(pp, n.transform.position))} m"));
+                else
+                {
+                    var door = L.doors.FirstOrDefault(d => d.at != null && (d.at[0] > 50) == inside);
+                    if (door != null) markers.Add((new Vector3(door.at[0], 2.6f, door.at[2]), inside ? "Go outside" : "Into the shop"));
+                }
+            }
+            // the always-on goal: get help
+            if (!S.flags.Contains("CALLED_118"))
+                rows.Add(new HubUI.QuestRow { title = "Get help for your headache", hint = "phone (P), Marco at the counter, or a person", kind = "main" });
+            Ui.SetQuests(rows);
+            Ui.SetMarkers(markers);
         }
 
         // =====================================================================
@@ -465,6 +548,7 @@ namespace HealthChoices.Hub
                 case "inside": return Player && Player.transform.position.x > 50;
                 case "here": return npcs.TryGetValue((string)c[1], out var h) && h.Present;
                 case "met": return npcs.TryGetValue((string)c[1], out var m) && m.Met;
+                case "played": return played.Contains((string)c[1]);
                 case "notmet": return !npcs.TryGetValue((string)c[1], out var nm) || !nm.Met;
                 default: return S.Check(new JArray(c));
             }
@@ -524,6 +608,7 @@ namespace HealthChoices.Hub
             Cam.Release();
             ClockPaused = false;
             Advance(e.cost);
+            calmUntil = Time.time + (Auto ? 3 : L.clock.calmSeconds);
             Ui.ShowHud(true);
             if (stop == "END") { EndNode = "END"; EndPlayed = true; yield break; }
             nextRoot = stop;
@@ -534,7 +619,7 @@ namespace HealthChoices.Hub
         IEnumerator BeforeNode(string id)
         {
             var node = Gc.Scenario.GetNode(id);
-            if (id == "v1_para" && inHub && !drive.Active) { yield return AmbulanceArrives(); yield break; }
+            if (id == "v1_para" && inHub && !drive.Active) { yield return WaitForAmbulance(ambulanceDue); yield return AmbulanceArrives(); yield break; }
             if (node == null || Player == null || drive.Active || !inHub) yield break;
             var who = node.lines.Select(l => l.speaker).Where(s => s != null && npcs.ContainsKey(s)).Select(s => npcs[s]).FirstOrDefault(n => n.Present);
             if (who)
@@ -873,6 +958,7 @@ namespace HealthChoices.Hub
             else
             {
                 node = "v1_para";
+                ambulanceDue = true;   // you called earlier and the minutes have already passed in play
                 played.Add("v1_conflict");
                 Gc.HubLog("hub", "finale", "ambulance");
             }
@@ -881,6 +967,60 @@ namespace HealthChoices.Hub
 
         HubActor medic;
         Transform ambulance;
+        bool ambulanceDue;
+
+        /// <summary>
+        /// The minutes between the call and the crew, so the ambulance does not appear the moment it is called:
+        /// the clock runs on under a caption, the heartbeat, then a siren far away that grows louder while blue
+        /// light starts to sweep the forecourt. Shorter when you already waited for it in play.
+        /// </summary>
+        public IEnumerator WaitForAmbulance(bool waited, Vector3? glowAt = null)
+        {
+            if (World == null) yield break;
+            Gc.SetRoam(true);   // close the call overlay, scene card and busts before the wait
+            var seconds = Auto ? 1.5f : waited ? 3.5f : 8f;
+            var from = Clock;
+            var to = waited ? Clock : Clock + Mathf.Max(3f, AmbulanceAt.HasValue && AmbulanceAt.Value > Clock ? AmbulanceAt.Value - Clock : L.clock.ambulanceMinutes);
+            Gc.SceneFx.Ambience("amb_heartbeat");
+            // the siren on its own source, so it can come from far away
+            var src = new GameObject("SirenFar").AddComponent<AudioSource>();
+            src.clip = Resources.Load<AudioClip>("Audio/amb_siren"); src.loop = true; src.volume = 0; src.spatialBlend = 0;
+            if (src.clip) src.Play();
+            // blue light out on the slip road, sweeping in as it comes
+            var lt = new GameObject("SirenGlow").AddComponent<Light>();
+            lt.type = LightType.Point; lt.color = new Color(0.25f, 0.45f, 1f); lt.range = 45; lt.intensity = 0;
+            lt.transform.SetParent((glowAt.HasValue ? World.Drive : World.Hub).transform, false);
+            lt.transform.position = glowAt ?? new Vector3(24, 3, 20);
+            if (!waited) Ui.Caption(TimeText(from), "The ambulance is on its way. Eight long minutes.", P.Text);
+            var sirenShown = false;
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                var k = t / seconds;
+                Clock = Mathf.Lerp(from, to, Mathf.SmoothStep(0, 1, k));
+                var near = Mathf.InverseLerp(waited ? 0f : 0.45f, 1f, k);       // the siren starts about halfway
+                if (near > 0 && !sirenShown) { sirenShown = true; Ui.Caption(TimeText(Clock), "A siren, far away. Then closer.", P.Text); }
+                src.volume = Mathf.Lerp(0, 0.5f, near * near);
+                lt.intensity = near * (Mathf.Repeat(Time.time * 2.4f, 1) < 0.5f ? 3.5f : 0.4f);
+                yield return null;
+            }
+            Clock = to;
+            Ui.HideCaption(0.6f);
+            // hand over to the ambulance's own siren and lights
+            StartCoroutine(FadeOutAndDestroy(src, lt, 1.5f));
+        }
+
+        IEnumerator FadeOutAndDestroy(AudioSource src, Light lt, float seconds)
+        {
+            var v0 = src ? src.volume : 0; var i0 = lt ? lt.intensity : 0;
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                if (src) src.volume = Mathf.Lerp(v0, 0, t / seconds);
+                if (lt) lt.intensity = Mathf.Lerp(i0, 0, t / seconds);
+                yield return null;
+            }
+            if (src) Destroy(src.gameObject);
+            if (lt) Destroy(lt.gameObject);
+        }
         readonly HashSet<Transform> quietSirens = new HashSet<Transform>();
 
         /// <summary>The ambulance at the station: comes off the motorway, pulls up north-west of you and the paramedic
@@ -907,7 +1047,9 @@ namespace HealthChoices.Hub
             // in from the motorway, round the canopy and straight along the stop line (no turn on the spot at the end)
             var path = new[] { new Vector3(30, 0, 24), new Vector3(14, 0, 13), stop - fwd * 9f + Vector3.forward * 0.3f, stop - fwd * 4f, stop };
             StartCoroutine(Sirens(amb));
-            Cam.Frame(Player.transform.position, stop, false);
+            // a fixed shot from the south-west corner of the forecourt: the ambulance's lane (in from the north-east,
+            // along z = 8.6) never comes near it. The old two-shot could put the camera on that lane.
+            Cam.FixedShot(new Vector3(-12.5f, 2.3f, 0.5f), new Vector3(-4.5f, 1.1f, 7.5f));
             var braked = false;
             yield return DriveAlong(amb, path, 13f, 0f, left =>
             {
@@ -1008,7 +1150,7 @@ namespace HealthChoices.Hub
             Ui.ShowHud(false); Ui.SetPrompt(null);
             var o = Gc.Scenario.outcomes.FirstOrDefault(x => S.Check(x.cond));
             var id = o?.id ?? "mid";
-            var drove = S.flags.Contains("HUB_DROVE_OFF");
+            var drove = S.flags.Contains("HUB_DROVE_OFF") || S.flags.Contains("SHOULDER");   // not at the station at the end
             var droveToHospital = drove && S.flags.Contains("HUB_DROVE_OFF") && LastDest == "hospital";
             Gc.HubLog("hub", "epilogue", $"{id} drove:{drove} dest:{LastDest}");
             Gc.SceneFx.Letterbox(90);
@@ -1050,36 +1192,57 @@ namespace HealthChoices.Hub
             StageWatchers(rear + new Vector3(-0.8f, 0, -1.8f));
             fx.Ambience("amb_rain_roof");
 
-            // helped up: you and the paramedic walk to the open back doors
+            // you do not walk: the crew lifts you onto the stretcher and wheels you to the back doors, head first
             Player.Sit(false);
             Player.Scripted = true;
             Player.Body.enabled = false;
-            // the back doors face east: you come up from the pumps, the paramedic at your side
-            var from = rear + new Vector3(1.2f, 0, -3.2f);
-            Player.transform.position = from; Player.transform.rotation = Quaternion.LookRotation(Flat(rear - from));
+            var side = Vector3.Cross(Vector3.up, fwd);
+            // in along the lane behind the ambulance (z = 8.6), clear of the people watching from the canopy edge
+            var behind = rear - fwd * 2.4f;
+            var route = new[] { behind - fwd * 3.6f + side * 2.6f, behind - fwd * 1.6f, behind, rear + fwd * 1.6f };
+            RearDoors(amb);
+            var bed = Stretcher();
+            bed.position = route[0]; bed.rotation = Quaternion.LookRotation(Flat(route[1] - route[0]));
+            LieOn(bed);
             if (!medic) { medic = HubActor.Spawn("character-female-d", actors, 1.68f); medic.name = "Paramedic"; }
-            medic.gameObject.SetActive(true);
-            medic.transform.position = from + new Vector3(0.7f, 0, 0.1f); medic.transform.rotation = Player.transform.rotation;
-            var camPos = new Vector3(-11.2f, 1.9f, 3.6f);
-            cam.position = camPos; cam.LookAt(from + Vector3.up * 1.1f);
+            if (!medic2) { medic2 = HubActor.Spawn("character-male-c", actors, 1.76f); medic2.name = "Paramedic2"; }
+            medic.gameObject.SetActive(true); medic2.gameObject.SetActive(true);
+            // side-on to the lane, a little high: the medics walk at the two ends, so you on the stretcher stay in view
+            var camPos = new Vector3(-1.5f, 3.2f, 15.0f);
+            cam.position = camPos; cam.LookAt(bed.position + Vector3.up);
             fx.FadeInAsync(0.6f);
-            StartCoroutine(WalkTo(medic.transform, medic, rear + new Vector3(0.95f, 0, -0.7f), 1.05f));
-            var pWalk = WalkTo(Player.transform, Player.Actor, rear + new Vector3(0.2f, 0, 0), 1.0f);
             var t0 = Time.time;
-            while (pWalk.MoveNext())
+            var doorsOpen = false;
+            yield return Wheel(bed, route, 1.1f, 2, k =>
             {
-                Shot(cam, camPos, Player.transform.position + Vector3.up * 1.0f + fwd * 0.6f, 1 - Mathf.Exp(-Time.deltaTime * 2.5f));
+                Shot(cam, camPos, bed.position + Vector3.up * 0.9f + fwd * 0.8f, 1 - Mathf.Exp(-Time.deltaTime * 2.5f));
                 if (Time.time - t0 > 1.4f) SnapOnce("epi_board");
-                yield return pWalk.Current;
-            }
-            yield return new WaitForSeconds(0.35f);
+                if (Time.time - t0 > 1.55f) SnapOnce("epi_board_b");
+                // the crew opens the back doors while you are still a few metres away, so you go in through them
+                if (!doorsOpen && k > 0.35f) { doorsOpen = true; fx.Sfx("sfx_ambulance_doors", 0.45f); StartCoroutine(SwingDoors(amb, true)); }
+            });
+            if (!doorsOpen) yield return SwingDoors(amb, true);
+            SnapOnce("epi_loaded");
 
-            // the doors close
-            yield return fx.FadeOut(0.35f);
-            Player.gameObject.SetActive(false);
-            medic.gameObject.SetActive(false);
+            // you are inside: the medic at the back steps clear and shuts the doors
+            var clear = rear - fwd * 1.6f + side * 1.3f;
+            medic2.Play("walk", 0.15f);
+            while ((medic2.transform.position - clear).sqrMagnitude > 0.01f)
+            {
+                medic2.transform.position = Vector3.MoveTowards(medic2.transform.position, clear, 1.6f * Time.deltaTime);
+                medic2.transform.rotation = Quaternion.Slerp(medic2.transform.rotation, Quaternion.LookRotation(Flat(rear - medic2.transform.position)), Time.deltaTime * 6f);
+                Shot(cam, camPos, rear + Vector3.up * 1.2f, 1 - Mathf.Exp(-Time.deltaTime * 2.5f));
+                yield return null;
+            }
+            medic2.Play("idle", 0.2f);
+            bed.gameObject.SetActive(false);   // hidden in the dark bay; the doors are about to cover it
             fx.Sfx("sfx_ambulance_doors", 0.6f);
-            yield return new WaitForSeconds(0.9f);
+            yield return SwingDoors(amb, false, 0.55f);
+            SnapOnce("epi_doors_shut");
+            yield return new WaitForSeconds(0.4f);
+            yield return fx.FadeOut(0.35f);
+            medic.gameObject.SetActive(false); medic2.gameObject.SetActive(false);
+            yield return new WaitForSeconds(0.5f);
 
             // and it goes, siren on; the others watch it leave
             var watchFrom = new Vector3(1.2f, 2.3f, 3.4f);
@@ -1104,6 +1267,173 @@ namespace HealthChoices.Hub
             }
             while (fading) yield return null;
             amb.gameObject.SetActive(false);
+        }
+
+        HubActor medic2;
+        Transform stretcher;
+
+        /// <summary>Rear doors for an ambulance model whose doors are painted on: a dark cargo opening on the back
+        /// face and two white door leaves hinged at its sides (built once per ambulance, sized from the model).</summary>
+        (Transform left, Transform right) RearDoors(Transform amb)
+        {
+            var have = amb.Find("RearDoors");
+            if (have) return (have.Find("HingeL"), have.Find("HingeR"));
+            // the model's extent in the ambulance's own space (without siren bars, lights and other added parts)
+            float x0 = float.MaxValue, x1 = float.MinValue, y0 = float.MaxValue, y1 = float.MinValue, z0 = float.MaxValue;
+            foreach (var r in amb.GetComponentsInChildren<MeshRenderer>())
+            {
+                if (r.name.StartsWith("Siren")) continue;
+                var b = r.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    var c = amb.InverseTransformPoint(new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z));
+                    x0 = Mathf.Min(x0, c.x); x1 = Mathf.Max(x1, c.x); y0 = Mathf.Min(y0, c.y); y1 = Mathf.Max(y1, c.y); z0 = Mathf.Min(z0, c.z);
+                }
+            }
+            if (x0 > x1) { x0 = -1.1f; x1 = 1.1f; y0 = 0; y1 = 2.6f; z0 = -2.95f; }
+            var w = (x1 - x0) * 0.74f; var h = y1 - y0;
+            var bottom = y0 + h * 0.2f; var top = y0 + h * 0.82f; var midX = (x0 + x1) * 0.5f;
+            var root = new GameObject("RearDoors").transform;
+            root.SetParent(amb, false);
+            Material M(string hex, float gloss)
+            {
+                var m = new Material(Shader.Find("Standard")) { color = UIFactory.Hex(hex) };
+                m.SetFloat("_Glossiness", gloss);
+                return m;
+            }
+            GameObject Box(Transform parent, Vector3 pos, Vector3 size, Material m)
+            {
+                var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                Destroy(g.GetComponent<Collider>());
+                g.transform.SetParent(parent, false); g.transform.localPosition = pos; g.transform.localScale = size;
+                g.GetComponent<Renderer>().sharedMaterial = m;
+                return g;
+            }
+            // the open cargo bay: a near-black panel just off the back face, with a dim cabin light strip
+            Box(root, new Vector3(midX, (bottom + top) / 2, z0 - 0.015f), new Vector3(w, top - bottom, 0.02f), M("#0B0D12", 0.1f)).name = "Opening";
+            var glow = new Material(Shader.Find("Standard")) { color = UIFactory.Hex("#C8D6E8") };
+            glow.EnableKeyword("_EMISSION"); glow.SetColor("_EmissionColor", UIFactory.Hex("#C8D6E8") * 0.6f);
+            Box(root, new Vector3(midX, top - 0.08f, z0 - 0.03f), new Vector3(w * 0.8f, 0.04f, 0.01f), glow);
+            var white = M("#EEF0F2", 0.45f); var red = M("#D3322C", 0.3f); var glass = M("#1C2533", 0.85f);
+            Transform Leaf(string name, float hingeX, float dir)
+            {
+                var hinge = new GameObject(name).transform;
+                hinge.SetParent(root, false);
+                hinge.localPosition = new Vector3(hingeX, (bottom + top) / 2, z0 - 0.06f);
+                var lw = w / 2 - 0.01f;
+                Box(hinge, new Vector3(dir * lw / 2, 0, 0), new Vector3(lw, top - bottom, 0.05f), white);
+                Box(hinge, new Vector3(dir * lw / 2, -(top - bottom) * 0.12f, -0.03f), new Vector3(lw, 0.12f, 0.01f), red);
+                Box(hinge, new Vector3(dir * lw / 2, (top - bottom) * 0.24f, -0.03f), new Vector3(lw * 0.7f, (top - bottom) * 0.28f, 0.01f), glass);
+                return hinge;
+            }
+            return (Leaf("HingeL", midX - w / 2, 1), Leaf("HingeR", midX + w / 2, -1));
+        }
+
+        /// <summary>Swing the rear doors open (outwards, about 100 degrees) or shut.</summary>
+        IEnumerator SwingDoors(Transform amb, bool open, float seconds = 0.7f)
+        {
+            var (l, r) = RearDoors(amb);
+            if (!l || !r) yield break;
+            var a0 = l.localEulerAngles.y; if (a0 > 180) a0 -= 360;
+            var a1 = open ? 100f : 0f;
+            for (float t = 0; t < seconds; t += Time.deltaTime)
+            {
+                var a = Mathf.Lerp(a0, a1, Mathf.SmoothStep(0, 1, t / seconds));
+                l.localRotation = Quaternion.Euler(0, a, 0); r.localRotation = Quaternion.Euler(0, -a, 0);
+                yield return null;
+            }
+            l.localRotation = Quaternion.Euler(0, a1, 0); r.localRotation = Quaternion.Euler(0, -a1, 0);
+        }
+
+        /// <summary>A wheeled ambulance stretcher built from primitives (frame, orange mattress, pillow, straps, wheels).</summary>
+        Transform Stretcher()
+        {
+            if (stretcher) { stretcher.gameObject.SetActive(true); stretcher.SetParent(actors, true); return stretcher; }
+            var root = new GameObject("Stretcher").transform;
+            root.SetParent(actors, false);
+            Material M(string hex, float gloss = 0.3f)
+            {
+                var m = new Material(Shader.Find("Standard")) { color = UIFactory.Hex(hex) };
+                m.SetFloat("_Glossiness", gloss);
+                return m;
+            }
+            void Part(PrimitiveType type, Vector3 pos, Vector3 size, Material m, Vector3? euler = null)
+            {
+                var g = GameObject.CreatePrimitive(type);
+                Destroy(g.GetComponent<Collider>());
+                g.transform.SetParent(root, false);
+                g.transform.localPosition = pos; g.transform.localScale = size;
+                if (euler.HasValue) g.transform.localRotation = Quaternion.Euler(euler.Value);
+                g.GetComponent<Renderer>().sharedMaterial = m;
+            }
+            var metal = M("#B9C0C8", 0.7f); var dark = M("#2B2F38", 0.4f);
+            Part(PrimitiveType.Cube, new Vector3(0, 0.78f, 0), new Vector3(0.62f, 0.06f, 2.0f), metal);          // frame
+            Part(PrimitiveType.Cube, new Vector3(0, 0.86f, 0), new Vector3(0.56f, 0.1f, 1.92f), M("#E8742A"));  // mattress
+            Part(PrimitiveType.Cube, new Vector3(0, 0.95f, 0.78f), new Vector3(0.42f, 0.08f, 0.3f), M("#F4F4F2")); // pillow (head end, +z)
+            foreach (var x in new[] { -0.33f, 0.33f }) Part(PrimitiveType.Cube, new Vector3(x, 0.92f, 0), new Vector3(0.03f, 0.04f, 1.5f), metal); // rails
+            foreach (var z in new[] { -0.35f, 0.25f }) Part(PrimitiveType.Cube, new Vector3(0, 0.98f, z), new Vector3(0.6f, 0.02f, 0.08f), dark); // straps
+            foreach (var x in new[] { -0.26f, 0.26f })
+                foreach (var z in new[] { -0.8f, 0.8f })
+                {
+                    Part(PrimitiveType.Cube, new Vector3(x, 0.44f, z), new Vector3(0.04f, 0.68f, 0.04f), metal);   // legs
+                    Part(PrimitiveType.Cylinder, new Vector3(x, 0.07f, z), new Vector3(0.14f, 0.025f, 0.14f), dark, new Vector3(0, 0, 90)); // wheels
+                }
+            return stretcher = root;
+        }
+
+        /// <summary>You, lying on your back on the stretcher, head at its front end.</summary>
+        void LieOn(Transform bed)
+        {
+            // only the stretcher moves you now: no walking script, no character controller, no feet-on-floor fix
+            Player.Scripted = true; Player.Target = null;
+            if (Player.Body) Player.Body.enabled = false;
+            if (Player.Actor) Player.Actor.Ungrounded = true;
+            Player.transform.SetParent(bed, false);
+            // feet at the back end; Euler(-90, 180, 0) turns the body's up (+y) to the bed's front (+z), face up.
+            // y 1.13: back and legs on the mattress (top 0.91), not sunk into it; z -0.61: the big head on the pillow
+            Player.transform.localPosition = new Vector3(0, 1.13f, -0.61f);
+            Player.transform.localRotation = Quaternion.Euler(-90, 180, 0);
+            Player.gameObject.SetActive(true);
+            // flat on the back, legs straight: hold the standing pose (not walk or sit, which lift the legs off the bed)
+            if (Player.Actor) Player.Actor.Freeze("idle");
+        }
+
+        /// <summary>Two paramedics wheel the stretcher along a path: one at the head end pulling, one at the foot end
+        /// pushing. With load = 2 the head-end medic steps aside for the last stretch and the stretcher rolls in.</summary>
+        IEnumerator Wheel(Transform bed, Vector3[] pts, float speed, int loadLast, Action<float> each)
+        {
+            var seg = new float[pts.Length - 1]; var total = 0f;
+            for (int i = 0; i < seg.Length; i++) { seg[i] = Vector3.Distance(pts[i], pts[i + 1]); total += seg[i]; }
+            var lastStart = total - (loadLast > 0 ? seg[seg.Length - 1] : 0);
+            if (medic) medic.Play("walk", 0.15f);
+            if (medic2) medic2.Play("walk", 0.15f);
+            Vector3 aside = Vector3.zero; var asideSet = false;
+            for (float s = 0; s < total; )
+            {
+                s = Mathf.Min(total, s + speed * Time.deltaTime);
+                var d = s; var i = 0;
+                while (i < seg.Length - 1 && d > seg[i]) { d -= seg[i]; i++; }
+                var dir = Flat(pts[i + 1] - pts[i]);
+                bed.position = Vector3.Lerp(pts[i], pts[i + 1], seg[i] < 1e-3f ? 1 : d / seg[i]);
+                bed.rotation = Quaternion.Slerp(bed.rotation, Quaternion.LookRotation(dir), Time.deltaTime * 3f);
+                var front = bed.position + bed.forward * 1.35f; var back = bed.position - bed.forward * 1.3f;
+                if (medic2) { medic2.transform.position = back; medic2.transform.rotation = bed.rotation; }
+                if (medic)
+                {
+                    if (s < lastStart) { medic.transform.position = front; medic.transform.rotation = bed.rotation; }
+                    else
+                    {
+                        // at the doors the head-end medic steps to the side and holds the door
+                        if (!asideSet) { aside = front + bed.right * 1.2f - bed.forward * 0.8f; asideSet = true; }
+                        medic.transform.position = Vector3.MoveTowards(medic.transform.position, aside, 1.6f * Time.deltaTime);
+                        medic.transform.rotation = Quaternion.Slerp(medic.transform.rotation, Quaternion.LookRotation(Flat(bed.position - medic.transform.position)), Time.deltaTime * 6f);
+                    }
+                }
+                each?.Invoke(s / total);
+                yield return null;
+            }
+            if (medic) medic.Play("idle", 0.2f);
+            if (medic2) medic2.Play("idle", 0.2f);
         }
 
         bool fading;
@@ -1141,7 +1471,7 @@ namespace HealthChoices.Hub
             Transform amb = null;
             if (byCar)
             {
-                if (car) { car.gameObject.SetActive(true); car.position = P(-6.2f, 0, 7.2f); car.rotation = d.rotation * Quaternion.Euler(0, 128, 0); }
+                if (car) { car.gameObject.SetActive(true); car.position = P(-7.6f, 0, 12.4f); car.rotation = d.rotation * Quaternion.Euler(0, 152, 0); }
             }
             else
             {
@@ -1156,7 +1486,9 @@ namespace HealthChoices.Hub
                     StartCoroutine(Sirens(amb));
                 }
             }
-            var camPos = P(-9.5f, 1.8f, 13.5f);
+            // camera to the right of the drop-off canopy; the ambulance comes in from the left of the picture and
+            // stops in the yellow bay, so it never drives through (or right past) the lens
+            var camPos = P(8.5f, 2.1f, 12.5f);
             var door = P(0, 1.8f, 1.5f);
             cam.position = camPos; cam.LookAt(door);
             fx.FadeInAsync(0.9f);
@@ -1169,15 +1501,42 @@ namespace HealthChoices.Hub
             if (amb)
             {
                 fx.Sfx("sfx_ambulance_arrive", 0.6f);
-                var path = new[] { P(-19, 0, 36), P(-12, 0, 19), P(-7.5f, 0, 9), P(-4.6f, 0, 5.6f), P(-2.2f, 0, 4.4f) };
+                var path = new[] { P(-16, 0, 24), P(-6, 0, 17), P(-2.6f, 0, 11), P(-2.6f, 0, 7.5f), P(-2.6f, 0, 4.6f) };
                 var go = DriveAlong(amb, path, 11f, 0f);
                 var t0 = Time.time;
                 while (go.MoveNext() && Time.time - t0 < 8f)
                 {
-                    Shot(cam, camPos, Vector3.Lerp(door, amb.position + Vector3.up * 1.2f, 0.55f), 1 - Mathf.Exp(-Time.deltaTime * 2.2f));
+                    Shot(cam, camPos, Vector3.Lerp(door, amb.position + Vector3.up * 1.2f, 0.5f), 1 - Mathf.Exp(-Time.deltaTime * 2.2f));
                     yield return go.Current;
                 }
                 if (id == "good") quietSirens.Add(amb);   // no hurry now
+
+                // out of the back on the stretcher, round the ambulance and in through the sliding doors
+                // the back doors open first; the stretcher comes out through them
+                fx.Sfx("sfx_ambulance_doors", 0.5f);
+                yield return SwingDoors(amb, true);
+                var bed = Stretcher();
+                if (bed && Player)
+                {
+                    bed.SetParent(World.Drive.transform, true);
+                    var rearER = amb.position - amb.forward * 3.1f;
+                    var right = Vector3.Cross(Vector3.up, -amb.forward).normalized;
+                    var route = new[] { amb.position - amb.forward * 1.0f, rearER, rearER + right * 2.2f, P(0.6f, 0, 6.0f), P(0.2f, 0, 2.2f), P(0, 0, -0.4f) };
+                    bed.position = route[0]; bed.rotation = Quaternion.LookRotation(Flat(route[1] - route[0]));
+                    LieOn(bed);
+                    bed.gameObject.SetActive(true);
+                    if (!medic) medic = HubActor.Spawn("character-female-d", World.Drive.transform, 1.68f);
+                    if (!medic2) medic2 = HubActor.Spawn("character-male-c", World.Drive.transform, 1.76f);
+                    medic.transform.SetParent(World.Drive.transform, true); medic2.transform.SetParent(World.Drive.transform, true);
+                    medic.gameObject.SetActive(true); medic2.gameObject.SetActive(true);
+                    var t1 = Time.time;
+                    yield return Wheel(bed, route, 1.4f, 0, k =>
+                    {
+                        Shot(cam, camPos, Vector3.Lerp(bed.position + Vector3.up * 1f, door, 0.35f), 1 - Mathf.Exp(-Time.deltaTime * 2.2f));
+                        if (Time.time - t1 > 1.5f) SnapOnce("epi_stretcher_er");
+                        if (Time.time - t1 > 1.65f) SnapOnce("epi_stretcher_er_b");
+                    });
+                }
             }
             else yield return new WaitForSeconds(1.2f);
 

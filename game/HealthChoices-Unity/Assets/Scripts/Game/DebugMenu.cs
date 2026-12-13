@@ -12,6 +12,8 @@ namespace HealthChoices.Game
     {
         public static bool Enabled = true;
         public static bool IsOpen { get; private set; }
+        /// <summary>Keys and clicks are for a menu right now (debug or pause), not for the game.</summary>
+        public static bool InputBlocked => IsOpen || PauseMenu.IsOpen;
 
         Vector2 scroll;
         Rect window = new Rect(20, 20, 470, 720);
@@ -57,8 +59,8 @@ namespace HealthChoices.Game
             {
                 GUILayout.BeginHorizontal();
                 GUILayout.Label($"HP {gc.State.Get("HP")}", GUILayout.Width(60));
-                if (GUILayout.Button("-1")) gc.AdjustVar("HP", -1);
-                if (GUILayout.Button("+1")) gc.AdjustVar("HP", 1);
+                if (GUILayout.Button("-5")) gc.AdjustVar("HP", -5);
+                if (GUILayout.Button("+5")) gc.AdjustVar("HP", 5);
                 if (GUILayout.Button("EVID+1")) gc.AdjustVar("EVID", 1);
                 if (GUILayout.Button("PRIV+1")) gc.AdjustVar("PRIV", 1);
                 GUILayout.EndHorizontal();

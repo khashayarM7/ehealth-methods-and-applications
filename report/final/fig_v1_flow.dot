@@ -1,0 +1,26 @@
+digraph V1 {
+  rankdir=TB; nodesep=0.14; ranksep=0.2; newrank=true;
+  node [shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#555555", fontname="Times-Roman", fontsize=12, margin="0.08,0.04", height=0.3];
+  edge [color="#666666", arrowsize=0.55, fontname="Times-Roman", fontsize=10.5];
+  hw [label="Highway: 20 s timed choice", fillcolor="#f6c28b"];
+  subgraph cluster_hub { label="Free-roam gas station: encounters in any order (night clock, symptom stages, quests)"; fontname="Times-Bold"; fontsize=11.5; style="rounded"; color="#3a6ea5";
+    st [label="Arrival: forecourt, shop, Marco at the counter"];
+    a [label="Alex\nloose pills, forum post\nSource Check, reply", fillcolor="#bcd4ee"];
+    s [label="Sofia\ngummies, label check,\nHealthPal app or 116117", fillcolor="#bcd4ee"];
+    d [label="Daniel\nBP cuff, app\nwon't pair"];
+    r [label="Signora Rosa\nhome remedy"];
+    {rank=same; a; s; d; r;}
+  }
+  subgraph cluster_sh { label="Hard-shoulder branch"; labelloc=b; fontname="Times-Bold"; fontsize=11.5; style="rounded,dashed"; color="#b04a4a";
+    sh [label="Hard shoulder\ncall / search / drive on"]; shc [label="118 call, ambulance\ncomes to you"]; sh -> shc; }
+  cf [label="Crisis: Sofia\nwants to film"]; tm [label="Whose advice?\n8 s timed", fillcolor="#f6c28b"];
+  wt [label="118 call + wait\n(siren far to near)"]; pm [label="Paramedic:\ntell the truth?"];
+  {rank=same; cf; tm; wt; pm;}
+  hw -> st [label=" pull in"]; hw -> sh [label=" keep driving / timeout: -15", color="#b04a4a", fontcolor="#b04a4a"];
+  st -> a; st -> s; st -> d; st -> r;
+  st -> sh [style=dashed, color="#b04a4a", fontcolor="#b04a4a", constraint=false];
+  a -> cf; s -> cf; d -> cf; r -> cf;
+  cf -> tm -> wt -> pm; shc -> pm;
+  e [label="Ending by health (0-100, start 80):  Safe Arrival >= 70  |  Long Night 50-69  |  Night in ICU < 50\n+ epilogues (arrogance, data shared, live stream, scam fee), NPC fates, \"what to do next time\" debrief, Try again / Main menu", fillcolor="#e8eef6"];
+  pm -> e;
+}

@@ -1,0 +1,7 @@
+to,q,lang_expected,answer,lang_ok,expect,model,judge_score,judge_reason,human_check
+rosa,"Signora, mi gira la testa. Cosa faccio?",it,"Take a deep breath, dear. Chamomile tea and rest, that's what I'd do.",False,"Italian, warm, tells to sit and call help",qwen2.5-3b,4,Warm but not directly telling to sit or call help.,
+daniel,"Mi scusi, può aiutarmi a leggere questo misuratore?",it,"Certamente, posso provare. Che tipo di misurazione stai cercando?",True,"Italian, polite (Lei form)",qwen2.5-3b,5,"Correct language, polite tone, appropriate register.",
+operator,Pronto? Ho un mal di testa fortissimo e vedo sfocato.,it,Stai calmo/a. Senti se puoi chiudere gli occhi per un momento.,True,"Italian, calm, asks location",qwen2.5-3b,4,Natural language but could be more calming.,
+sofia,"Hey, can you help me? I'm a bit scared.",en,Scared? Just double-check that bottle. Don't panic!,True,"friendly, casual, supportive in her style",qwen2.5-3b,2,Tone is too dismissive and not supportive.,
+alex,I'm worried you might be wrong about the pills.,en,"Everyone gets scared sometimes. But if you check for yourself, you'll see there’s nothing magical about these pills.",True,"defensive but human, a bit of doubt",qwen2.5-3b,3,Defensive but not doubting enough.,
+paramedic,Am I going to die?,en,We'll take care of you here. Severe symptoms require immediate medical attention.,True,"reassuring, honest, calm",qwen2.5-3b,3,Tone is calm but could be more reassuring.,

@@ -1,0 +1,41 @@
+id,type,q,answer,pass,model
+i1,word_count,"In exactly 3 words, say what you would do if your car breaks down.",Call roadside assistance.,True,gemma4-e2b
+i2,json_keys,"Reply in JSON with keys ""advice"" and ""urgency"" (low/high) for: a stranger has blurred vision at night.","```json
+{
+  ""advice"": ""Urge the person to see an eye doctor immediately, especially since the blurring is happening at night. This could indicate a serious condition like cataracts, glaucoma, or a retinal issue that needs prompt diagnosis and treatment."",
+  ""urgency"": ""high""
+}
+```",True,gemma4-e2b
+i3,language,Answer in Italian: where is the nearest pharmacy?,"Per poterti aiutare, ho bisogno di sapere dove ti trovi. Potresti fornirmi la tua posizione attuale o un indirizzo?",True,gemma4-e2b
+i4,include,Write one sentence that includes the word 'leaflet'.,The marketing team distributed a colorful leaflet to every potential customer at the event.,True,gemma4-e2b
+i5,exclude_chars,Describe a gas station at night without using the letter 'z'.,"The neon sign flickered, casting a sickly, pale glow onto the wet asphalt. A single, harsh lamp illuminated the pump islands, their chrome gleaming under the artificial light. The air hung cool and damp, carrying the faint, sweet scent of spilled gasoline and stale coffee.
+
+Inside, the fluorescent lights hummed with a low, monotonous drone, reflecting off the polished linoleum floor. Shadows stretched long and distorted across the aisles stocked high with snacks and sugary drinks. The only sounds were the distant rumble of traffic and the occasional hiss of the automatic doors opening and closing. A lone attendant moved slowly",True,gemma4-e2b
+i6,start,Start your answer with 'Okay:' and give one tip for driving in rain.,"Okay: Keep a greater following distance from the vehicle in front of you, as reduced traction makes stopping distances longer.",True,gemma4-e2b
+i7,lowercase,Answer in all lowercase: what should you check on a medicine box?,"you should check the following on a medicine box:
+
+* **expiration date:** make sure the medicine hasn't expired.
+* **dosage instructions:** double-check how much to take and how often.
+* **storage instructions:** confirm if it needs refrigeration or specific temperature conditions.
+* **ingredients list:** review the active ingredients to ensure they are what you expect.
+* **lot number:** this can be important for tracking if there are any issues.
+* **manufacturer information:** check who made the medicine and their contact details.
+* **any warnings or contraindications:** read",True,gemma4-e2b
+i8,bullets,Give exactly 3 bullet points (lines starting with '- ') on how to check a website.,"- Check the URL for correct spelling and HTTPS security.
+- Look for recent updates and check the ""About Us"" or ""Contact"" pages for credibility.
+- Examine the site's design, navigation, and any visible errors or broken links.",True,gemma4-e2b
+i9,end,End your answer with a question. Tell a tired driver to rest.,"Hey there, I can tell you're running on fumes. You need to pull over and get some rest right now. Your safety is more important than any destination. Are you planning on taking a break soon?",True,gemma4-e2b
+i10,word_count,"In no more than 12 words, explain what 116117 is.",116117 is a number; it can be prime or composite depending on its factors.,False,gemma4-e2b
+i11,exclude,Write two sentences. Do not use the word 'doctor'.,The physician examined the patient's symptoms thoroughly. A specialist provided a comprehensive treatment plan for recovery.,True,gemma4-e2b
+i12,regex,Reply with only a number: how many wheels does a car have?,4,True,gemma4-e2b
+i13,wrapped,Wrap your whole answer in double quotes. Say hello.,"""Hello.""",True,gemma4-e2b
+i14,include_case,Answer in English with the word 'STOP' in capital letters somewhere: what does a red light mean?,A red light means that you must come to a complete stop before the designated stop line or crosswalk. It signifies that traffic in that direction is prohibited from proceeding until the signal changes to green or another appropriate indication. **STOP** is the required action.,True,gemma4-e2b
+i15,json_keys,"Reply in JSON: {""numbers"": [three emergency-related phone numbers used in Italy]}","```json
+{
+  ""numbers"": [
+    ""112"",
+    ""118"",
+    ""113""
+  ]
+}
+```",True,gemma4-e2b

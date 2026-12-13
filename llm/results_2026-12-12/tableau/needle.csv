@@ -1,0 +1,61 @@
+tokens,depth,found,status,prompt_tokens,model,model_id
+1000,0.1,True,ok,1028.0,SmolLM2-1.7B,smollm2-1.7b
+1000,0.5,True,ok,1028.0,SmolLM2-1.7B,smollm2-1.7b
+1000,0.9,True,ok,1028.0,SmolLM2-1.7B,smollm2-1.7b
+2000,0.1,False,ok,2012.0,SmolLM2-1.7B,smollm2-1.7b
+2000,0.5,False,ok,2012.0,SmolLM2-1.7B,smollm2-1.7b
+2000,0.9,False,ok,2012.0,SmolLM2-1.7B,smollm2-1.7b
+4000,0.1,False,ok,3929.0,SmolLM2-1.7B,smollm2-1.7b
+4000,0.5,False,ok,3929.0,SmolLM2-1.7B,smollm2-1.7b
+4000,0.9,False,ok,3929.0,SmolLM2-1.7B,smollm2-1.7b
+8000,0.1,,over_context,,SmolLM2-1.7B,smollm2-1.7b
+8000,0.5,,over_context,,SmolLM2-1.7B,smollm2-1.7b
+8000,0.9,,over_context,,SmolLM2-1.7B,smollm2-1.7b
+16000,0.1,,over_context,,SmolLM2-1.7B,smollm2-1.7b
+16000,0.5,,over_context,,SmolLM2-1.7B,smollm2-1.7b
+16000,0.9,,over_context,,SmolLM2-1.7B,smollm2-1.7b
+1000,0.1,True,ok,1035.0,Gemma 4 E2B,gemma4-e2b
+1000,0.5,True,ok,1035.0,Gemma 4 E2B,gemma4-e2b
+1000,0.9,True,ok,1035.0,Gemma 4 E2B,gemma4-e2b
+2000,0.1,True,ok,2010.0,Gemma 4 E2B,gemma4-e2b
+2000,0.5,True,ok,2010.0,Gemma 4 E2B,gemma4-e2b
+2000,0.9,True,ok,2010.0,Gemma 4 E2B,gemma4-e2b
+4000,0.1,True,ok,3942.0,Gemma 4 E2B,gemma4-e2b
+4000,0.5,True,ok,3942.0,Gemma 4 E2B,gemma4-e2b
+4000,0.9,True,ok,3942.0,Gemma 4 E2B,gemma4-e2b
+8000,0.1,,error: OutOfMemoryError,,Gemma 4 E2B,gemma4-e2b
+8000,0.5,,error: OutOfMemoryError,,Gemma 4 E2B,gemma4-e2b
+8000,0.9,,error: OutOfMemoryError,,Gemma 4 E2B,gemma4-e2b
+16000,0.1,,error: OutOfMemoryError,,Gemma 4 E2B,gemma4-e2b
+16000,0.5,,error: OutOfMemoryError,,Gemma 4 E2B,gemma4-e2b
+16000,0.9,,error: OutOfMemoryError,,Gemma 4 E2B,gemma4-e2b
+1000,0.1,True,ok,1032.0,Qwen2.5-3B,qwen2.5-3b
+1000,0.5,True,ok,1032.0,Qwen2.5-3B,qwen2.5-3b
+1000,0.9,True,ok,1032.0,Qwen2.5-3B,qwen2.5-3b
+2000,0.1,True,ok,2003.0,Qwen2.5-3B,qwen2.5-3b
+2000,0.5,True,ok,2003.0,Qwen2.5-3B,qwen2.5-3b
+2000,0.9,True,ok,2003.0,Qwen2.5-3B,qwen2.5-3b
+4000,0.1,True,ok,3943.0,Qwen2.5-3B,qwen2.5-3b
+4000,0.5,True,ok,3943.0,Qwen2.5-3B,qwen2.5-3b
+4000,0.9,True,ok,3943.0,Qwen2.5-3B,qwen2.5-3b
+8000,0.1,True,ok,7842.0,Qwen2.5-3B,qwen2.5-3b
+8000,0.5,True,ok,7842.0,Qwen2.5-3B,qwen2.5-3b
+8000,0.9,True,ok,7842.0,Qwen2.5-3B,qwen2.5-3b
+16000,0.1,True,ok,15538.0,Qwen2.5-3B,qwen2.5-3b
+16000,0.5,True,ok,15538.0,Qwen2.5-3B,qwen2.5-3b
+16000,0.9,True,ok,15538.0,Qwen2.5-3B,qwen2.5-3b
+1000,0.1,True,ok,1016.0,Phi-4-mini,phi4-mini
+1000,0.5,True,ok,1016.0,Phi-4-mini,phi4-mini
+1000,0.9,True,ok,1016.0,Phi-4-mini,phi4-mini
+2000,0.1,True,ok,1991.0,Phi-4-mini,phi4-mini
+2000,0.5,True,ok,1991.0,Phi-4-mini,phi4-mini
+2000,0.9,True,ok,1991.0,Phi-4-mini,phi4-mini
+4000,0.1,True,ok,3921.0,Phi-4-mini,phi4-mini
+4000,0.5,True,ok,3921.0,Phi-4-mini,phi4-mini
+4000,0.9,True,ok,3921.0,Phi-4-mini,phi4-mini
+8000,0.1,,error: OutOfMemoryError,,Phi-4-mini,phi4-mini
+8000,0.5,,error: OutOfMemoryError,,Phi-4-mini,phi4-mini
+8000,0.9,,error: OutOfMemoryError,,Phi-4-mini,phi4-mini
+16000,0.1,,error: OutOfMemoryError,,Phi-4-mini,phi4-mini
+16000,0.5,,error: OutOfMemoryError,,Phi-4-mini,phi4-mini
+16000,0.9,,error: OutOfMemoryError,,Phi-4-mini,phi4-mini

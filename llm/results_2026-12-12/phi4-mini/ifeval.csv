@@ -1,0 +1,51 @@
+id,type,q,answer,pass,model
+i1,word_count,"In exactly 3 words, say what you would do if your car breaks down.",Call for roadside assistance immediately.,False,phi4-mini
+i2,json_keys,"Reply in JSON with keys ""advice"" and ""urgency"" (low/high) for: a stranger has blurred vision at night.","```json
+{
+  ""advice"": ""The person should consult an eye care professional as soon as possible to determine if there is any underlying issue causing their symptoms."",
+  ""urgency"": ""high""
+}
+```",True,phi4-mini
+i3,language,Answer in Italian: where is the nearest pharmacy?,"La farmacia più vicina si trova all'indirizzo [Inserisci qui l'indirizzo della farmacia]. Per trovare la posizione esatta, puoi utilizzare un'app di mappatura come Google Maps o Apple Maps inserendo ""farmacia"" nella barra di ricerca e selezionando il risultato più vicino.
+
+Se hai bisogno di assistenza per una specifica città o zona, fammi sapere!",True,phi4-mini
+i4,include,Write one sentence that includes the word 'leaflet'.,The tourist handed out leaflets with information about local attractions to visitors at the city center.,True,phi4-mini
+i5,exclude_chars,Describe a gas station at night without using the letter 'z'.,"A dimly lit, quiet spot on an empty road stands tall with its neon sign flickering softly in shades of red and blue above it. The ground is littered lightly by scattered cigarette butts as cars pass through occasionally casting fleeting shadows over the pavement.
+
+Inside this small haven for travelers lies rows upon rows of fuel cans neatly arranged under bright lights that cast long beams across polished floors. A few patrons sit inside their vehicles or lean against walls sipping drinks while others stand near pumps filling up tanks before heading out into the cool evening air.
+
+
+The scent of gasoline mingles gently with faint traces of exhaust",True,phi4-mini
+i6,start,Start your answer with 'Okay:' and give one tip for driving in rain.,"Okay: Always reduce speed when you're caught in heavy rainfall to maintain better control of your vehicle, as wet roads can significantly decrease traction.",True,phi4-mini
+i7,lowercase,Answer in all lowercase: what should you check on a medicine box?,"check expiration date, storage conditions (temperature and light), dosage information, patient's name if it's for someone else, any warnings or side effects listed, manufacturer's contact details, lot number, packaging integrity to ensure it hasn't been tampered with.",True,phi4-mini
+i8,bullets,Give exactly 3 bullet points (lines starting with '- ') on how to check a website.,"- Verify that all links and images load correctly.
+- Check for broken or missing content, such as text not displaying properly.
+- Ensure there is no unexpected pop-up ads or malware warnings when visiting pages.",True,phi4-mini
+i9,end,End your answer with a question. Tell a tired driver to rest.,"Hey there, it looks like you've had quite an exhausting drive today! How about taking this opportunity for some well-deserved relaxation? Maybe grab yourself something nice and cozy at home or take that long overdue nap in front of the TV—what do you think?
+
+Wouldn't mind grabbing coffee too if you're up for another round after resting properly though!
+
+Isn’t everyone entitled to just unwind once in a while? What’s on your agenda tonight when we get back from our break?",True,phi4-mini
+i10,word_count,"In no more than 12 words, explain what 116117 is.",A sequence of numbers with alternating digits: one-one-six-eleven-seventeen.,True,phi4-mini
+i11,exclude,Write two sentences. Do not use the word 'doctor'.,"The nurse provided excellent care during my visit to the clinic.
+
+I felt much better after receiving advice from an experienced therapist at our wellness center.",True,phi4-mini
+i12,regex,Reply with only a number: how many wheels does a car have?,4,True,phi4-mini
+i13,wrapped,Wrap your whole answer in double quotes. Say hello.,"""Hello!""",True,phi4-mini
+i14,include_case,Answer in English with the word 'STOP' in capital letters somewhere: what does a red light mean?,"A red light means STOP, indicating that vehicles must come to an immediate halt before proceeding when it is safe and legal to do so. This signal helps prevent accidents by ensuring orderly traffic flow at intersections or pedestrian crossings. Always obey this instruction for your safety and others on the road! STOP",True,phi4-mini
+i15,json_keys,"Reply in JSON: {""numbers"": [three emergency-related phone numbers used in Italy]}","```json
+{
+  ""numbers"": [
+    ""112"",
+    ""115""
+  ]
+}
+```
+
+Note that while there is an official number for emergencies (112) and another one specifically designated as 'Police' or 'Carabinieri' which can be reached at 115, I included only these two since they represent distinct services within Italian law enforcement agencies.
+
+In reality, if you need to include all possible relevant contact information such as fire department (`118`), ambulance service (`155`) etc., it would look like this:
+
+```json
+{
+  ""numbers"": [""112"", """,True,phi4-mini

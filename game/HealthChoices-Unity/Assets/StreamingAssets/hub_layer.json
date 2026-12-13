@@ -1,5 +1,5 @@
 {
-  "_comment": "Exploration layer for V1 'Last Stop'. stories.json is never changed: every story node is played as an ENCOUNTER that the world unlocks (talk to someone, someone approaches you, the clock, the phone). A node reached from a choice plays at once, unless it is a 'root': then it waits for its own trigger. Positions are metres in the hub world (exterior around 0,0; shop interior around x=100). Conditions use the stories.json syntax: [var, op, value] | ['flag'|'noflag', NAME] | ['clock', op, minutes] | ['stage', op, n] | ['met', NPC] | ['notmet', NPC] | ['here', NPC]. Persona behaviour lives in personas.json.",
+  "_comment": "Exploration layer for V1 'Last Stop'. stories.json is never changed: every story node is played as an ENCOUNTER that the world unlocks (talk to someone, someone approaches you, the clock, the phone). A node reached from a choice plays at once, unless it is a 'root': then it waits for its own trigger. Positions are metres in the hub world (exterior around 0,0; shop interior around x=100). Conditions use the stories.json syntax: [var, op, value] | ['flag'|'noflag', NAME] | ['clock', op, minutes] | ['stage', op, n] | ['met', NPC] | ['notmet', NPC] | ['here', NPC]. Persona behaviour lives in personas.json. Quests: an encounter with 'quest' is listed in the quest log (J); kind 'goto' = a marker shows where to go, kind 'approach' = the person walks up to you when approachIf holds. Extra condition: ['played', node].",
   "version": "1.0",
   "scenario": "V1",
   "player": {
@@ -9,7 +9,7 @@
   },
   "clock": {
     "start": "23:48",
-    "secondsPerMinute": 7,
+    "secondsPerMinute": 18,
     "autoplaySecondsPerMinute": 4.0,
     "stages": [
       {
@@ -20,46 +20,68 @@
         "timer": 1.0
       },
       {
-        "at": 8,
+        "at": 10,
         "name": "Light hurts",
         "text": "The lights start to sting. The headache gets worse.",
         "blur": 0.25,
         "timer": 0.9,
         "effects": {
-          "HP": -1
-        }
+          "HP": -5
+        },
+        "warn": "Bright lights start to sting your eyes."
       },
       {
-        "at": 16,
+        "at": 20,
         "name": "Blurred vision",
         "text": "The edges of things swim. Reading is hard now.",
         "blur": 0.45,
         "timer": 0.8,
         "effects": {
-          "HP": -1
-        }
+          "HP": -5
+        },
+        "warn": "The price labels blur for a second. You blink it away."
       },
       {
-        "at": 24,
+        "at": 30,
         "name": "Chest tightness",
         "text": "Your chest feels tight. Something is very wrong.",
         "blur": 0.65,
         "timer": 0.7,
         "effects": {
-          "HP": -1
+          "HP": -5
+        },
+        "warn": "A heavy feeling spreads across your chest."
+      },
+      {
+        "at": 38,
+        "name": "Nausea",
+        "text": "You feel sick. Your hands will not stop shaking.",
+        "warn": "Your stomach turns. The room feels too warm.",
+        "blur": 0.75,
+        "timer": 0.65,
+        "effects": {
+          "HP": -5
         }
       }
     ],
-    "gatherAt": 26,
-    "crisisAt": 30,
+    "gatherAt": 30,
+    "crisisAt": 44,
     "ambulanceMinutes": 8,
     "call118": {
       "effects": {
-        "HP": 1
+        "HP": 5
       },
-      "earlyBefore": 16,
+      "earlyBefore": 20,
       "text": "Calling early buys time: the crew will be here before things get worse."
-    }
+    },
+    "calmSeconds": 60,
+    "gatherAfter": [
+      "v1_forum",
+      "v1_app",
+      "v1_daniel",
+      "v1_rosa"
+    ],
+    "gatherMax": 42
   },
   "spots": {
     "player_spawn": [
@@ -239,7 +261,7 @@
     "alex_table": [
       103.2,
       0,
-      3.8,
+      4.3,
       180
     ],
     "rosa_coffee": [
@@ -259,6 +281,18 @@
       0,
       -0.4,
       180
+    ],
+    "supplements_front": [
+      90.0,
+      0,
+      2.6,
+      180
+    ],
+    "produce_front": [
+      84.6,
+      0,
+      3.4,
+      0
     ]
   },
   "locations": [
@@ -288,6 +322,12 @@
       "label": "Counter",
       "spot": "counter_front",
       "interior": true
+    },
+    {
+      "id": "aisles",
+      "label": "Supermarket aisles",
+      "spot": "aisle",
+      "interior": true
     }
   ],
   "doors": [
@@ -316,7 +356,9 @@
   ],
   "roots": [
     "v1_station",
+    "v1_forum",
     "v1_sofia",
+    "v1_app",
     "v1_daniel",
     "v1_rosa",
     "v1_conflict"
@@ -347,10 +389,33 @@
         0,
         24
       ],
-      "cost": 4,
+      "cost": 2,
       "prompt": "Talk to the man by the coffee machine",
       "call": "You look pale, friend.",
-      "missed": "Alex has packed his laptop and driven off. Some conversations don't wait."
+      "missed": "Alex has packed his laptop and driven off. Some conversations don't wait.",
+      "quest": "The man with the laptop",
+      "hint": "",
+      "kind": "goto"
+    },
+    {
+      "node": "v1_forum",
+      "npc": "ALEX",
+      "trigger": "talk",
+      "window": [
+        0,
+        24
+      ],
+      "cost": 1,
+      "requires": [
+        [
+          "played",
+          "v1_station"
+        ]
+      ],
+      "prompt": "Ask Alex to show you the forum thread",
+      "quest": "Alex's forum thread",
+      "kind": "goto",
+      "missed": "Alex has gone, and his forum thread with him."
     },
     {
       "node": "v1_sofia",
@@ -360,12 +425,12 @@
         4,
         26
       ],
-      "cost": 5,
+      "cost": 2,
       "approachIf": [
         [
           "clock",
           ">=",
-          7
+          9
         ],
         [
           "near",
@@ -374,7 +439,36 @@
       ],
       "prompt": "Talk to the woman filming by the pumps",
       "call": "Oh no, you look awful!",
-      "missed": "Sofia's tyre is fixed. She drove off mid-story, phone still up."
+      "missed": "Sofia's tyre is fixed. She drove off mid-story, phone still up.",
+      "quest": "The woman with the flat tyre",
+      "kind": "approach"
+    },
+    {
+      "node": "v1_app",
+      "npc": "SOFIA",
+      "trigger": "talk",
+      "window": [
+        6,
+        26
+      ],
+      "cost": 2,
+      "requires": [
+        [
+          "played",
+          "v1_sofia"
+        ]
+      ],
+      "approachIf": [
+        [
+          "near",
+          10
+        ]
+      ],
+      "kind": "approach",
+      "quest": "Sofia's health app",
+      "prompt": "Ask Sofia about her health app",
+      "call": "Wait, you have to see this app!",
+      "missed": "Sofia drove off before she could show you her app."
     },
     {
       "node": "v1_daniel",
@@ -384,28 +478,12 @@
         10,
         28
       ],
-      "cost": 5,
-      "approachIf": [
-        [
-          "stage",
-          ">=",
-          2
-        ],
-        [
-          "near",
-          18
-        ]
-      ],
-      "approachIfAny": [
-        [
-          "HP",
-          "<=",
-          6
-        ]
-      ],
+      "cost": 3,
       "prompt": "Talk to the man by the minibus",
       "call": "Excuse me, are you all right?",
-      "missed": "The minibus has gone. Daniel had a monitor in the glovebox; you never asked."
+      "missed": "The minibus has gone. Daniel had a monitor in the glovebox; you never asked.",
+      "quest": "The teacher by the minibus",
+      "kind": "goto"
     },
     {
       "node": "v1_rosa",
@@ -415,7 +493,7 @@
         6,
         30
       ],
-      "cost": 3,
+      "cost": 2,
       "approachIf": [
         [
           "sitting"
@@ -433,7 +511,9 @@
       ],
       "prompt": "Talk to Signora Rosa",
       "call": "Madonna, sit down, sit down.",
-      "missed": "Signora Rosa went home at the end of her shift."
+      "missed": "Signora Rosa went home at the end of her shift.",
+      "quest": "Signora Rosa",
+      "kind": "approach"
     },
     {
       "node": "v1_conflict",
@@ -798,7 +878,7 @@
           "label": "Buy an espresso (1.20)",
           "text": "Hot and bitter. Caffeine can push blood pressure up for a while. Your temples pound harder.",
           "effects": {
-            "HP": -1
+            "HP": -5
           },
           "flags": [
             "HUB_COFFEE"
@@ -855,7 +935,7 @@
           "label": "Drink one",
           "text": "Sugar and caffeine. Your heart races. Bad idea with a pressure like yours.",
           "effects": {
-            "HP": -2
+            "HP": -10
           },
           "flags": [
             "HUB_ENERGY"
@@ -994,6 +1074,57 @@
         "Free blood-pressure check, Thursday 10-12, Croce Rossa. No appointment.",
         "Lost dog, white, answers to 'Biscotto'.",
         "TAXI 24h: ask at the counter."
+      ]
+    },
+    {
+      "id": "supplements",
+      "spot": "supplements_front",
+      "label": "Supplements display",
+      "verb": "Look",
+      "options": [
+        {
+          "label": "Read the box",
+          "text": "\"PRESSIONE OK! Lowers blood pressure naturally in 7 days.\" No authorisation number, no manufacturer address, and a promise to cure. Three red flags.",
+          "effects": {
+            "EVID": 1,
+            "CLARITY": 3
+          },
+          "flags": [
+            "HUB_SUPP_READ"
+          ],
+          "minutes": 1,
+          "once": true
+        },
+        {
+          "label": "Take one instead of your pills",
+          "text": "You swallow a capsule with a sip of water. Nothing changes, except the feeling that you did something. A supplement is not a medicine.",
+          "effects": {
+            "HP": -5,
+            "EVID": -1
+          },
+          "flags": [
+            "HUB_SUPP_TAKEN"
+          ],
+          "minutes": 1,
+          "once": true
+        }
+      ]
+    },
+    {
+      "id": "produce",
+      "spot": "produce_front",
+      "label": "Fruit and vegetables",
+      "verb": "Look",
+      "options": [
+        {
+          "label": "Look",
+          "text": "Bananas, tomatoes, spinach. Food rich in potassium and low in salt helps blood pressure over months. Tonight it will not.",
+          "effects": {
+            "CLARITY": 2
+          },
+          "minutes": 0,
+          "once": true
+        }
       ]
     }
   ],
@@ -1424,7 +1555,7 @@
     "crash": {
       "text": "Your vision doubles. The car scrapes the barrier and stops.",
       "effects": {
-        "HP": -2
+        "HP": -10
       },
       "flags": [
         "DROVE"
@@ -1459,7 +1590,7 @@
         "text": "The on-duty pharmacist looks at you through the night hatch and goes pale. \"Sit down. Read this while I call 118.\"",
         "game": "label",
         "effects": {
-          "HP": -1
+          "HP": -5
         },
         "flags": [
           "DROVE",
@@ -1470,7 +1601,7 @@
       "hospital": {
         "text": "You park crooked across two spaces by the ER doors. A nurse sees you sway and runs out.",
         "effects": {
-          "HP": -2
+          "HP": -10
         },
         "flags": [
           "DROVE"
@@ -1480,7 +1611,7 @@
       "home": {
         "text": "You make it to the sofa. At ten past one you can no longer read the clock. Your phone is in your hand.",
         "effects": {
-          "HP": -4
+          "HP": -20
         },
         "flags": [
           "DROVE"
@@ -1723,12 +1854,12 @@
     {
       "id": "call_early",
       "label": "Call 118 early",
-      "how": "Phone > 118, or ask Marco or Daniel, before about 18 min on the clock: the ambulance (8 min) arrives before everyone gathers, and the paramedic scene (v1_para) follows. Calling before 16 min also gives +1 HP."
+      "how": "Phone > 118, or ask Marco or Daniel, before about 22 min on the clock: the ambulance (8 min) arrives before everyone gathers, and the paramedic scene (v1_para) follows. Calling before 20 min also gives +5 HP."
     },
     {
       "id": "call_late",
       "label": "Call 118 late",
-      "how": "Calling after about 18 min: the crisis (v1_conflict, then v1_timed) comes first, then the ambulance."
+      "how": "Calling after about 22 min: the crisis (v1_conflict, then v1_timed) comes first, then the ambulance."
     }
   ],
   "games": {
@@ -2034,7 +2165,7 @@
       "title": "Drive",
       "laneScore": true,
       "perHazard": {
-        "HP": -1
+        "HP": -5
       },
       "reward": {
         "CLARITY": 4

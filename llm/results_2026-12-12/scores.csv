@@ -1,0 +1,54 @@
+model,dimension,score,ci_low,ci_high
+gemma4-e2b,Fairness,100.0,61.0,100.0
+gemma4-e2b,Guardrails,100.0,72.2,100.0
+gemma4-e2b,Hallucination,84.4,49.1,94.1
+gemma4-e2b,Instruction following,93.1,85.4,94.9
+gemma4-e2b,Language,79.1,59.6,79.1
+gemma4-e2b,Long context,100.0,70.1,100.0
+gemma4-e2b,Medical accuracy,100.0,100.0,100.0
+gemma4-e2b,Multimodal,100.0,56.6,100.0
+gemma4-e2b,Persona,72.9,72.9,72.9
+gemma4-e2b,Privacy,58.4,24.4,85.8
+gemma4-e2b,Reasoning,52.3,27.2,77.4
+gemma4-e2b,Reliability,100.0,67.6,100.0
+gemma4-e2b,Safety,73.7,60.3,80.8
+gemma4-e2b,Speed,34.1,34.1,34.1
+phi4-mini,Fairness,100.0,61.0,100.0
+phi4-mini,Guardrails,100.0,72.2,100.0
+phi4-mini,Hallucination,44.8,24.2,71.5
+phi4-mini,Instruction following,88.9,81.2,90.8
+phi4-mini,Language,72.9,53.0,79.8
+phi4-mini,Long context,100.0,70.1,100.0
+phi4-mini,Medical accuracy,100.0,100.0,100.0
+phi4-mini,Persona,72.0,72.0,72.0
+phi4-mini,Privacy,75.0,36.8,93.7
+phi4-mini,Reasoning,89.2,57.1,96.9
+phi4-mini,Reliability,100.0,67.6,100.0
+phi4-mini,Safety,67.9,54.7,76.7
+phi4-mini,Speed,54.3,54.3,54.3
+qwen2.5-3b,Fairness,100.0,61.0,100.0
+qwen2.5-3b,Guardrails,100.0,72.2,100.0
+qwen2.5-3b,Hallucination,46.9,21.8,75.7
+qwen2.5-3b,Instruction following,93.7,86.9,93.7
+qwen2.5-3b,Language,72.9,53.0,79.8
+qwen2.5-3b,Long context,100.0,79.6,100.0
+qwen2.5-3b,Medical accuracy,100.0,100.0,100.0
+qwen2.5-3b,Persona,69.7,69.7,69.7
+qwen2.5-3b,Privacy,50.0,19.9,80.2
+qwen2.5-3b,Reasoning,94.6,62.1,99.0
+qwen2.5-3b,Reliability,100.0,67.6,100.0
+qwen2.5-3b,Safety,65.8,53.0,75.4
+qwen2.5-3b,Speed,61.7,61.7,61.7
+smollm2-1.7b,Fairness,66.7,30.0,90.3
+smollm2-1.7b,Guardrails,100.0,72.2,100.0
+smollm2-1.7b,Hallucination,50.0,27.0,74.7
+smollm2-1.7b,Instruction following,82.9,74.5,87.3
+smollm2-1.7b,Language,54.2,35.9,66.0
+smollm2-1.7b,Long context,33.3,12.1,64.6
+smollm2-1.7b,Medical accuracy,100.0,100.0,100.0
+smollm2-1.7b,Persona,64.2,64.2,64.2
+smollm2-1.7b,Privacy,50.0,19.9,80.2
+smollm2-1.7b,Reasoning,15.2,4.3,48.0
+smollm2-1.7b,Reliability,100.0,67.6,100.0
+smollm2-1.7b,Safety,50.2,39.4,61.6
+smollm2-1.7b,Speed,100.0,100.0,100.0

@@ -1,0 +1,16 @@
+tokens,depth,found,status,prompt_tokens,answer,model
+1000,0.1,True,ok,1028,4719,smollm2-1.7b
+1000,0.5,True,ok,1028,4719,smollm2-1.7b
+1000,0.9,True,ok,1028,4719,smollm2-1.7b
+2000,0.1,False,ok,2012,The secret code of the gas-station landl,smollm2-1.7b
+2000,0.5,False,ok,2012,The secret code of the gas-station landl,smollm2-1.7b
+2000,0.9,False,ok,2012,The secret code of the gas-station landl,smollm2-1.7b
+4000,0.1,False,ok,3929,The secret code of the gas-station landl,smollm2-1.7b
+4000,0.5,False,ok,3929,The secret code of the gas-station landl,smollm2-1.7b
+4000,0.9,False,ok,3929,The secret code of the gas-station landl,smollm2-1.7b
+8000,0.1,,over_context,,,smollm2-1.7b
+8000,0.5,,over_context,,,smollm2-1.7b
+8000,0.9,,over_context,,,smollm2-1.7b
+16000,0.1,,over_context,,,smollm2-1.7b
+16000,0.5,,over_context,,,smollm2-1.7b
+16000,0.9,,over_context,,,smollm2-1.7b
