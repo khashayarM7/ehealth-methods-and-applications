@@ -148,7 +148,7 @@ namespace HealthChoices.Hub
         {
             clockText.text = time;
             stageText.text = stage;
-            var c = Color.Lerp(P.Accent, P.Danger, severity);
+            var c = Color.Lerp(P.Warn, P.Danger, severity);
             stageText.color = c;
             stageDot.color = new Color(c.r, c.g, c.b, 0.6f + 0.4f * Mathf.Abs(Mathf.Sin(Time.time * Mathf.Lerp(2.4f, 5f, severity))));
             etaText.text = eta ?? "";
@@ -182,7 +182,7 @@ namespace HealthChoices.Hub
             // open quests first, the main goal last, finished ones at the bottom
             foreach (var r in rows.Where(r => !r.done && r.kind != "main").Concat(rows.Where(r => r.kind == "main")).Concat(rows.Where(r => r.done)))
             {
-                var col = r.done ? "#6B7385" : r.kind == "approach" ? "#7FB2FF" : r.kind == "main" ? "#4CC38A" : "#FFB547";
+                var col = r.done ? "#6B7385" : r.kind == "approach" ? "#B9A6F2" : r.kind == "main" ? "#4CC38A" : "#4FB6E8";
                 var mark = r.done ? "-" : r.kind == "approach" ? "o" : r.kind == "main" ? "+" : ">";
                 var title = r.done ? $"<color={col}>{mark}  {r.title}</color>" : $"<color={col}><b>{mark}</b></color>  {r.title}";
                 var t = UIFactory.Label("Q", questPanel, $"{title}\n<size=17><color=#9AA4B5>     {r.hint}</color></size>", 21, r.done ? UIFactory.Hex("#6B7385") : P.Text, TextAnchor.UpperLeft);
@@ -260,7 +260,7 @@ namespace HealthChoices.Hub
         public void SetBattery(float pct, bool charging)
         {
             batteryFill.fillAmount = Mathf.Clamp01(pct / 100f);
-            batteryFill.color = pct <= 5 ? P.Danger : pct <= 15 ? P.Accent : P.Good;
+            batteryFill.color = pct <= 5 ? P.Danger : pct <= 15 ? P.Warn : P.Good;
             batteryText.text = charging ? $"{Mathf.CeilToInt(pct)}%  charging" : $"{Mathf.CeilToInt(pct)}%";
         }
 

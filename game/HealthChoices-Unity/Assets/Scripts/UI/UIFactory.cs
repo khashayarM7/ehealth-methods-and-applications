@@ -23,7 +23,9 @@ namespace HealthChoices.UI
             public static readonly Color Button = Hex("#1B2638E6");
             public static readonly Color ButtonHover = Hex("#2A3A56");
             public static readonly Color Locked = Hex("#121824D0");
-            public static readonly Color Accent = Hex("#FFB547");
+            public static readonly Color Accent = Hex("#4FB6E8");   // calm medical blue (was amber)
+            /// <summary>Caution / partly right: soft coral, between Good and Danger.</summary>
+            public static readonly Color Warn = Hex("#F28B6E");
             public static readonly Color Danger = Hex("#E5534B");
             public static readonly Color Good = Hex("#4CC38A");
             public static readonly Color Text = Hex("#EDEFF3");

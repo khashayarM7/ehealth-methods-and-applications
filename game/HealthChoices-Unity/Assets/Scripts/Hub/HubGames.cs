@@ -244,7 +244,7 @@ namespace HealthChoices.Hub
                     {
                         var k = i; var o = q.options[i];
                         var locked = o.requires != null && !gc.State.Check(o.requires);
-                        var label = locked ? $"<color=#7A8292>{i + 1}.  {o.text}</color>\n<size=20><color=#F2B544>{o.lockHint ?? "You don't know this yet"}</color></size>" : $"<b>{i + 1}.</b>  {o.text}";
+                        var label = locked ? $"<color=#7A8292>{i + 1}.  {o.text}</color>\n<size=20><color=#F28B6E>{o.lockHint ?? "You don't know this yet"}</color></size>" : $"<b>{i + 1}.</b>  {o.text}";
                         var b = UIFactory.Button("O" + i, body, label, () =>
                         {
                             if (locked) { gc.HubToast(o.lockHint ?? "You don't know this yet"); return; }
@@ -325,7 +325,7 @@ namespace HealthChoices.Hub
             }
             else { res = 0; why = "\"Hello? Are you still there?\" Silence costs time: say where you are and what is happening."; }
 
-            Line(body, res == 2 ? "Correct." : res == 1 ? "Partly." : "Not quite.", 30, res == 2 ? P.Good : res == 1 ? P.Accent : P.Danger, FontStyle.Bold);
+            Line(body, res == 2 ? "Correct." : res == 1 ? "Partly." : "Not quite.", 30, res == 2 ? P.Good : res == 1 ? P.Warn : P.Danger, FontStyle.Bold);
             if (!string.IsNullOrEmpty(why)) Line(body, why, 24, P.Muted, FontStyle.Italic);
             gc.SceneFx.Sfx(res == 2 ? "sfx_clue" : "sfx_click", 0.45f);
             yield return Wait(res == 2 ? 1.1f : 2.0f);
@@ -506,7 +506,7 @@ namespace HealthChoices.Hub
             var under = g.items.Where((it, i) => !on[i] && it.needed).ToList();
             var eff = new Dictionary<string, int>();
             UIFactory.Clear(body);
-            Line(body, over.Count + under.Count == 0 ? "Shared exactly what the crew needs." : "Shared, but:", 30, over.Count + under.Count == 0 ? P.Good : P.Accent, FontStyle.Bold);
+            Line(body, over.Count + under.Count == 0 ? "Shared exactly what the crew needs." : "Shared, but:", 30, over.Count + under.Count == 0 ? P.Good : P.Warn, FontStyle.Bold);
             foreach (var o in over) Line(body, $"<b>{o.label}</b>: the crew doesn't need it tonight. Share the minimum.", 22, P.Muted);
             foreach (var u in under) Line(body, $"<b>{u.label}</b>: without it the crew is guessing.", 22, P.Muted);
             Line(body, "The official record is the safe place for this, not an app that asked for your contacts.", 22, P.Accent);
@@ -572,7 +572,7 @@ namespace HealthChoices.Hub
                     var hits = st.targets.Count(found.Contains);
                     var ok = hits == st.targets.Count && wrong == 0;
                     if (ok) { score++; Add(eff, g.perCorrect); }
-                    Line(body, ok ? "All found." : $"Found {hits} of {st.targets.Count}" + (wrong > 0 ? $", {wrong} wrong tap(s)" : "") + ". Name and strength, expiry, and the AIC code that proves it is authorised.", 24, ok ? P.Good : P.Accent, FontStyle.Bold);
+                    Line(body, ok ? "All found." : $"Found {hits} of {st.targets.Count}" + (wrong > 0 ? $", {wrong} wrong tap(s)" : "") + ". Name and strength, expiry, and the AIC code that proves it is authorised.", 24, ok ? P.Good : P.Warn, FontStyle.Bold);
                     yield return Continue(body);
                 }
                 else
@@ -626,8 +626,8 @@ namespace HealthChoices.Hub
             {
                 var b0 = blk;
                 int size = blk.style == "h1" ? 30 : blk.style == "meta" ? 20 : 24;
-                var text = blk.style == "h1" ? $"<b>{blk.text}</b>" : blk.style == "meta" ? $"<color=#9AA4B5>{blk.text}</color>" : blk.style == "image" ? $"<i><color=#8C96A8>{blk.text}</color></i>" : blk.style == "button" ? $"<b><color=#FFD27A>{blk.text}</color></b>" : blk.text;
-                var bg = blk.style == "comment" ? new Color(1, 1, 1, 0.05f) : blk.style == "button" ? UIFactory.Hex("#3A2A10") : new Color(1, 1, 1, 0.025f);
+                var text = blk.style == "h1" ? $"<b>{blk.text}</b>" : blk.style == "meta" ? $"<color=#9AA4B5>{blk.text}</color>" : blk.style == "image" ? $"<i><color=#8C96A8>{blk.text}</color></i>" : blk.style == "button" ? $"<b><color=#9FD8F2>{blk.text}</color></b>" : blk.text;
+                var bg = blk.style == "comment" ? new Color(1, 1, 1, 0.05f) : blk.style == "button" ? UIFactory.Hex("#12324A") : new Color(1, 1, 1, 0.025f);
                 btns[blk] = UIFactory.Button("B", body, text, () =>
                 {
                     if (tapped.Contains(b0)) return;
@@ -665,7 +665,7 @@ namespace HealthChoices.Hub
             Add(eff, sc?.perHit, hits);
             Add(eff, sc?.perMiss, misses);
             UIFactory.Clear(body);
-            Line(body, $"{(page.reliable ? "Trust signals" : "Red flags")} found: <b>{hits}</b> of {targets.Count}" + (misses > 0 ? $"    Wrong taps: <b>{misses}</b>" : ""), 30, hits == targets.Count && misses == 0 ? P.Good : P.Accent, FontStyle.Bold);
+            Line(body, $"{(page.reliable ? "Trust signals" : "Red flags")} found: <b>{hits}</b> of {targets.Count}" + (misses > 0 ? $"    Wrong taps: <b>{misses}</b>" : ""), 30, hits == targets.Count && misses == 0 ? P.Good : P.Warn, FontStyle.Bold);
             foreach (var m in targets.Where(t => !tapped.Contains(t)).Take(4)) Line(body, $"Missed: <b>{Short(m.text)}</b>  {m.why}", 22, P.Muted);
             Line(body, page.reliable ? "A trustworthy page names who wrote it, when it was reviewed and its sources, and sells nothing." : "Who wrote it, who profits, what is the evidence, how old is it?", 22, P.Accent);
             yield return Continue(body);

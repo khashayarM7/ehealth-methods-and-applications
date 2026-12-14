@@ -78,10 +78,10 @@ namespace HealthChoices.Visual
         RectTransform Car()
         {
             var rt = Card("Dashboard", new Vector2(560, 150), new Color(0.02f, 0.03f, 0.05f, 0.82f));
-            blink = UIFactory.IconImage("Warn", rt, "triangle-alert", P.Accent, 64);
+            blink = UIFactory.IconImage("Warn", rt, "triangle-alert", P.Warn, 64);
             blink.rectTransform.anchorMin = blink.rectTransform.anchorMax = new Vector2(0, 0.5f);
             blink.rectTransform.anchoredPosition = new Vector2(70, 8);
-            var w = Txt(rt, "ENGINE", 22, P.Accent, TextAnchor.MiddleCenter, true);
+            var w = Txt(rt, "ENGINE", 22, P.Warn, TextAnchor.MiddleCenter, true);
             w.rectTransform.Place(new Vector2(0, 0), new Vector2(0, 0), new Vector2(20, 8), new Vector2(120, 40));
             clock = Txt(rt, "23:40", 64, new Color(0.55f, 0.9f, 1f), TextAnchor.MiddleCenter, true);
             clock.rectTransform.Place(new Vector2(0.25f, 0), new Vector2(0.6f, 1));

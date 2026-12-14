@@ -92,7 +92,7 @@ namespace HealthChoices.Game
 
         static readonly Dictionary<string, string> SpeakerColor = new Dictionary<string, string>
         {
-            { "ALEX", "#D9822B" }, { "SOFIA", "#D9488F" }, { "DANIEL", "#4A7BD0" }, { "ROSA", "#5FA35F" },
+            { "ALEX", "#2A9D8F" }, { "SOFIA", "#D9488F" }, { "DANIEL", "#4A7BD0" }, { "ROSA", "#5FA35F" },
             { "OPERATOR", "#4C9A9A" }, { "ASSISTANT", "#8A6BD1" }, { "PARAMEDIC", "#D04A4A" },
         };
 
@@ -470,7 +470,7 @@ namespace HealthChoices.Game
                 var c = n.choices[i];
                 var ok = State.Check(c.req);
                 var text = $"<b>{i + 1}.</b>  {c.label}";
-                if (!ok) text = $"<color=#7D8799>{i + 1}.  {c.label}</color>\n<size=22><color=#F2B544>Locked: {c.lockHint ?? "not available yet"}</color></size>";
+                if (!ok) text = $"<color=#7D8799>{i + 1}.  {c.label}</color>\n<size=22><color=#F28B6E>Locked: {c.lockHint ?? "not available yet"}</color></size>";
                 else if (ShowEffects && c.effects.Count > 0) text += $"\n<size=20><color=#9AA4B5>{Fx(c.effects)}{(c.flags.Count > 0 ? "  [" + string.Join(", ", c.flags) + "]" : "")}</color></size>";
                 UIFactory.Button("Choice" + i, choicesRoot, text, () =>
                 {
@@ -545,7 +545,7 @@ namespace HealthChoices.Game
             }
             var ink = sourceLight ? UIFactory.Hex("#1A1D24") : P.Text;
             var muted = sourceLight ? UIFactory.Hex("#5A6070") : P.Muted;
-            var accentInk = sourceLight ? UIFactory.Hex("#B4520F") : P.Accent;
+            var accentInk = sourceLight ? UIFactory.Hex("#1C6E9E") : P.Accent;
 
             var head = UIFactory.Rect("Head", content);
             UIFactory.HLayout(head.gameObject, 10, 0, TextAnchor.MiddleLeft).childForceExpandWidth = false;
@@ -909,7 +909,7 @@ namespace HealthChoices.Game
             Log.finalFlags = State.flags.ToList();
 
             var content = OpenScreen("Chapter complete", true, 0.15f);
-            var col = o.id == "good" ? P.Good : o.id == "mid" ? P.Accent : P.Danger;
+            var col = o.id == "good" ? P.Good : o.id == "mid" ? P.Warn : P.Danger;
             BigTitle(o.title.ToUpperInvariant(), $"{Scenario.hpLabel}: {State.Get("HP")} / {GameState.HpMax}", col, 160);
             var ot = UIFactory.Label("Outcome", content, o.title, 64, col, TextAnchor.UpperLeft);
             ot.font = UIFactory.TitleFont;
@@ -1298,7 +1298,7 @@ namespace HealthChoices.Game
             play.Build(root, fx);
             fx.BuildFront(root, stage);
 
-            toastPanel = UIFactory.RoundPanel("Toast", root, new Color(0.1f, 0.07f, 0.02f, 0.94f)).rectTransform;
+            toastPanel = UIFactory.RoundPanel("Toast", root, new Color(0.04f, 0.08f, 0.13f, 0.94f)).rectTransform;
             toastPanel.Place(new Vector2(0.3f, 1), new Vector2(0.7f, 1), new Vector2(0, -292), new Vector2(0, -212));
             toastText = UIFactory.Label("Text", toastPanel, "", 28, P.Accent, TextAnchor.MiddleCenter, FontStyle.Bold);
             toastText.rectTransform.Fill(10);

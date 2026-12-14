@@ -409,7 +409,7 @@ namespace HealthChoices.Game
             UIFactory.Clear(relRows);
             foreach (var x in rels)
             {
-                var col = x.level >= 2 ? P.Good : x.level >= 1 ? UIFactory.Hex("#9BE3B8") : x.level <= -2 ? P.Danger : x.level < 0 ? P.Accent : P.Muted;
+                var col = x.level >= 2 ? P.Good : x.level >= 1 ? UIFactory.Hex("#9BE3B8") : x.level <= -2 ? P.Danger : x.level < 0 ? P.Warn : P.Muted;
                 var row = UIFactory.Rect(x.name, relRows);
                 UIFactory.Size(row.gameObject, 30);
                 var n = UIFactory.Label("Name", row, x.name, 17, P.Text, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -567,7 +567,7 @@ namespace HealthChoices.Game
                 if (hpGhost < hpShown) hpGhost = hpShown;
                 var frac = hpShown / hpMax;
                 HpFill.fillAmount = frac; hpGhostImg.fillAmount = hpGhost / hpMax;
-                HpFill.color = frac >= 0.7f ? P.Good : frac >= 0.5f ? P.Accent : P.Danger;
+                HpFill.color = frac >= 0.7f ? P.Good : frac >= 0.5f ? P.Warn : P.Danger;
                 HpValue.text = $"{Mathf.RoundToInt(hpShown)}<size=20><color=#9AA4B5> / {hpMax}</color></size>";
             }
             // heart beats faster as health drops

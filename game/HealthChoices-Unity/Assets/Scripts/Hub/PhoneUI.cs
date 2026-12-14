@@ -194,7 +194,7 @@ namespace HealthChoices.Hub
                 for (int i = 0; i < pages.Count; i++)
                 {
                     var k = i; var pg = pages[i];
-                    var tag = L.phone.sourceCheck.pages.Contains(pg.id) ? (checkedPages.Contains(pg.id) ? "  <color=#4CC38A>(checked)</color>" : "  <color=#FFB547>(Source Check)</color>") : "";
+                    var tag = L.phone.sourceCheck.pages.Contains(pg.id) ? (checkedPages.Contains(pg.id) ? "  <color=#4CC38A>(checked)</color>" : "  <color=#4FB6E8>(Source Check)</color>") : "";
                     Row($"<b>{pg.title}</b>\n<size=17><color=#7FA7FF>{pg.url}</color></size>{tag}", null, () => Sink(k), null, 21);
                 }
                 var rp = 0;

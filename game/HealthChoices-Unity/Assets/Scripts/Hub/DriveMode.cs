@@ -514,7 +514,7 @@ namespace HealthChoices.Hub
             }
             var ds = L.drive.destinations;
             var planned = D.GetComponent<PhoneUI>()?.PlannedDestination;
-            var items = ds.Select(d => new HubUI.Item { label = $"{d.label}  ({d.km} km)" + (d.id == planned ? "   <color=#FFB547>route saved</color>" : ""), locked = d.requires != null && !D.Cond(d.requires) }).ToList();
+            var items = ds.Select(d => new HubUI.Item { label = $"{d.label}  ({d.km} km)" + (d.id == planned ? "   <color=#4FB6E8>route saved</color>" : ""), locked = d.requires != null && !D.Cond(d.requires) }).ToList();
             var pick = -2;
             yield return D.Ui.Menu("Where to?", "Blurred vision and a pounding head. Driving now puts you, and everyone on the road, at risk.", items, i => pick = i);
             if (pick < 0) yield break;

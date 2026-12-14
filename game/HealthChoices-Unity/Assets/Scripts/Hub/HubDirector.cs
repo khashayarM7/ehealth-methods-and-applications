@@ -1494,7 +1494,7 @@ namespace HealthChoices.Hub
             fx.FadeInAsync(0.9f);
 
             var time = TimeText(Clock + (byCar ? 3 : 19));
-            var col = id == "good" ? new Color(0.5f, 0.92f, 0.62f) : id == "mid" ? new Color(1f, 0.78f, 0.36f) : new Color(1f, 0.38f, 0.33f);
+            var col = id == "good" ? new Color(0.5f, 0.92f, 0.62f) : id == "mid" ? new Color(0.95f, 0.55f, 0.43f) : new Color(1f, 0.38f, 0.33f);
             var line = id == "good" ? "Treated in time." : id == "mid" ? "A long night on the ward begins." : "Straight to intensive care.";
             if (byCar) line = "You drove yourself here.  " + line;
 

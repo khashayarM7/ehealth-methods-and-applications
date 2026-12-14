@@ -151,7 +151,7 @@ namespace HealthChoices.Visual
                 var spot = s;
                 var rt = UIFactory.Rect("Spot", fx.HotspotLayer);
                 rt.anchorMin = rt.anchorMax = new Vector2(s.x, 1 - s.y); rt.sizeDelta = new Vector2(120, 120);
-                var ring = UIFactory.Panel("Ring", rt, new Color(1, 0.75f, 0.3f, 0.5f));
+                var ring = UIFactory.Panel("Ring", rt, new Color(0.31f, 0.71f, 0.91f, 0.5f));
                 ring.sprite = UIFactory.Radial(true, 0, 0.9f); ring.rectTransform.Fill();
                 var dot = UIFactory.RoundPanel("Dot", rt, new Color(0.05f, 0.05f, 0.08f, 0.85f), 3f);
                 dot.rectTransform.anchorMin = dot.rectTransform.anchorMax = new Vector2(0.5f, 0.5f); dot.rectTransform.sizeDelta = new Vector2(56, 56);
@@ -183,7 +183,7 @@ namespace HealthChoices.Visual
                 foreach (var (s, rt, ring) in rings)
                 {
                     var seen = visited.Contains(s);
-                    ring.color = seen ? new Color(0.3f, 0.9f, 0.6f, 0.35f) : new Color(1, 0.75f, 0.3f, 0.35f + 0.3f * Mathf.Sin(t * 3 + s.x * 9));
+                    ring.color = seen ? new Color(0.3f, 0.9f, 0.6f, 0.35f) : new Color(0.31f, 0.71f, 0.91f, 0.35f + 0.3f * Mathf.Sin(t * 3 + s.x * 9));
                     ring.rectTransform.localScale = Vector3.one * (seen ? 0.8f : 0.9f + 0.15f * Mathf.Sin(t * 3 + s.x * 9));
                 }
                 if (AutoPlay && t > autoAt)
@@ -304,7 +304,7 @@ namespace HealthChoices.Visual
             var msg = extra == 0 ? "Good: only what a video call needs. Your ID, contacts and full records stay with you."
                     : $"{extra} permission(s) the app does not need are still on. Data you share cannot be taken back.";
             if (neededOff > 0) msg += "\nWithout camera and microphone the doctor cannot see or hear you.";
-            yield return Message(msg, extra == 0 ? P.Good : P.Accent, 3.5f);
+            yield return Message(msg, extra == 0 ? P.Good : P.Warn, 3.5f);
         }
 
         static void Paint(Button b, string label, bool on)
@@ -347,7 +347,7 @@ namespace HealthChoices.Visual
             if (ok) r.Add(d.reward);
             r.summary = ok ? "steady" : "moved";
             fx.Sfx("sfx_clue", 0.4f);
-            yield return Message(ok ? (d.outro ?? "Beep. A clean reading.") : "You moved too much. The reading is rough, but it is still very high.", ok ? P.Good : P.Accent, 2.2f);
+            yield return Message(ok ? (d.outro ?? "Beep. A clean reading.") : "You moved too much. The reading is rough, but it is still very high.", ok ? P.Good : P.Warn, 2.2f);
         }
 
         // =====================================================================
@@ -431,7 +431,7 @@ namespace HealthChoices.Visual
                 if (Escape()) { skip = true; yield break; }
                 var right = pick == answer;
                 if (right) correct++;
-                yield return Message(right ? "Clear. The operator types fast." : pick < 0 ? "Silence. The operator has to ask again." : "Too vague. The operator asks again, precious seconds lost.", right ? P.Good : P.Accent, 1.6f);
+                yield return Message(right ? "Clear. The operator types fast." : pick < 0 ? "Silence. The operator has to ask again." : "Too vague. The operator asks again, precious seconds lost.", right ? P.Good : P.Warn, 1.6f);
             }
 
             // Breathe slowly while the ambulance comes

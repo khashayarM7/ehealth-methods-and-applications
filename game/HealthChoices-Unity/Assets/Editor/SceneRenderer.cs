@@ -589,7 +589,7 @@ namespace HealthChoices.EditorTools
             Box(p + new Vector3(7.8f, 5.6f, 0.25f), new Vector3(7.2f, 2.6f, 0.15f), green);
             Box(p + new Vector3(7.8f, 5.6f, 0.2f), new Vector3(7.4f, 2.8f, 0.1f), Mat(Hex("#E8EEF0"), 0.3f));
             Text("AREA DI SERVIZIO", p + new Vector3(7.8f, 6.2f, 0.34f), 0, 0.75f, Color.white);
-            Text("USCITA 24  -  500 m", p + new Vector3(7.8f, 5.1f, 0.34f), 0, 0.6f, Hex("#FFE27A"));
+            Text("USCITA 24  -  500 m", p + new Vector3(7.8f, 5.1f, 0.34f), 0, 0.6f, Color.white);
             Box(p + new Vector3(0.2f, 5.6f, 0.25f), new Vector3(5.6f, 2.0f, 0.15f), green);
             Text("A1  MILANO", p + new Vector3(0.2f, 5.6f, 0.34f), 0, 0.62f, Color.white);
             // the signs face the driver (camera at +z looking -z)
@@ -608,9 +608,9 @@ namespace HealthChoices.EditorTools
                 var z = 0.32f * side; var ry = side > 0 ? 0 : 180;
                 Text("DA ROSA", new Vector3(0, 9.75f, z), ry, 0.8f, Color.white, parent: t);
                 Text("BENZINA", new Vector3(-0.6f * side, 8.6f, z), ry, 0.42f, Color.white, parent: t);
-                Text("1.899", new Vector3(0.75f * side, 8.6f, z), ry, 0.5f, Hex("#FFB547"), parent: t);
+                Text("1.899", new Vector3(0.75f * side, 8.6f, z), ry, 0.5f, Hex("#6FD3F7"), parent: t);
                 Text("DIESEL", new Vector3(-0.6f * side, 7.7f, z), ry, 0.42f, Color.white, parent: t);
-                Text("1.789", new Vector3(0.75f * side, 7.7f, z), ry, 0.5f, Hex("#FFB547"), parent: t);
+                Text("1.789", new Vector3(0.75f * side, 7.7f, z), ry, 0.5f, Hex("#6FD3F7"), parent: t);
                 Text("APERTO 24h", new Vector3(0, 6.6f, z), ry, 0.42f, Hex("#7FE0D0"), parent: t);
             }
             Point(t.TransformPoint(new Vector3(0, 9.5f, 1.6f)), Brand, 2.2f * glow, 12);
@@ -638,8 +638,8 @@ namespace HealthChoices.EditorTools
             foreach (var x in new[] { -4f, 4f })
             {
                 Box(new Vector3(x, 0.11f, 0), new Vector3(1.4f, 0.22f, 7.2f), Mat(Concrete, 0.3f));
-                Box(new Vector3(x, 0.12f, 3.65f), new Vector3(1.42f, 0.24f, 0.3f), Mat(Hex("#F2C230"), 0.3f));
-                Box(new Vector3(x, 0.12f, -3.65f), new Vector3(1.42f, 0.24f, 0.3f), Mat(Hex("#F2C230"), 0.3f));
+                Box(new Vector3(x, 0.12f, 3.65f), new Vector3(1.42f, 0.24f, 0.3f), Mat(Hex("#D5DBE3"), 0.3f));
+                Box(new Vector3(x, 0.12f, -3.65f), new Vector3(1.42f, 0.24f, 0.3f), Mat(Hex("#D5DBE3"), 0.3f));
                 Box(new Vector3(x, 2.7f, 0), new Vector3(0.45f, 5.0f, 0.45f), Mat(Hex("#D9D6CF"), 0.3f));
                 Pump(new Vector3(x, 0.22f, -1.9f), x < 0 ? 1 : 3);
                 Pump(new Vector3(x, 0.22f, 1.9f), x < 0 ? 2 : 4);
@@ -740,7 +740,7 @@ namespace HealthChoices.EditorTools
             Box(new Vector3(max.x + 0.05f, c.y, c.z), new Vector3(0.1f, s.y, s.z), wall);
         }
 
-        static readonly string[] ProductColors = { "#D93A3A", "#F2C230", "#2F6FEB", "#4CC38A", "#F08A24", "#8E5CF0", "#E8E4D8", "#22A6B3", "#C0392B", "#F5D6A0" };
+        static readonly string[] ProductColors = { "#D93A3A", "#5FB8D9", "#2F6FEB", "#4CC38A", "#F08A24", "#8E5CF0", "#E8E4D8", "#22A6B3", "#C0392B", "#F5D6A0" };
 
         static void Shelf(Vector3 p, float rotY, float width, float height, int levels, float depth = 0.5f, bool products = true, string[] colors = null)
         {
@@ -754,7 +754,7 @@ namespace HealthChoices.EditorTools
             {
                 var y = 0.12f + l * (height - 0.2f) / levels;
                 Box(new Vector3(0, y, 0), new Vector3(width, 0.04f, depth), metal, 0, t);
-                Box(new Vector3(0, y + 0.03f, depth / 2), new Vector3(width, 0.06f, 0.01f), Mat(Hex("#F2C230"), 0.3f), 0, t); // price strip
+                Box(new Vector3(0, y + 0.03f, depth / 2), new Vector3(width, 0.06f, 0.01f), Mat(Hex("#E9EEF2"), 0.3f), 0, t); // price strip
                 if (!products) continue;
                 var x = -width / 2 + 0.06f;
                 while (x < width / 2 - 0.12f)
@@ -801,7 +801,7 @@ namespace HealthChoices.EditorTools
             foreach (var z in new[] { -4.96f })
             {
                 Box(new Vector3(cx, 0.45f, z), new Vector3(w, 0.9f, 0.04f), Mat(Hex("#B8322F"), 0.3f));
-                Box(new Vector3(cx, 0.92f, z + 0.01f), new Vector3(w, 0.05f, 0.04f), Mat(Hex("#F2C230"), 0.3f));
+                Box(new Vector3(cx, 0.92f, z + 0.01f), new Vector3(w, 0.05f, 0.04f), Mat(Hex("#D5DBE3"), 0.3f));
             }
             foreach (var x in new[] { left + 0.04f, 6.96f }) Box(new Vector3(x, 0.45f, 0), new Vector3(0.04f, 0.9f, 10.5f), Mat(Hex("#B8322F"), 0.3f));
             // ceiling tubes (cool, a bit green, like a real night shop), on a 3 m grid over the whole floor
@@ -832,13 +832,13 @@ namespace HealthChoices.EditorTools
             Text("116117", new Vector3(2.4f, 1.5f, -4.9f), 0, 0.14f, Hex("#2A2F3A"));
             Anchor("poster", new Vector3(2.4f, 1.95f, -4.9f));
             // Back wall, right: drink coolers at the end of the aisle
-            Cooler(new Vector3(-5.0f, 0, -4.55f), 0, 3, new[] { "#D93A3A", "#F2C230", "#2F6FEB", "#4CC38A", "#F08A24", "#FFFFFF" });
+            Cooler(new Vector3(-5.0f, 0, -4.55f), 0, 3, new[] { "#D93A3A", "#5FB8D9", "#2F6FEB", "#4CC38A", "#F08A24", "#FFFFFF" });
             Anchor("fridges", new Vector3(-5.0f, 1.5f, -4.3f));
             // Gondola (two shelves back to back) and a wall shelf: the aisle is x -6.2..-3.8
             Shelf(new Vector3(-2.75f, 0, -1.3f), 90, 3.6f, 1.75f, 5, 0.5f);
             Shelf(new Vector3(-3.27f, 0, -1.3f), -90, 3.6f, 1.75f, 5, 0.5f, true, new[] { "#E8E4D8", "#2F6FEB", "#D93A3A", "#4CC38A", "#F5D6A0", "#8E5CF0" });
             Box(new Vector3(-3.02f, 1.85f, -1.3f), new Vector3(0.08f, 0.22f, 3.6f), Mat(Hex("#2B2F38"), 0.4f));
-            Shelf(new Vector3(-6.7f, 0, -1.0f), 90, 6.0f, 2.1f, 6, 0.5f, true, new[] { "#F08A24", "#F2C230", "#D93A3A", "#22A6B3", "#E8E4D8" });
+            Shelf(new Vector3(-6.7f, 0, -1.0f), 90, 6.0f, 2.1f, 6, 0.5f, true, new[] { "#F08A24", "#5FB8D9", "#D93A3A", "#22A6B3", "#E8E4D8" });
             foreach (var (txt, z) in new[] { ("BEVANDE", -3.2f), ("SNACK", 0.4f) })
             {
                 Box(new Vector3(-5.0f, 2.75f, z), new Vector3(1.4f, 0.35f, 0.04f), Mat(Hex("#2F6FEB"), 0.3f, Hex("#2F6FEB"), 0.4f));
@@ -847,7 +847,7 @@ namespace HealthChoices.EditorTools
             }
             Anchor("aisle_end", new Vector3(-5.0f, 1.2f, -3.0f));
             // Energy-drink display, front right of the coffee view
-            Shelf(new Vector3(-2.2f, 0, 2.1f), 90, 1.5f, 1.45f, 4, 0.6f, true, new[] { "#22E07A", "#F2C230", "#1ED6FF", "#FF3DA5", "#1A1D24" });
+            Shelf(new Vector3(-2.2f, 0, 2.1f), 90, 1.5f, 1.45f, 4, 0.6f, true, new[] { "#22E07A", "#5FB8D9", "#1ED6FF", "#FF3DA5", "#1A1D24" });
             Shelf(new Vector3(-2.82f, 0, 2.1f), -90, 1.5f, 1.45f, 4, 0.6f, true, new[] { "#E8E4D8", "#F08A24", "#2F6FEB" });
             Box(new Vector3(-2.5f, 1.6f, 2.1f), new Vector3(1.2f, 0.32f, 1.5f), Mat(Hex("#1A1D24"), 0.3f, Hex("#22E07A"), 0.35f));
             Text("ENERGY", new Vector3(-1.88f, 1.6f, 2.1f), 90, 0.2f, Hex("#5CFF9D"));
@@ -862,17 +862,17 @@ namespace HealthChoices.EditorTools
             Box(new Vector3(3.7f, 1.2f, -1.4f), new Vector3(0.5f, 0.25f, 0.3f), Mat(Hex("#C9A574"), 0.3f));
             Text("CAMOMILLA", new Vector3(3.7f, 1.2f, -1.24f), 0, 0.07f, Hex("#3A2A20"));
             Anchor("counter", new Vector3(4.2f, 1.15f, -1.5f));
-            Shelf(new Vector3(4.9f, 0, -4.6f), 0, 3.0f, 2.2f, 6, 0.4f, true, new[] { "#E8E4D8", "#C0392B", "#F2C230", "#2A2F3A", "#2F6FEB" });
+            Shelf(new Vector3(4.9f, 0, -4.6f), 0, 3.0f, 2.2f, 6, 0.4f, true, new[] { "#E8E4D8", "#C0392B", "#5FB8D9", "#2A2F3A", "#2F6FEB" });
             Box(new Vector3(4.0f, 1.62f, -4.35f), new Vector3(0.42f, 0.3f, 0.14f), Mat(Hex("#E23B3B"), 0.4f, Hex("#E23B3B"), 0.3f));
             Box(new Vector3(4.0f, 1.62f, -4.27f), new Vector3(0.18f, 0.05f, 0.01f), Mat(Color.white, 0.4f, Color.white, 0.6f));
             Box(new Vector3(4.0f, 1.62f, -4.27f), new Vector3(0.05f, 0.18f, 0.01f), Mat(Color.white, 0.4f, Color.white, 0.6f));
             Anchor("firstaid", new Vector3(4.0f, 1.62f, -4.35f));
-            Shelf(new Vector3(6.6f, 0, 0.6f), -90, 2.4f, 1.6f, 4, 0.5f, true, new[] { "#F08A24", "#F2C230", "#D93A3A", "#8E5CF0" });
+            Shelf(new Vector3(6.6f, 0, 0.6f), -90, 2.4f, 1.6f, 4, 0.5f, true, new[] { "#F08A24", "#5FB8D9", "#D93A3A", "#8E5CF0" });
             Anchor("snacks", new Vector3(6.4f, 1.0f, 0.6f));
             Model("Furniture/pottedPlant", new Vector3(6.3f, 0, 4.6f), 20, 0.22f, 0.2f);
             Model("Furniture/trashcan", new Vector3(1.9f, 0, -4.4f), 0, 0.2f, 0.4f);
             // promo posters on the side walls
-            Box(new Vector3(6.95f, 2.1f, -2.6f), new Vector3(0.02f, 0.8f, 1.2f), Mat(Hex("#F2C230"), 0.2f));
+            Box(new Vector3(6.95f, 2.1f, -2.6f), new Vector3(0.02f, 0.8f, 1.2f), Mat(Hex("#4FB6E8"), 0.2f));
             Text("2 x 1", new Vector3(6.92f, 2.1f, -2.6f), -90, 0.3f, Brand);
         }
 
