@@ -10,7 +10,7 @@ Personas: Alex Moretti, Sofia Romano, Daniel Conti. Main scenario: V1 "Last Stop
 | Folder | Contents |
 |---|---|
 | `game/HealthChoices-Unity/` | Unity 6000.3.28f1 project (hub mode + classic mode). Open it in Unity Hub. See its own `README.md` and `ASSET_CREDITS.md`. |
-| `game/HealthChoices-Unity/Docs/` | Hub report, voice line lists, licences, gameplay screenshots (incl. `screens/walkthrough_2026-12-09`). |
+| `game/HealthChoices-Unity/Docs/` | Hub report, voice line lists, licences, gameplay screenshots (incl. `screens/walkthrough_2026-12-14`, the current colours; `walkthrough_2026-12-09` is the older set used by the report). |
 | `design/v3/` | Story data v3.2 (`stories.json`), build script, V1 script, design spec, FigJam drawing script. |
 | `design/flows/` | Scenario flow charts (V5 Night Train). |
 | `design/ideas/` | Early game idea sheets (v1, v2). |
