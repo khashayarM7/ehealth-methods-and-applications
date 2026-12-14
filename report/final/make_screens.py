@@ -2,7 +2,12 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 SRC, OUT = sys.argv[1], sys.argv[2]
-FONT = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", 44)
+for _f in ("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+           "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf"):
+    try:
+        FONT = ImageFont.truetype(_f, 44); break
+    except OSError:
+        pass
 
 def tile(path, crop=None, w=960):
     im = Image.open(f"{SRC}/{path}").convert("RGB")
@@ -32,21 +37,20 @@ def grid(items, cols, out):
         d.text((x + 16, y + h - 62), lab, font=FONT, fill="black")
     canvas.save(out, quality=90)
 
-C, W = "check_2026-12-13", "walkthrough_2026-12-09"
-OLD = (120, 70, 1800, 1015)  # 9 Dec screens: crop off the old HUD corner
+R = "report_2026-12-14"  # 14 Dec screens with the blue colours (autoplay runs of the current build)
 grid([
-    (f"{C}/14_highway_timer.png", None, "a"),
-    (f"{C}/hub_arrival_after.png", None, "b"),
-    (f"{C}/01_hub_topbar_quests_stats_strips.png", None, "c"),
-    (f"{W}/10_v1_forum_source.png", OLD, "d"),
-    (f"{C}/21_wait_caption_autoplay.png", None, "e"),
-    (f"{C}/27_ending_card_two_buttons_autoplay.png", None, "f"),
+    (f"{R}/main_a_highway_timed.png", None, "a"),
+    (f"{R}/main_b_hub_arrival.png", None, "b"),
+    (f"{R}/main_c_symptom_stage.png", None, "c"),
+    (f"{R}/main_d_source_check.png", None, "d"),
+    (f"{R}/main_e_wait_after_118.png", None, "e"),
+    (f"{R}/main_f_ending_card.png", None, "f"),
 ], 3, f"{OUT}/fig_screens_main.jpg")
 grid([
-    (f"{W}/11_v1_forum_reply_choices.png", OLD, "a"),
-    (f"{W}/14_game_healthpal_consent.png", OLD, "b"),
-    (f"{W}/16_v1_daniel_choices.png", OLD, "c"),
-    (f"{W}/24_game_call118_dial.png", OLD, "d"),
-    (f"{C}/19_shoulder_blue_light_autoplay.png", None, "e"),
-    (f"{C}/05_rear_doors_open_loading.png", None, "f"),
+    (f"{R}/app_a_option_locked.png", None, "a"),
+    (f"{R}/app_b_healthpal_consent.png", None, "b"),
+    (f"{R}/app_c_daniel_cuff_app.png", None, "c"),
+    (f"{R}/app_d_dial_118.png", None, "d"),
+    (f"{R}/app_e_shoulder_ambulance.png", None, "e"),
+    (f"{R}/app_f_stretcher_loaded.png", None, "f"),
 ], 3, f"{OUT}/fig_screens_appendix.jpg")
